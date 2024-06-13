@@ -12,10 +12,32 @@ export type UserType = {
   roles?: RoleType[] | number[];
 };
 
+export type TeacherType = {
+  id: number;
+  email: string;
+  email_verified_at: Date | null;
+  name: string;
+  address: string;
+  phone: string;
+  avatar: string | null;
+  status: string;
+  deleted_at: Date | null;
+  created_at: Date | null;
+  updated_at: Date | null;
+};
+export type StudentType = {
+  id: number;
+  email: string;
+  name: string;
+  deleted_at: Date | null;
+  created_at: Date | null;
+  updated_at: Date | null;
+};
+
 export type RequestParamsGetUserDto = {
   page: number;
   page_size: number;
-  with: string;
+  with?: string;
 };
 
 export type RequestParamsGetUserDetailDto = {
@@ -28,5 +50,14 @@ export type RequestBodyUserDto = {
   email: string;
   password?: string;
   roles?: number[];
+  avatar?: string;
+};
+
+export type RequestBodyTeacherDto = {
+  name: string;
+  email: string;
+  phone: string;
+  address: string;
+  password?: string;
   avatar?: string;
 };

@@ -1,5 +1,5 @@
 import { FaUserGear, FaUsersGear } from "react-icons/fa6";
-import { FaUserCircle } from "react-icons/fa";
+import { FaHome, FaUserCircle, FaUserFriends } from "react-icons/fa";
 import { PATHNAME_APP } from "./route";
 
 export type MenuType = {
@@ -14,6 +14,11 @@ export const getMenus = (pathName: string): MenuType[] => {
     return [
       {
         path: "/core",
+        name: "Dashboard",
+        icon: <FaHome size={24} />,
+      },
+      {
+        path: "parent-core",
         name: "Core",
         icon: <FaUsersGear size={24} />,
         children: [
@@ -33,6 +38,16 @@ export const getMenus = (pathName: string): MenuType[] => {
             icon: <FaUserCircle size={24} />,
           },
         ],
+      },
+      {
+        path: "/core/teachers",
+        name: "Guru",
+        icon: <FaUserCircle size={24} />,
+      },
+      {
+        path: "/core/students",
+        name: "Murid",
+        icon: <FaUserFriends size={24} />,
       },
     ];
   }

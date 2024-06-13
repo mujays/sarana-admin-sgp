@@ -113,9 +113,9 @@ function Sidebar() {
         </div>
         <div className="grow flex flex-col scrollbar-thumb-rounded-full scrollbar-thin scrollbar-track-rounded-full scrollbar-thumb-slate-700 scrollbar-track-slate-300 h-32 overflow-y-auto">
           <div className="grow flex flex-col gap-2">
-            {getMenus(pathname).map((menu, i) => (
-              <NavLink key={menu.path} menu={menu} isActive={i == 0 ? pathname === menu.path : pathname.startsWith(menu.path)} />
-            ))}
+            {getMenus(pathname).map((menu, i) => {
+              return <NavLink key={menu.path} menu={menu} isActive={i == 0 ? pathname === menu.path : pathname.startsWith(menu.path)} />;
+            })}
           </div>
           <div className="py-10 sticky bg-background bottom-0 border-t">
             <div
@@ -181,7 +181,7 @@ const NavLink = ({ menu, isActive, isPortal = false, isChild = false }: { menu: 
           className={cn("transition-all overflow-hidden ml-6 border-l-2 h-0")}
         >
           {menu.children.map((child, i) => (
-            <NavLink key={child.path} menu={child} isActive={pathname.startsWith(child.path)} isChild />
+            <NavLink key={child.path} menu={child} isActive={i === 0 ? pathname === child.path : pathname.startsWith(child.path)} isChild />
           ))}
         </motion.div>
       )}

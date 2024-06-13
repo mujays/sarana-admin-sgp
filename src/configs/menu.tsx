@@ -1,5 +1,6 @@
 import { FaUserGear, FaUsersGear } from "react-icons/fa6";
 import { FaUserCircle } from "react-icons/fa";
+import { PATHNAME_APP } from "./route";
 
 export type MenuType = {
   path: string;
@@ -9,28 +10,31 @@ export type MenuType = {
 };
 
 export const getMenus = (pathName: string): MenuType[] => {
-  return [
-    {
-      path: "/",
-      name: "Dashboard",
-      icon: <FaUsersGear size={24} />,
-      children: [
-        {
-          path: "/core/users",
-          name: "User",
-          icon: <FaUsersGear size={24} />,
-        },
-        {
-          path: "/core/roles",
-          name: "Role",
-          icon: <FaUserGear size={24} />,
-        },
-        {
-          path: "/core/profile",
-          name: "Profile",
-          icon: <FaUserCircle size={24} />,
-        },
-      ],
-    },
-  ];
+  if (pathName.startsWith(PATHNAME_APP.CORE)) {
+    return [
+      {
+        path: "/core",
+        name: "Core",
+        icon: <FaUsersGear size={24} />,
+        children: [
+          {
+            path: "/core/users",
+            name: "User",
+            icon: <FaUsersGear size={24} />,
+          },
+          {
+            path: "/core/roles",
+            name: "Role",
+            icon: <FaUserGear size={24} />,
+          },
+          {
+            path: "/core/profile",
+            name: "Profile",
+            icon: <FaUserCircle size={24} />,
+          },
+        ],
+      },
+    ];
+  }
+  return [];
 };

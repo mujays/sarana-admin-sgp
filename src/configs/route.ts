@@ -1,6 +1,5 @@
 export const PATHNAME_APP = {
   CORE: "/core",
-  CMS: "/cms",
-  KESISWAAN: "/kesiswaan",
+  PROGRAM: "/program",
   PORTAL: "/",
 };

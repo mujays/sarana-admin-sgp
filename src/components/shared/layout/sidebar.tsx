@@ -13,6 +13,20 @@ import { RxHamburgerMenu } from "react-icons/rx";
 import { logout } from "@/lib/auth";
 import useMediaQuery from "@/hooks/useMediaQuery";
 
+const renderTile = (path: string) => {
+  if (path === "/") {
+    return (
+      <>
+        <p className="text-info">Sekolah</p>
+        <p className="text-accent">Guru Pemimpin</p>
+      </>
+    );
+  }
+  if (path.startsWith("/core")) {
+    return <p className="text-info">Core Apps</p>;
+  }
+};
+
 function Sidebar() {
   let isTabletMid = useMediaQuery("(max-width: 770px)");
   const [open, setOpen] = useState(isTabletMid ? true : true);
@@ -64,7 +78,7 @@ function Sidebar() {
       };
   return (
     <>
-      <div
+      <nav
         className={cn("transition-all duration-500 opacity-0 bg-black/30 fixed inset-0 invisible z-10 top-0", {
           "visible opacity-100": open && isTabletMid,
         })}
@@ -85,15 +99,14 @@ function Sidebar() {
         >
           <RxHamburgerMenu className="w-7 h-7" />
         </div>
-
-        <div className="text-2xl font-bold h-24 flex flex-col justify-center items-center">Admin SGP</div>
+        <div className="text-2xl font-bold h-24 flex flex-col justify-center items-center">{renderTile(pathname)}</div>
         <div className="mx-4 rounded-md overflow-hidden mb-3 whitespace-nowrap">
           <NavLink
             isActive={false}
             isPortal
             menu={{
               icon: <FaHouse size={24} />,
-              name: "Home",
+              name: "Portal Home",
               path: "/",
             }}
           />

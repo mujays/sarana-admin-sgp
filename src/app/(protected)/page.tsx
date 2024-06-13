@@ -1,6 +1,6 @@
-export { default } from "@/components/pages/dashboard";
+export { default } from "@/components/pages/portal";
 
 export const metadata = {
-  description: "Dashboard",
-  title: "Dashboard",
+  description: "Portal",
+  title: "Portal",
 };

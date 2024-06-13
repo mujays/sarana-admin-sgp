@@ -10,7 +10,7 @@ type FilterProps = {
   value: string;
   onChange: (val: string) => void;
   onClose: () => void;
-  save: () => Promise<void>;
+  save?: () => Promise<void>;
 };
 function AvatarChange({ children, options, onChange, value, onClose, save }: FilterProps) {
   const [loading, setLoading] = React.useState(false);
@@ -41,19 +41,23 @@ function AvatarChange({ children, options, onChange, value, onClose, save }: Fil
             </div>
           ))}
         </div>
-        <div className="flex justify-center pt-3 border-t mt-3">
-          <Button
-            disabled={loading}
-            size="sm"
-            onClick={async () => {
-              setLoading(true);
-              await save();
-              setLoading(false);
-            }}
-          >
-            {loading ? "Loading" : "Save"}
-          </Button>
-        </div>
+        {save && (
+          <div className="flex justify-center pt-3 border-t mt-3">
+            <Button
+              disabled={loading}
+              size="sm"
+              onClick={async () => {
+                setLoading(true);
+                if (save) {
+                  await save();
+                }
+                setLoading(false);
+              }}
+            >
+              {loading ? "Loading" : "Save"}
+            </Button>
+          </div>
+        )}
       </PopoverContent>
     </Popover>
   );

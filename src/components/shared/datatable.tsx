@@ -26,7 +26,7 @@ export function DataTable<TData, TValue>({ columns, data = [], isLoading, isErro
   });
 
   return (
-    <div className="rounded-md border">
+    <div className="rounded-md border bg-background">
       <Table>
         <TableHeader>
           {table.getHeaderGroups().map((headerGroup) => (

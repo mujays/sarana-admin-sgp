@@ -52,14 +52,7 @@ function TeachersPage() {
       }
     >
       <div className="pt-5">
-        <DataTable
-          refetch={refetch}
-          isLoading={isLoading}
-          isFetching={isFetching}
-          isError={isError}
-          columns={userHeader}
-          data={!auth.user ? users?.data : users?.data.filter((user) => user.id !== auth.user?.id)}
-        />
+        <DataTable refetch={refetch} isLoading={isLoading} isFetching={isFetching} isError={isError} columns={userHeader} data={users?.data} />
         <div className="mt-5">
           <Paginate
             currentPage={parseInt(page)}

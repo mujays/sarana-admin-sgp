@@ -15,6 +15,18 @@ const UserService = {
     });
     return response.data;
   },
+  getChartTeacher: async (params: any) => {
+    const response = await axiosConfig.get<ResponseMockupDto<{ month: string[]; value: number[] }>>("/guru", {
+      params,
+    });
+    return response.data;
+  },
+  getChartStudent: async (params: any) => {
+    const response = await axiosConfig.get<ResponseMockupDto<{ month: string[]; value: number[] }>>("/member", {
+      params,
+    });
+    return response.data;
+  },
   getAllStudent: async (params: RequestParamsGetUserDto) => {
     const response = await axiosConfig.get<ResponseMockupPaginateDto<StudentType[]>>("/member", {
       params,
@@ -33,11 +45,21 @@ const UserService = {
     });
     return response.data;
   },
-  getTotal: async () => {
+  getTotalUser: async (params: any) => {
     const response = await axiosConfig.get<ResponseMockupPaginateDto<TotalOnly>>("/user", {
-      params: {
-        total_only: true,
-      },
+      params,
+    });
+    return response.data;
+  },
+  getTotalTeacher: async (params: any) => {
+    const response = await axiosConfig.get<ResponseMockupPaginateDto<TotalOnly>>("/guru", {
+      params,
+    });
+    return response.data;
+  },
+  getTotalStudent: async (params: any) => {
+    const response = await axiosConfig.get<ResponseMockupPaginateDto<TotalOnly>>("/member", {
+      params,
     });
     return response.data;
   },
@@ -57,6 +79,18 @@ const UserService = {
     const response = await axiosConfig.put<ResponseMockupDto<TeacherType>>(`/guru/${id}`, payload);
     return response.data;
   },
+  updateStatusTeacher: async (id: number, status: string) => {
+    const response = await axiosConfig.patch<ResponseMockupDto<TeacherType>>(`/guru/${id}`, {
+      status,
+    });
+    return response.data;
+  },
+  updateStatusMember: async (id: number, status: string) => {
+    const response = await axiosConfig.patch<ResponseMockupDto<StudentType>>(`/member/${id}`, {
+      status,
+    });
+    return response.data;
+  },
   updateOne: async (payload: any) => {
     const response = await axiosConfig.patch<ResponseMockupDto<UserType>>(`/auth`, payload);
     return response.data;
@@ -67,6 +101,10 @@ const UserService = {
   },
   deleteTeacher: async (id: number) => {
     const response = await axiosConfig.delete<ResponseMockupDto<TeacherType>>(`/guru/${id}`);
+    return response.data;
+  },
+  deleteStudent: async (id: number) => {
+    const response = await axiosConfig.delete<ResponseMockupDto<TeacherType>>(`/member/${id}`);
     return response.data;
   },
 };

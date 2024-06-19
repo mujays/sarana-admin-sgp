@@ -9,14 +9,13 @@ import { InputPassword } from "@/components/shared/input-password";
 import BodyContent from "@/components/shared/layout/body-content";
 import { Skeleton } from "@/components/shared/skeleton";
 import { Textarea } from "@/components/shared/textarea";
-import { AVATAR_LISTS, PAGE_SIZE } from "@/configs/app.config";
+import { AVATAR_LISTS } from "@/configs/app.config";
 import errorResponse from "@/lib/error";
 import { cn } from "@/lib/utils";
 import { teacherSchema } from "@/schema/teacher.schema";
-import RoleService from "@/services/role/role.service";
 import UserService from "@/services/user/user.service";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -28,22 +27,7 @@ function FormTeacher() {
   const [page, setCurrentPage] = useState(1);
   const router = useRouter();
   const { teacherId } = useParams();
-
-  const {
-    data: roles,
-    isLoading,
-    isError,
-    isFetching,
-    refetch,
-  } = useQuery({
-    queryKey: ["roles", page],
-    queryFn: async () => {
-      return await RoleService.getAll({
-        page,
-        page_size: PAGE_SIZE,
-      });
-    },
-  });
+  const queryClient = useQueryClient();
 
   const {
     data: user,
@@ -90,6 +74,8 @@ function FormTeacher() {
           form.reset();
           router.push("/core/teachers");
         }
+        await queryClient.invalidateQueries({ queryKey: ["teacher", teacherId] });
+        await queryClient.invalidateQueries({ queryKey: ["teachers"] });
       } else {
         const response = await UserService.updateTeacher(parseInt(teacherId as string), values);
         if (response.success) {
@@ -97,6 +83,8 @@ function FormTeacher() {
           form.reset();
           router.push("/core/teachers");
         }
+        await queryClient.invalidateQueries({ queryKey: ["teacher", teacherId] });
+        await queryClient.invalidateQueries({ queryKey: ["teachers"] });
       }
     } catch (error: any) {
       errorResponse(error);

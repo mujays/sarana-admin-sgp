@@ -7,16 +7,19 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import { PAGE_SIZE } from "@/configs/app.config";
-import useAuth from "@/hooks/useAuth";
 import UserService from "@/services/user/user.service";
 import useTeacher from "./hooks/useTeacher";
+import { InputSearch } from "@/components/shared/input-search";
+import { useDebounce } from "@/hooks/useDebounce";
+import { ChangeEvent, useState } from "react";
 
 function TeachersPage() {
+  const [search, setSearch] = useState<string>("");
+  const debouncedSearch = useDebounce<string>(search, 300);
   const searchParams = useSearchParams();
   const page = searchParams.get("page") ?? "1";
   const pathname = usePathname();
   const { push } = useRouter();
-  const auth = useAuth();
 
   const {
     data: users,
@@ -25,12 +28,13 @@ function TeachersPage() {
     isFetching,
     refetch,
   } = useQuery({
-    queryKey: ["teachers", page],
+    queryKey: ["teachers", page, debouncedSearch],
     queryFn: async () => {
       return await UserService.getAllTeacher({
         page: parseInt(page),
         page_size: PAGE_SIZE,
         with: "roles",
+        ...(debouncedSearch && { search: debouncedSearch }),
       });
     },
   });
@@ -39,6 +43,13 @@ function TeachersPage() {
   const handlePageChange = (page: number) => {
     const params = new URLSearchParams(searchParams);
     params.set("page", page.toString());
+    push(`${pathname}?${params.toString()}`);
+  };
+
+  const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
+    setSearch(event.target.value);
+    const params = new URLSearchParams(searchParams);
+    params.delete("page");
     push(`${pathname}?${params.toString()}`);
   };
 
@@ -51,6 +62,9 @@ function TeachersPage() {
         </Button>
       }
     >
+      <div className="flex w-full justify-end">
+        <InputSearch value={search} onChange={handleChange} placeholder="Search" className="w-full md:w-52" />
+      </div>
       <div className="pt-5">
         <DataTable refetch={refetch} isLoading={isLoading} isFetching={isFetching} isError={isError} columns={userHeader} data={users?.data} />
         <div className="mt-5">

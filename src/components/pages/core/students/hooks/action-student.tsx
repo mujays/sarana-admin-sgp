@@ -1,24 +1,23 @@
 import ModalConfirmAsync from "@/components/shared/modal-confirm-async";
 import errorResponse from "@/lib/error";
-import { TeacherType } from "@/services/user/types";
+import { StudentType } from "@/services/user/types";
 import UserService from "@/services/user/user.service";
 import { useQueryClient } from "@tanstack/react-query";
-import Link from "next/link";
-import { FaEdit, FaTrash } from "react-icons/fa";
+import { FaTrash } from "react-icons/fa";
 import { toast } from "sonner";
 
 type Props = {
-  data: TeacherType;
+  data: StudentType;
 };
 
-function ActionTeacher({ data }: Props) {
+function ActionStudent({ data }: Props) {
   const queryClient = useQueryClient();
 
   const handleDelete = async () => {
     try {
-      const res = await UserService.deleteTeacher(data.id);
+      const res = await UserService.deleteStudent(data.id);
       if (res.success) {
-        queryClient.invalidateQueries({ queryKey: ["teachers"] });
+        queryClient.invalidateQueries({ queryKey: ["students"] });
         toast.success("Berhasil Dihapus");
       }
     } catch (error: any) {
@@ -28,11 +27,8 @@ function ActionTeacher({ data }: Props) {
 
   return (
     <div className="flex gap-3">
-      <Link href={`/core/teachers/edit-teacher/${data.id}`} className="bg-success text-foreground p-2 rounded-lg">
-        <FaEdit />
-      </Link>
       <ModalConfirmAsync title="Hapus" description="Data yang dihapus akan hilang permanen, apakah yakin?" onConfirm={handleDelete}>
-        <div className="bg-error cursor-pointer text-foreground p-2 rounded-lg">
+        <div className="bg-error cursor-pointer text-white p-2 rounded-lg">
           <FaTrash />
         </div>
       </ModalConfirmAsync>
@@ -40,4 +36,4 @@ function ActionTeacher({ data }: Props) {
   );
 }
 
-export default ActionTeacher;
+export default ActionStudent;

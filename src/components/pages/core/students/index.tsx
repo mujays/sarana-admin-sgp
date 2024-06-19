@@ -1,17 +1,20 @@
 "use client";
-import { Button } from "@/components/shared/button";
 import { DataTable } from "@/components/shared/datatable";
 import BodyContent from "@/components/shared/layout/body-content";
 import Paginate from "@/components/shared/paginate";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
-import Link from "next/link";
 import { PAGE_SIZE } from "@/configs/app.config";
 import useAuth from "@/hooks/useAuth";
 import UserService from "@/services/user/user.service";
-import useStudent from "./hooks/useTeacher";
+import useStudent from "./hooks/useStudent";
+import { ChangeEvent, useState } from "react";
+import { useDebounce } from "@/hooks/useDebounce";
+import { InputSearch } from "@/components/shared/input-search";
 
 function TeachersPage() {
+  const [search, setSearch] = useState<string>("");
+  const debouncedSearch = useDebounce<string>(search, 300);
   const searchParams = useSearchParams();
   const page = searchParams.get("page") ?? "1";
   const pathname = usePathname();
@@ -25,11 +28,12 @@ function TeachersPage() {
     isFetching,
     refetch,
   } = useQuery({
-    queryKey: ["teachers", page],
+    queryKey: ["students", page, debouncedSearch],
     queryFn: async () => {
       return await UserService.getAllStudent({
         page: parseInt(page),
         page_size: PAGE_SIZE,
+        ...(debouncedSearch && { search: debouncedSearch }),
       });
     },
   });
@@ -41,15 +45,18 @@ function TeachersPage() {
     push(`${pathname}?${params.toString()}`);
   };
 
+  const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
+    setSearch(event.target.value);
+    const params = new URLSearchParams(searchParams);
+    params.delete("page");
+    push(`${pathname}?${params.toString()}`);
+  };
+
   return (
-    <BodyContent
-      title="Siswa"
-      headerRight={
-        <Button asChild>
-          <Link href={`${pathname}/add-teacher`}>Tambah Siswa</Link>
-        </Button>
-      }
-    >
+    <BodyContent title="List Murid">
+      <div className="flex w-full justify-end">
+        <InputSearch value={search} onChange={handleChange} placeholder="Search" className="w-full md:w-52" />
+      </div>
       <div className="pt-5">
         <DataTable
           refetch={refetch}

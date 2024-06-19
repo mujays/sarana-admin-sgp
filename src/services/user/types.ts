@@ -28,7 +28,13 @@ export type TeacherType = {
 export type StudentType = {
   id: number;
   email: string;
+  email_verified_at: Date | null;
+  google_id: string | null;
   name: string;
+  address: string;
+  phone: string;
+  avatar: string | null;
+  status: string;
   deleted_at: Date | null;
   created_at: Date | null;
   updated_at: Date | null;

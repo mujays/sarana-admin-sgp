@@ -10,3 +10,12 @@ export function getYearsList() {
   const yearsArray = Array.from({ length: currentYear - 2019 }, (_, index) => 2020 + index);
   return yearsArray;
 }
+
+export const formatCurrency = (amount: number) => {
+  return new Intl.NumberFormat("id-ID", {
+    style: "currency",
+    currency: "IDR",
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0,
+  }).format(amount);
+};

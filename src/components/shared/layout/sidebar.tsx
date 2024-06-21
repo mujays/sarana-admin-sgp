@@ -10,7 +10,7 @@ import { FaHouse } from "react-icons/fa6";
 import { LuLogOut } from "react-icons/lu";
 import { FaChevronDown } from "react-icons/fa";
 import { RxHamburgerMenu } from "react-icons/rx";
-import { logout } from "@/lib/auth";
+import { logout, logoutProgram } from "@/lib/auth";
 import useMediaQuery from "@/hooks/useMediaQuery";
 
 const renderTile = (path: string) => {
@@ -24,6 +24,9 @@ const renderTile = (path: string) => {
   }
   if (path.startsWith("/core")) {
     return <p className="text-info">Core Apps</p>;
+  }
+  if (path.startsWith("/program")) {
+    return <p className="text-info">Program Apps</p>;
   }
 };
 
@@ -121,6 +124,7 @@ function Sidebar() {
             <div
               onClick={() => {
                 logout();
+                logoutProgram();
                 router.replace("/login");
               }}
               className="flex px-4 gap-2 py-4 items-center cursor-pointer hover:bg-primary hover:text-primary-foreground transition-colors"

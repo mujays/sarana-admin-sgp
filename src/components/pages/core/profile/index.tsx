@@ -3,6 +3,7 @@ import { Avatar, AvatarImage } from "@/components/shared/avatar";
 import AvatarChange from "@/components/shared/avatar-change";
 import { Button } from "@/components/shared/button";
 import { Input } from "@/components/shared/input";
+import { InputPassword } from "@/components/shared/input-password";
 import BodyContent from "@/components/shared/layout/body-content";
 import ModalAsync from "@/components/shared/modal-async";
 import { Skeleton } from "@/components/shared/skeleton";
@@ -123,7 +124,7 @@ function Profile() {
                   }
                 }}
               >
-                <Input value={valuePassword} onChange={(e) => setValuePassword(e.target.value)} placeholder="Password" type="password" />
+                <InputPassword value={valuePassword} onChange={(e) => setValuePassword(e.target.value)} placeholder="Password" />
                 {!valuePassword && isSubmitPassword && <span className="text-sm text-destructive">password masih kosong</span>}
               </ModalAsync>
             </div>

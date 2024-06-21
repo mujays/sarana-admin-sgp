@@ -3,9 +3,14 @@ import { Avatar, AvatarImage } from "@/components/shared/avatar";
 import CardLink from "@/components/shared/card-link";
 import BodyContent from "@/components/shared/layout/body-content";
 import useAuth from "@/hooks/useAuth";
+import { loginProgram } from "@/lib/auth";
+import errorResponse from "@/lib/error";
+import AuthService from "@/services/auth/auth.service";
 import { RoleType } from "@/services/role/types";
+import { NotebookPenIcon, UsersIcon } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 
 export default function Portal() {
   const router = useRouter();
@@ -40,8 +45,28 @@ export default function Portal() {
             router.push("/core");
           }}
           title="Anda akan masuk ke Core App"
-          src="/images/core-thumb.png"
+          icon={<UsersIcon className="w-10 h-10" />}
           text="Core"
+        />
+        <CardLink
+          isConfirm
+          onConfirm={async () => {
+            try {
+              const response = await AuthService.loginProgram({
+                email: user?.email,
+              });
+              if (response.success) {
+                toast.success("Login Berhasil");
+                await loginProgram(response.data);
+                window.location.href = "/program";
+              }
+            } catch (error: any) {
+              errorResponse(error);
+            }
+          }}
+          title="Anda akan masuk ke Program App"
+          icon={<NotebookPenIcon className="w-10 h-10" />}
+          text="Program"
         />
       </div>
     </BodyContent>

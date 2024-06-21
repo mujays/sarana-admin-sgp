@@ -1,8 +1,9 @@
 "use client";
 
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/shared/dialog";
+import { Dialog, DialogClose, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/shared/dialog";
 import * as React from "react";
 import { Button } from "./button";
+import { X } from "lucide-react";
 
 type ModalAsyncProps = {
   children: React.ReactNode;
@@ -16,20 +17,23 @@ function ModalAsync({ children, onConfirm, title, description, trigger }: ModalA
   const [isOpenDialog, setOpenDialog] = React.useState(false);
   const [isLoading, setLoading] = React.useState(false);
 
-  const openChangeWrapper = (value: boolean) => {
-    setOpenDialog(value);
-  };
-
   return (
-    <Dialog open={isOpenDialog} onOpenChange={openChangeWrapper}>
-      <DialogTrigger asChild>{trigger}</DialogTrigger>
-      <DialogContent className="sm:max-w-[425px]">
+    <Dialog open={isOpenDialog}>
+      <DialogTrigger
+        asChild
+        onClick={() => {
+          setOpenDialog(true);
+        }}
+      >
+        {trigger}
+      </DialogTrigger>
+      <DialogContent className="sm:max-w-[425px] md:max-w-[40rem] lg:max-w-[50rem]">
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
           {description && <DialogDescription>{description}</DialogDescription>}
         </DialogHeader>
         <div>{children}</div>
-        <DialogFooter className="flex flex-col items-center md:flex-row gap-3 md:gap-0">
+        <div className="flex justify-end items-center gap-3">
           <Button variant="secondary" className="w-20 text-foreground" size="sm" onClick={() => setOpenDialog(false)}>
             Batal
           </Button>
@@ -49,10 +53,20 @@ function ModalAsync({ children, onConfirm, title, description, trigger }: ModalA
             variant="default"
             size="sm"
             className="w-20"
+            type="submit"
           >
             {isLoading ? "Loading" : "Simpan"}
           </Button>
-        </DialogFooter>
+        </div>
+        <DialogClose
+          onClick={() => {
+            setOpenDialog(false);
+          }}
+          className="absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground"
+        >
+          <X className="h-4 w-4" />
+          <span className="sr-only">Close</span>
+        </DialogClose>
       </DialogContent>
     </Dialog>
   );

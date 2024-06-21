@@ -1,4 +1,5 @@
 import { FaUserGear, FaUsersGear } from "react-icons/fa6";
+import { MdStickyNote2 } from "react-icons/md";
 import { FaHome, FaUserCircle, FaUserFriends } from "react-icons/fa";
 import { PATHNAME_APP } from "./route";
 
@@ -48,6 +49,20 @@ export const getMenus = (pathName: string): MenuType[] => {
         path: "/core/students",
         name: "Murid",
         icon: <FaUserFriends size={24} />,
+      },
+    ];
+  }
+  if (pathName.startsWith(PATHNAME_APP.PROGRAM)) {
+    return [
+      {
+        path: "/program",
+        name: "Dashboard",
+        icon: <FaHome size={24} />,
+      },
+      {
+        path: "/program/list",
+        name: "Program",
+        icon: <MdStickyNote2 size={24} />,
       },
     ];
   }

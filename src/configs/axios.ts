@@ -1,5 +1,5 @@
-import { getSession } from "@/lib/auth";
-import axios from "axios";
+import { getSession, logout } from "@/lib/auth";
+import axios, { AxiosError } from "axios";
 
 const API_VERSION = "/api/v1";
 
@@ -19,6 +19,26 @@ axiosConfig.interceptors.request.use(
     return config;
   },
   function (error) {
+    return Promise.reject(error);
+  }
+);
+
+axiosConfig.interceptors.response.use(
+  function (res) {
+    return res;
+  },
+  async function (error: AxiosError) {
+    if (error.response) {
+      if (error.response.status === 401) {
+        // * Unauthorized
+        try {
+          logout();
+          window.location.href = "/";
+        } catch (_error) {
+          return Promise.reject(_error);
+        }
+      }
+    }
     return Promise.reject(error);
   }
 );

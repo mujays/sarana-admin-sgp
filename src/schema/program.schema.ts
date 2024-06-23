@@ -7,6 +7,7 @@ export const programSchema = z.object({
     .min(1, "harga harus diisi")
     .nullable()
     .refine((val) => val, "harga harus diisi"),
+  capacity: z.number().nullable(),
   start_pendaftaran: z
     .date()
     .nullable()
@@ -24,7 +25,8 @@ export const programSchema = z.object({
     .nullable()
     .refine((val) => val, "tanggal program harus diisi"),
   tipe: z.string().min(1, "tipe harus dipilih"),
+  status: z.string().nullable().optional(),
   url: z.string().min(1, "thumbnail masih kosong"),
-  deskripsi: z.string().min(6, "deskripsi harus diisi").max(200, "deskripsi terlalu panjang, maksimal 200 karakter"),
+  deskripsi: z.string().min(1, "deskripsi harus diisi").max(200, "deskripsi terlalu panjang, maksimal 200 karakter"),
   goal: z.string().array().min(1, "isi goal setidaknya 1"),
 });

@@ -4,8 +4,19 @@ import { ProgramType } from "@/services/program/types";
 import { formatCurrency } from "@/lib/utils";
 import moment from "moment";
 import "moment/locale/id";
+import ActionProgram from "../action-program";
+import ModalConfirmAsync from "@/components/shared/modal-confirm-async";
+import { toast } from "sonner";
+import errorResponse from "@/lib/error";
+import { useQueryClient } from "@tanstack/react-query";
+import ProgramService from "@/services/program/program.service";
+import CheckPublish from "@/components/shared/check-publish";
+import { useSearchParams } from "next/navigation";
 
 function useProgram({ currentPage }: { currentPage: number }) {
+  const queryClient = useQueryClient();
+  const searchParams = useSearchParams();
+  const page = searchParams.get("page") ?? "1";
   const programHeader: ColumnDef<ProgramType>[] = [
     {
       accessorKey: "no",
@@ -51,19 +62,49 @@ function useProgram({ currentPage }: { currentPage: number }) {
       },
     },
     {
+      accessorKey: "publish",
+      header: "Publish",
+      cell: ({ row }) => {
+        return (
+          <ModalConfirmAsync
+            title="Publish"
+            description={`Program akan di ${row.original.is_publish ? "unpublish" : "publish"}, apakah yakin?`}
+            onConfirm={async () => {
+              try {
+                const res = await ProgramService.togglePublish(row.original.id, {
+                  is_publish: !row.original.is_publish,
+                });
+                if (res.success) {
+                  toast.success(`Berhasil di ${row.original.is_publish ? "unpublish" : "publish"}`);
+                  await queryClient.invalidateQueries({ queryKey: ["program", row.original.id] });
+                  await queryClient.invalidateQueries({ queryKey: ["programs", page] });
+                }
+              } catch (error: any) {
+                errorResponse(error);
+              }
+            }}
+          >
+            <span className="cursor-pointer">
+              <CheckPublish value={row.original.is_publish} />
+            </span>
+          </ModalConfirmAsync>
+        );
+      },
+    },
+    {
       accessorKey: "publishedAt",
       header: "Tanggal Publish",
       cell: ({ row }) => {
         return <span className="whitespace-nowrap">{row.original.published_at ? moment(row.original.published_at).format("LL") : "-"}</span>;
       },
     },
-    // {
-    //   header: "Action",
-    //   enableHiding: false,
-    //   cell: ({ row }) => {
-    //     return <ActionRole data={row.original} />;
-    //   },
-    // },
+    {
+      header: "Action",
+      enableHiding: false,
+      cell: ({ row }) => {
+        return <ActionProgram data={row.original} />;
+      },
+    },
   ];
 
   return {

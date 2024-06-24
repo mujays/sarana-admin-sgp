@@ -1,0 +1,60 @@
+export type ProgramType = {
+  id: number;
+  title: string;
+  slug: string;
+  tipe: string;
+  status: string;
+  harga: number;
+  url: string;
+  capacity: null | number;
+  deskripsi: string;
+  start_pendaftaran: Date;
+  end_pendaftaran: Date;
+  start_program: Date;
+  end_program: Date;
+  is_publish: boolean;
+  published_at: null | Date;
+  created_at: null | Date;
+  updated_at: null | Date;
+  meta: {
+    id: number;
+    name: string;
+    value: string;
+  }[];
+  goal: {
+    id: number;
+    program_id: number;
+    name: string;
+  }[];
+};
+
+export type RequestParamsGetProgramDto = {
+  page: number;
+  page_size: number;
+  with?: string;
+};
+export type RequestParamsGetProgramDetailDto = {
+  with?: string;
+  count?: string;
+};
+
+export type RequestBodyProgramDto = {
+  title: string;
+  harga: number;
+  capacity?: number | null;
+  tipe: string;
+  url: string;
+  deskripsi: string;
+  start_pendaftaran: string;
+  status?: string;
+  end_pendaftaran: string;
+  start_program: string;
+  end_program: string;
+  meta: {
+    name: string;
+    value: string;
+  }[];
+  goal: {
+    name: string;
+  }[];
+};

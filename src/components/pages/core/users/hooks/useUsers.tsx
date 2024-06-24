@@ -1,6 +1,6 @@
 import { ColumnDef } from "@tanstack/react-table";
-import { UserType } from "@/service/user/types";
 import ActionUser from "./action-user";
+import { UserType } from "@/services/user/types";
 
 function useUsers({ currentPage }: { currentPage: number }) {
   const userHeader: ColumnDef<UserType>[] = [

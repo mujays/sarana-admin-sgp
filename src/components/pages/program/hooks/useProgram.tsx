@@ -4,7 +4,7 @@ import { ProgramType } from "@/services/program/types";
 import { formatCurrency } from "@/lib/utils";
 import moment from "moment";
 import "moment/locale/id";
-import ActionProgram from "../action-program";
+import ActionProgram from "../components/action-program";
 import ModalConfirmAsync from "@/components/shared/modal-confirm-async";
 import { toast } from "sonner";
 import errorResponse from "@/lib/error";

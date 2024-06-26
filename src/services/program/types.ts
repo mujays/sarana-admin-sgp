@@ -16,6 +16,7 @@ export type ProgramType = {
   published_at: null | Date;
   created_at: null | Date;
   updated_at: null | Date;
+  guru_count?: number;
   meta: {
     id: number;
     name: string;

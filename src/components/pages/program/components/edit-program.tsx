@@ -90,7 +90,6 @@ function EditProgram({ programId, isEdit, toggleEdit }: Props) {
         tipe: values.tipe,
         ...(values.capacity && { capacity: values.capacity }),
         deskripsi: values.deskripsi,
-        status: values.status || "",
         url: values.url,
         harga: values.price || 0,
         start_program: moment(values.start_program).format("YYYY-MM-DD"),

@@ -1,0 +1,188 @@
+import { Button } from "@/components/shared/button";
+import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/shared/dialog";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/shared/dropdown-menu";
+import { StatusModule, SystemModule } from "@/configs/enums";
+import { cn } from "@/lib/utils";
+import { ModuleType } from "@/services/module/types";
+import { Edit3Icon, EllipsisVerticalIcon, Loader2Icon, LockIcon, TrashIcon, UnlockIcon } from "lucide-react";
+import moment from "moment";
+import { useState } from "react";
+
+type Props = {
+  module: ModuleType;
+};
+
+function ModuleCard({ module }: Props) {
+  const [isLoading, setLoading] = useState(false);
+  const [typeAction, setTypeAction] = useState<"lock" | "unlock" | "edit" | "delete" | null>(null);
+
+  const renderContent = (val: typeof typeAction) => {
+    switch (val) {
+      case "edit":
+        return;
+      case "delete":
+        return (
+          <>
+            <DialogHeader>
+              <DialogTitle>Hapus Modul</DialogTitle>
+              <DialogDescription>Apakah yakin ingin menghapus modul ini?</DialogDescription>
+            </DialogHeader>
+            <DialogFooter className="flex flex-col md:flex-row gap-3 md:gap-0">
+              <DialogClose asChild>
+                <Button variant="secondary" className="w-20 text-foreground" size="sm">
+                  Batal
+                </Button>
+              </DialogClose>
+              <Button
+                className="w-20"
+                disabled={isLoading}
+                onClick={async () => {
+                  setLoading(true);
+                  setLoading(false);
+                }}
+                size="sm"
+              >
+                {isLoading ? <Loader2Icon className="animate-spin" /> : "Ya"}
+              </Button>
+            </DialogFooter>
+          </>
+        );
+      case "lock":
+        return (
+          <>
+            <DialogHeader>
+              <DialogTitle>Kunci Modul</DialogTitle>
+              <DialogDescription>Apakah yakin ingin kunci modul ini?</DialogDescription>
+            </DialogHeader>
+            <DialogFooter className="flex flex-col md:flex-row gap-3 md:gap-0">
+              <DialogClose asChild>
+                <Button variant="secondary" className="w-20 text-foreground" size="sm">
+                  Batal
+                </Button>
+              </DialogClose>
+              <Button
+                className="w-20"
+                disabled={isLoading}
+                onClick={async () => {
+                  setLoading(true);
+                  setLoading(false);
+                }}
+                size="sm"
+              >
+                {isLoading ? <Loader2Icon className="animate-spin" /> : "Ya"}
+              </Button>
+            </DialogFooter>
+          </>
+        );
+      case "unlock":
+        return (
+          <>
+            <DialogHeader>
+              <DialogTitle>Lepas Kunci Modul</DialogTitle>
+              <DialogDescription>Apakah yakin ingin melepas kunci modul ini?</DialogDescription>
+            </DialogHeader>
+            <DialogFooter className="flex flex-col md:flex-row gap-3 md:gap-0">
+              <DialogClose asChild>
+                <Button variant="secondary" className="w-20 text-foreground" size="sm">
+                  Batal
+                </Button>
+              </DialogClose>
+              <Button
+                className="w-20"
+                disabled={isLoading}
+                onClick={async () => {
+                  setLoading(true);
+                  setLoading(false);
+                }}
+                size="sm"
+              >
+                {isLoading ? <Loader2Icon className="animate-spin" /> : "Ya"}
+              </Button>
+            </DialogFooter>
+          </>
+        );
+      default:
+        return <div>-</div>;
+    }
+  };
+  return (
+    <div className="border rounded-lg px-4 py-2 flex justify-between items-center hover:bg-gray-100 cursor-pointer transition-colors">
+      <div>
+        <div className="text-sm">
+          <p className="font-bold">{module.nama}</p>
+          <p className="text-gray-400">
+            {moment(module.start_date).format("dddd")}, {moment(module.start_date).format("LL")} | {moment(module.start_date).format("LT")} -{" "}
+            {moment(module.start_date).format("LT")}
+          </p>
+        </div>
+      </div>
+      <div className="flex gap-3 items-center">
+        <div
+          className={cn("rounded-full px-4 py-1 text-xs font-semibold", {
+            "bg-orange-100 text-orange-500": module.sistem === SystemModule.OFFLINE,
+            "bg-violet-100 text-violet-500": module.sistem === SystemModule.ONLINE,
+          })}
+        >
+          {module.sistem}
+        </div>
+        {module.status === StatusModule.UNLOCK ? <UnlockIcon className="w-4 h-4 text-blue-500" /> : <LockIcon className="w-4 h-4 text-red-500" />}
+        {isLoading ? (
+          <Loader2Icon className="animate-spin text-blue-500" />
+        ) : (
+          <Dialog>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" className="h-8 w-8 p-0">
+                  <span className="sr-only">Open menu</span>
+                  <EllipsisVerticalIcon />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuItem onClick={() => {}} className="flex items-center gap-2 cursor-pointer">
+                  <Edit3Icon className="w-4 h-4 text-foreground" /> Edit
+                </DropdownMenuItem>
+                {module.status === StatusModule.LOCK ? (
+                  <DialogTrigger className="w-full">
+                    <DropdownMenuItem
+                      onClick={() => {
+                        setTypeAction("unlock");
+                      }}
+                      className="flex items-center gap-2 cursor-pointer"
+                    >
+                      <UnlockIcon className="w-4 h-4 text-foreground" /> Lepas Kunci
+                    </DropdownMenuItem>
+                  </DialogTrigger>
+                ) : null}
+                {module.status === StatusModule.UNLOCK ? (
+                  <DialogTrigger className="w-full">
+                    <DropdownMenuItem
+                      onClick={() => {
+                        setTypeAction("lock");
+                      }}
+                      className="flex items-center gap-2 cursor-pointer"
+                    >
+                      <LockIcon className="w-4 h-4 text-foreground" /> Kunci
+                    </DropdownMenuItem>
+                  </DialogTrigger>
+                ) : null}
+                <DialogTrigger className="w-full">
+                  <DropdownMenuItem
+                    onClick={() => {
+                      setTypeAction("delete");
+                    }}
+                    className="flex items-center gap-2 cursor-pointer"
+                  >
+                    <TrashIcon className="w-4 h-4 text-foreground" /> Hapus
+                  </DropdownMenuItem>
+                </DialogTrigger>
+              </DropdownMenuContent>
+            </DropdownMenu>
+            <DialogContent className="sm:max-w-[425px]">{renderContent(typeAction)}</DialogContent>
+          </Dialog>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export default ModuleCard;

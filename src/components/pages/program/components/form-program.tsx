@@ -1,5 +1,5 @@
 import { Button } from "@/components/shared/button";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/shared/form";
+import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/shared/form";
 import { Input } from "@/components/shared/input";
 import MultipleInput from "@/components/shared/multiple-input";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/shared/popover";
@@ -276,43 +276,11 @@ function FormProgram({ isEdit }: Props) {
                     />
                   </FormControl>
                   <FormMessage />
+                  <FormDescription>Jika kursus gratis masukkan angka 0</FormDescription>
                 </FormItem>
               )}
             />
-            {isEdit && form.watch("status") && (
-              <FormField
-                control={form.control}
-                name="status"
-                render={({ field }) => (
-                  <FormItem className="w-full">
-                    <FormLabel>Tipe</FormLabel>
-                    <Select
-                      onValueChange={(val) => {
-                        form.setValue("status", val);
-                        form.clearErrors("status");
-                      }}
-                      value={field.value || ""}
-                    >
-                      <FormControl>
-                        <SelectTrigger>
-                          <SelectValue placeholder="Select Status" />
-                        </SelectTrigger>
-                      </FormControl>
-                      <SelectContent>
-                        {status?.data.map((s, i) => (
-                          <SelectItem key={i} value={s}>
-                            {s}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            )}
           </div>
-
           <div className="flex flex-col gap-3 md:flex-1">
             <UploadPhoto
               onChange={(val) => {

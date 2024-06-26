@@ -39,7 +39,7 @@ function ActionProgram({ data }: Props) {
 
   return (
     <div className="flex gap-3">
-      <Link href={`/program/list/${data.id}`} className="bg-violet-500 cursor-pointer text-white p-2 rounded-lg">
+      <Link href={`/program/list/${data.id}/detail`} className="bg-violet-500 cursor-pointer text-white p-2 rounded-lg">
         <FaEye />
       </Link>
       <EditProgram programId={data.id} isEdit={isEdit} toggleEdit={toggleEdit} />

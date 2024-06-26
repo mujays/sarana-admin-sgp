@@ -10,7 +10,7 @@ import { PAGE_SIZE } from "@/configs/app.config";
 import { useQuery } from "@tanstack/react-query";
 import ProgramService from "@/services/program/program.service";
 import useProgram from "./hooks/useProgram";
-import AddProgram from "./add-program";
+import AddProgram from "./components/add-program";
 
 function ListProgram() {
   const searchParams = useSearchParams();

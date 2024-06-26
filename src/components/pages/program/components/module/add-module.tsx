@@ -45,6 +45,8 @@ function AddModule({}: Props) {
         end_date: `${moment(values.date).format("YYYY-MM-DD")} ${values.end_time}`,
         program_id: +programId,
         sistem: values.sistem as SystemModule,
+        link_zoom: values.link_zoom,
+        alamat: values.alamat,
       });
 
       if (res.success) {

@@ -1,16 +1,22 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import { Button } from "@/components/shared/button";
-import { DialogClose, DialogFooter, DialogHeader, DialogTitle } from "@/components/shared/dialog";
+import { DialogClose, DialogHeader, DialogTitle } from "@/components/shared/dialog";
 import { moduleSchema } from "@/schema/module.scema";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Loader2Icon } from "lucide-react";
+import { Loader2Icon, X } from "lucide-react";
 import { FormProvider, useForm } from "react-hook-form";
 import { z } from "zod";
 import { useEffect, useState } from "react";
 import ModuleService from "@/services/module/module.service";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Skeleton } from "@/components/shared/skeleton";
 import { LuRefreshCw } from "react-icons/lu";
 import FormModule from "./form-module";
+import errorResponse from "@/lib/error";
+import moment from "moment";
+import { SystemModule } from "@/configs/enums";
+import { toast } from "sonner";
+import { useParams, useSearchParams } from "next/navigation";
 
 type Props = {
   moduleId: number;
@@ -19,6 +25,10 @@ type Props = {
 
 function EditModule({ moduleId, toggleDialog }: Props) {
   const [isLoading, setLoading] = useState(false);
+  const queryClient = useQueryClient();
+  const searchParams = useSearchParams();
+  const page = searchParams.get("page") ?? "1";
+  const { programId } = useParams();
 
   const {
     data: module,
@@ -48,15 +58,47 @@ function EditModule({ moduleId, toggleDialog }: Props) {
     },
   });
 
+  async function onSubmit(values: z.infer<typeof moduleSchema>) {
+    try {
+      setLoading(true);
+      const res = await ModuleService.update(moduleId, {
+        nama: values.nama,
+        deskripsi: values.deskripsi,
+        start_date: `${moment(values.date).format("YYYY-MM-DD")} ${values.start_time}`,
+        end_date: `${moment(values.date).format("YYYY-MM-DD")} ${values.end_time}`,
+        program_id: +programId,
+        sistem: values.sistem as SystemModule,
+        link_zoom: values.link_zoom,
+        alamat: values.alamat,
+      });
+
+      if (res.success) {
+        toast.success("Modul berhasil diubah!");
+        form.reset();
+        toggleDialog();
+      }
+      queryClient.invalidateQueries({ queryKey: ["modules", +programId, page] });
+      queryClient.invalidateQueries({ queryKey: ["module", moduleId] });
+    } catch (error: any) {
+      errorResponse(error);
+      throw new Error("Terjadi kesalahan");
+    } finally {
+      setLoading(false);
+    }
+  }
+
   useEffect(() => {
     if (module) {
       form.setValue("nama", module.data.nama);
       form.setValue("deskripsi", module.data.deskripsi);
       form.setValue("sistem", module.data.sistem);
+      module.data.alamat && form.setValue("alamat", module.data.alamat);
+      module.data.link_zoom && form.setValue("link_zoom", module.data.link_zoom);
+      form.setValue("date", new Date(module.data.start_date));
+      form.setValue("start_time", moment(module.data.start_date).format("LT").split(".").join(":"));
+      form.setValue("end_time", moment(module.data.end_date).format("LT").split(".").join(":"));
     }
   }, [module]);
-
-  console.log(module);
 
   return (
     <>
@@ -94,13 +136,13 @@ function EditModule({ moduleId, toggleDialog }: Props) {
         ) : !module?.data ? (
           <div className="flex justify-center">
             <div className="text-center space-y-2">
-              <p>Program Tidak Ditemukan</p>
+              <p>Modul Tidak Ditemukan</p>
             </div>
           </div>
         ) : (
           <FormModule isEdit />
         )}
-        <DialogFooter className="flex flex-col md:flex-row gap-3 md:gap-0">
+        <div className="flex justify-end items-center gap-3">
           <DialogClose asChild>
             <Button onClick={() => toggleDialog()} variant="secondary" className="w-20 text-foreground" size="sm">
               Batal
@@ -110,14 +152,25 @@ function EditModule({ moduleId, toggleDialog }: Props) {
             className="w-20"
             disabled={isLoading}
             onClick={async () => {
-              setLoading(true);
-              setLoading(false);
+              await form.trigger();
+              if (form.formState.isValid) {
+                await form.handleSubmit(onSubmit)();
+              }
             }}
             size="sm"
           >
-            {isLoading ? <Loader2Icon className="animate-spin" /> : "Ya"}
+            {isLoading ? <Loader2Icon className="animate-spin" /> : "Simpan"}
           </Button>
-        </DialogFooter>
+        </div>
+        <DialogClose
+          onClick={() => {
+            toggleDialog();
+          }}
+          className="absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground"
+        >
+          <X className="h-4 w-4" />
+          <span className="sr-only">Close</span>
+        </DialogClose>
       </FormProvider>
     </>
   );

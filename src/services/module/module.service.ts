@@ -15,6 +15,18 @@ const ModuleService = {
     });
     return response.data;
   },
+  update: async (id: number, payload: RequestBodyModuleDto) => {
+    const response = await axiosConfigProgram.put<ResponseMockupDto<ModuleType>>(`/module/${id}`, payload);
+    return response.data;
+  },
+  updateOne: async (id: number, payload: any) => {
+    const response = await axiosConfigProgram.patch<ResponseMockupDto<ModuleType>>(`/module/${id}`, payload);
+    return response.data;
+  },
+  delete: async (id: number) => {
+    const response = await axiosConfigProgram.delete<ResponseMockupDto<ModuleType>>(`/module/${id}`);
+    return response.data;
+  },
   add: async (payload: RequestBodyModuleDto) => {
     const response = await axiosConfigProgram.post<ResponseMockupDto<ModuleType>>("/module", payload);
     return response.data;

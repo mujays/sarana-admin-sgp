@@ -8,6 +8,11 @@ import { Edit3Icon, EllipsisVerticalIcon, Loader2Icon, LockIcon, TrashIcon, Unlo
 import moment from "moment";
 import { useState } from "react";
 import EditModule from "./edit-module";
+import errorResponse from "@/lib/error";
+import { useQueryClient } from "@tanstack/react-query";
+import { useParams, useSearchParams } from "next/navigation";
+import ModuleService from "@/services/module/module.service";
+import { toast } from "sonner";
 
 type Props = {
   module: ModuleType;
@@ -17,9 +22,19 @@ function ModuleCard({ module }: Props) {
   const [isLoading, setLoading] = useState(false);
   const [isOpenDialog, setOpenDialog] = useState(false);
   const [typeAction, setTypeAction] = useState<"lock" | "unlock" | "edit" | "delete" | null>(null);
+  const queryClient = useQueryClient();
+  const searchParams = useSearchParams();
+  const page = searchParams.get("page") ?? "1";
+  const { programId } = useParams();
 
   const toggleDialog = () => {
     setOpenDialog(!isOpenDialog);
+  };
+
+  const openChangeWrapper = (value: boolean) => {
+    if (typeAction !== "edit") {
+      setOpenDialog(value);
+    }
   };
 
   const renderContent = (val: typeof typeAction) => {
@@ -43,8 +58,20 @@ function ModuleCard({ module }: Props) {
                 className="w-20"
                 disabled={isLoading}
                 onClick={async () => {
-                  setLoading(true);
-                  setLoading(false);
+                  try {
+                    setLoading(true);
+                    const res = await ModuleService.delete(module.id);
+                    if (res.success) {
+                      toast.success("Modul berhasil dihapus!");
+                    }
+                    queryClient.invalidateQueries({ queryKey: ["modules", +programId, page] });
+                    queryClient.invalidateQueries({ queryKey: ["module", module.id] });
+                    setOpenDialog(false);
+                  } catch (error: any) {
+                    errorResponse(error);
+                  } finally {
+                    setLoading(false);
+                  }
                 }}
                 size="sm"
               >
@@ -70,8 +97,22 @@ function ModuleCard({ module }: Props) {
                 className="w-20"
                 disabled={isLoading}
                 onClick={async () => {
-                  setLoading(true);
-                  setLoading(false);
+                  try {
+                    setLoading(true);
+                    const res = await ModuleService.updateOne(module.id, {
+                      status: StatusModule.LOCK,
+                    });
+                    if (res.success) {
+                      toast.success("Modul berhasil di kunci!");
+                    }
+                    queryClient.invalidateQueries({ queryKey: ["modules", +programId, page] });
+                    queryClient.invalidateQueries({ queryKey: ["module", module.id] });
+                    setOpenDialog(false);
+                  } catch (error: any) {
+                    errorResponse(error);
+                  } finally {
+                    setLoading(false);
+                  }
                 }}
                 size="sm"
               >
@@ -97,8 +138,22 @@ function ModuleCard({ module }: Props) {
                 className="w-20"
                 disabled={isLoading}
                 onClick={async () => {
-                  setLoading(true);
-                  setLoading(false);
+                  try {
+                    setLoading(true);
+                    const res = await ModuleService.updateOne(module.id, {
+                      status: StatusModule.UNLOCK,
+                    });
+                    if (res.success) {
+                      toast.success("Modul berhasil di buka!");
+                    }
+                    queryClient.invalidateQueries({ queryKey: ["modules", +programId, page] });
+                    queryClient.invalidateQueries({ queryKey: ["module", module.id] });
+                    setOpenDialog(false);
+                  } catch (error: any) {
+                    errorResponse(error);
+                  } finally {
+                    setLoading(false);
+                  }
                 }}
                 size="sm"
               >
@@ -131,74 +186,70 @@ function ModuleCard({ module }: Props) {
           {module.sistem}
         </div>
         {module.status === StatusModule.UNLOCK ? <UnlockIcon className="w-4 h-4 text-blue-500" /> : <LockIcon className="w-4 h-4 text-red-500" />}
-        {isLoading ? (
-          <Loader2Icon className="animate-spin text-blue-500" />
-        ) : (
-          <Dialog open={isOpenDialog}>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="ghost" className="h-8 w-8 p-0">
-                  <span className="sr-only">Open menu</span>
-                  <EllipsisVerticalIcon />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
+
+        <Dialog open={isOpenDialog} onOpenChange={openChangeWrapper}>
+          <DropdownMenu modal={false}>
+            <DropdownMenuTrigger asChild>
+              <Button variant="ghost" className="h-8 w-8 p-0">
+                <span className="sr-only">Open menu</span>
+                <EllipsisVerticalIcon />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DialogTrigger className="w-full">
+                <DropdownMenuItem
+                  onClick={() => {
+                    setTypeAction("edit");
+                    setOpenDialog(true);
+                  }}
+                  className="flex items-center gap-2 cursor-pointer"
+                >
+                  <Edit3Icon className="w-4 h-4 text-foreground" /> Edit
+                </DropdownMenuItem>
+              </DialogTrigger>
+              {module.status === StatusModule.LOCK ? (
                 <DialogTrigger className="w-full">
                   <DropdownMenuItem
                     onClick={() => {
-                      setTypeAction("edit");
-                      setOpenDialog(true);
+                      setTypeAction("unlock");
                     }}
                     className="flex items-center gap-2 cursor-pointer"
                   >
-                    <Edit3Icon className="w-4 h-4 text-foreground" /> Edit
+                    <UnlockIcon className="w-4 h-4 text-foreground" /> Lepas Kunci
                   </DropdownMenuItem>
                 </DialogTrigger>
-                {module.status === StatusModule.LOCK ? (
-                  <DialogTrigger className="w-full">
-                    <DropdownMenuItem
-                      onClick={() => {
-                        setTypeAction("unlock");
-                      }}
-                      className="flex items-center gap-2 cursor-pointer"
-                    >
-                      <UnlockIcon className="w-4 h-4 text-foreground" /> Lepas Kunci
-                    </DropdownMenuItem>
-                  </DialogTrigger>
-                ) : null}
-                {module.status === StatusModule.UNLOCK ? (
-                  <DialogTrigger className="w-full">
-                    <DropdownMenuItem
-                      onClick={() => {
-                        setTypeAction("lock");
-                      }}
-                      className="flex items-center gap-2 cursor-pointer"
-                    >
-                      <LockIcon className="w-4 h-4 text-foreground" /> Kunci
-                    </DropdownMenuItem>
-                  </DialogTrigger>
-                ) : null}
+              ) : null}
+              {module.status === StatusModule.UNLOCK ? (
                 <DialogTrigger className="w-full">
                   <DropdownMenuItem
                     onClick={() => {
-                      setTypeAction("delete");
+                      setTypeAction("lock");
                     }}
                     className="flex items-center gap-2 cursor-pointer"
                   >
-                    <TrashIcon className="w-4 h-4 text-foreground" /> Hapus
+                    <LockIcon className="w-4 h-4 text-foreground" /> Kunci
                   </DropdownMenuItem>
                 </DialogTrigger>
-              </DropdownMenuContent>
-            </DropdownMenu>
-            <DialogContent
-              className={cn("sm:max-w-[425px]", {
-                "sm:max-w-[425px] md:max-w-[40rem] lg:max-w-[50rem] max-h-[80vh] overflow-auto": typeAction === "edit",
-              })}
-            >
-              {renderContent(typeAction)}
-            </DialogContent>
-          </Dialog>
-        )}
+              ) : null}
+              <DropdownMenuItem
+                onClick={() => {
+                  setOpenDialog(true);
+                  setTypeAction("delete");
+                }}
+                className="flex items-center gap-2 cursor-pointer"
+              >
+                <TrashIcon className="w-4 h-4 text-foreground" /> Hapus
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+          <DialogContent
+            className={cn("sm:max-w-[425px]", {
+              "sm:max-w-[425px] md:max-w-[40rem] lg:max-w-[50rem] max-h-[80vh] overflow-auto": typeAction === "edit",
+            })}
+          >
+            {renderContent(typeAction)}
+          </DialogContent>
+        </Dialog>
       </div>
     </div>
   );

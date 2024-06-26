@@ -11,8 +11,14 @@ export interface InputProps {
 }
 
 const InputTime = React.forwardRef<HTMLInputElement, InputProps>(({ onChange, value = "00:00" }, ref) => {
-  const [hour, setHour] = React.useState(value.split(":")[0] || "00");
-  const [minute, setMinute] = React.useState(value.split(":")[1] || "00");
+  const [hour, setHour] = React.useState(value.split(":")[0]);
+  const [minute, setMinute] = React.useState(value.split(":")[1]);
+
+  React.useEffect(() => {
+    setHour(value.split(":")[0]);
+    setMinute(value.split(":")[1]);
+  }, [value]);
+
   return (
     <Popover>
       <PopoverTrigger asChild>

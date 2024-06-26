@@ -22,6 +22,8 @@ type Props = {
 
 function FormModule({ isEdit }: Props) {
   const form = useFormContext<z.infer<typeof moduleSchema>>();
+
+  console.log(form.watch("sistem"));
   return (
     <Form {...form}>
       <form className="flex flex-col gap-3">
@@ -67,35 +69,115 @@ function FormModule({ isEdit }: Props) {
             </FormItem>
           )}
         />
-        <FormField
-          control={form.control}
-          name="sistem"
-          render={({ field }) => (
-            <FormItem className="w-full">
-              <FormLabel>Sistem</FormLabel>
-              <Select
-                onValueChange={(val) => {
-                  form.setValue("sistem", val);
-                  form.clearErrors("sistem");
-                }}
-                value={field.value}
-              >
+        {isEdit && form.watch("sistem") && (
+          <FormField
+            control={form.control}
+            name="sistem"
+            render={({ field }) => (
+              <FormItem className="w-full">
+                <FormLabel>Sistem edit</FormLabel>
+                <Select
+                  onValueChange={(val) => {
+                    form.setValue("sistem", val);
+                    form.clearErrors("sistem");
+                  }}
+                  value={form.watch("sistem")}
+                >
+                  <FormControl>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Pilih" />
+                    </SelectTrigger>
+                  </FormControl>
+                  <SelectContent>
+                    <SelectItem className="capitalize" value={SystemModule.OFFLINE}>
+                      {SystemModule.OFFLINE}
+                    </SelectItem>
+                    <SelectItem value={SystemModule.ONLINE}>{SystemModule.ONLINE}</SelectItem>
+                  </SelectContent>
+                </Select>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        )}
+        {!isEdit && (
+          <FormField
+            control={form.control}
+            name="sistem"
+            render={({ field }) => (
+              <FormItem className="w-full">
+                <FormLabel>Sistem</FormLabel>
+                <Select
+                  onValueChange={(val) => {
+                    form.setValue("sistem", val);
+                    form.clearErrors("sistem");
+                  }}
+                  value={field.value}
+                >
+                  <FormControl>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Pilih" />
+                    </SelectTrigger>
+                  </FormControl>
+                  <SelectContent>
+                    <SelectItem className="capitalize" value={SystemModule.OFFLINE}>
+                      {SystemModule.OFFLINE}
+                    </SelectItem>
+                    <SelectItem value={SystemModule.ONLINE}>{SystemModule.ONLINE}</SelectItem>
+                  </SelectContent>
+                </Select>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        )}
+        {form.watch("sistem") === SystemModule.ONLINE && (
+          <FormField
+            control={form.control}
+            name="link_zoom"
+            render={({ field }) => (
+              <FormItem className="w-full">
+                <FormLabel>Link Video Conference</FormLabel>
                 <FormControl>
-                  <SelectTrigger>
-                    <SelectValue placeholder="Pilih" />
-                  </SelectTrigger>
+                  <Input
+                    autoComplete="off"
+                    placeholder="https://"
+                    {...field}
+                    onChange={(e) => {
+                      form.setValue("link_zoom", e.target.value);
+                      form.clearErrors("link_zoom");
+                    }}
+                  />
                 </FormControl>
-                <SelectContent>
-                  <SelectItem className="capitalize" value={SystemModule.OFFLINE}>
-                    {SystemModule.OFFLINE}
-                  </SelectItem>
-                  <SelectItem value={SystemModule.ONLINE}>{SystemModule.ONLINE}</SelectItem>
-                </SelectContent>
-              </Select>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        )}
+        {form.watch("sistem") === SystemModule.OFFLINE && (
+          <FormField
+            control={form.control}
+            name="alamat"
+            render={({ field }) => (
+              <FormItem className="w-full">
+                <FormLabel>Alamat</FormLabel>
+                <FormControl>
+                  <Textarea
+                    className="resize-none"
+                    placeholder="Tulis alamat..."
+                    {...field}
+                    onChange={(e) => {
+                      form.setValue("alamat", e.target.value);
+                      form.clearErrors("alamat");
+                    }}
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        )}
+
         <div className="flex gap-3 flex-col md:flex-row">
           <FormField
             control={form.control}
@@ -136,6 +218,7 @@ function FormModule({ isEdit }: Props) {
                 <FormLabel>Waktu Mulai</FormLabel>
                 <FormControl>
                   <InputTime
+                    value={form.watch("start_time")}
                     onChange={(value) => {
                       form.setValue("start_time", value);
                       form.clearErrors("start_time");
@@ -154,6 +237,7 @@ function FormModule({ isEdit }: Props) {
                 <FormLabel>Waktu Selesai</FormLabel>
                 <FormControl>
                   <InputTime
+                    value={form.watch("end_time")}
                     onChange={(value) => {
                       form.setValue("end_time", value);
                       form.clearErrors("end_time");

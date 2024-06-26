@@ -30,3 +30,18 @@ export type RequestParamsGetModuleDto = {
 export type RequestParamsGetModuleDetailDto = {
   with?: string;
 };
+
+export type RequestBodyModuleDto = {
+  program_id: number;
+  nama: string;
+  deskripsi: string;
+  sistem: SystemModule;
+  start_date: string;
+  end_date: string;
+  link_zoom?: string | null;
+  alamat?: string | null;
+  materi?: {
+    nama: string;
+    url: string;
+  }[];
+};

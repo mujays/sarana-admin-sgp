@@ -7,6 +7,7 @@ import { ModuleType } from "@/services/module/types";
 import { Edit3Icon, EllipsisVerticalIcon, Loader2Icon, LockIcon, TrashIcon, UnlockIcon } from "lucide-react";
 import moment from "moment";
 import { useState } from "react";
+import EditModule from "./edit-module";
 
 type Props = {
   module: ModuleType;
@@ -14,12 +15,17 @@ type Props = {
 
 function ModuleCard({ module }: Props) {
   const [isLoading, setLoading] = useState(false);
+  const [isOpenDialog, setOpenDialog] = useState(false);
   const [typeAction, setTypeAction] = useState<"lock" | "unlock" | "edit" | "delete" | null>(null);
+
+  const toggleDialog = () => {
+    setOpenDialog(!isOpenDialog);
+  };
 
   const renderContent = (val: typeof typeAction) => {
     switch (val) {
       case "edit":
-        return;
+        return <EditModule toggleDialog={toggleDialog} moduleId={module.id} />;
       case "delete":
         return (
           <>
@@ -111,8 +117,7 @@ function ModuleCard({ module }: Props) {
         <div className="text-sm">
           <p className="font-bold">{module.nama}</p>
           <p className="text-gray-400">
-            {moment(module.start_date).format("dddd")}, {moment(module.start_date).format("LL")} | {moment(module.start_date).format("LT")} -{" "}
-            {moment(module.start_date).format("LT")}
+            {moment(module.start_date).format("dddd")}, {moment(module.start_date).format("LL")} | {moment(module.start_date).format("LT")} - {moment(module.end_date).format("LT")}
           </p>
         </div>
       </div>
@@ -129,7 +134,7 @@ function ModuleCard({ module }: Props) {
         {isLoading ? (
           <Loader2Icon className="animate-spin text-blue-500" />
         ) : (
-          <Dialog>
+          <Dialog open={isOpenDialog}>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" className="h-8 w-8 p-0">
@@ -138,9 +143,17 @@ function ModuleCard({ module }: Props) {
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
-                <DropdownMenuItem onClick={() => {}} className="flex items-center gap-2 cursor-pointer">
-                  <Edit3Icon className="w-4 h-4 text-foreground" /> Edit
-                </DropdownMenuItem>
+                <DialogTrigger className="w-full">
+                  <DropdownMenuItem
+                    onClick={() => {
+                      setTypeAction("edit");
+                      setOpenDialog(true);
+                    }}
+                    className="flex items-center gap-2 cursor-pointer"
+                  >
+                    <Edit3Icon className="w-4 h-4 text-foreground" /> Edit
+                  </DropdownMenuItem>
+                </DialogTrigger>
                 {module.status === StatusModule.LOCK ? (
                   <DialogTrigger className="w-full">
                     <DropdownMenuItem
@@ -177,7 +190,13 @@ function ModuleCard({ module }: Props) {
                 </DialogTrigger>
               </DropdownMenuContent>
             </DropdownMenu>
-            <DialogContent className="sm:max-w-[425px]">{renderContent(typeAction)}</DialogContent>
+            <DialogContent
+              className={cn("sm:max-w-[425px]", {
+                "sm:max-w-[425px] md:max-w-[40rem] lg:max-w-[50rem] max-h-[80vh] overflow-auto": typeAction === "edit",
+              })}
+            >
+              {renderContent(typeAction)}
+            </DialogContent>
           </Dialog>
         )}
       </div>

@@ -130,7 +130,7 @@ function EditProgram({ programId, isEdit, toggleEdit }: Props) {
           }
           await form.handleSubmit(onSubmit)();
         }}
-        title="Tambah Program"
+        title="Edit Program"
         trigger={
           <div
             onClick={() => {

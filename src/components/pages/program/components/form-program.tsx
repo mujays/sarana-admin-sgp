@@ -9,8 +9,6 @@ import { Calendar } from "@/components/shared/ui/calendar";
 import UploadPhoto from "@/components/shared/upload-photo";
 import { cn } from "@/lib/utils";
 import { programSchema } from "@/schema/program.schema";
-import ProgramService from "@/services/program/program.service";
-import { useQuery } from "@tanstack/react-query";
 import { CalendarIcon } from "lucide-react";
 import moment from "moment";
 import { DateRange } from "react-day-picker";
@@ -23,14 +21,6 @@ type Props = {
 
 function FormProgram({ isEdit }: Props) {
   const form = useFormContext<z.infer<typeof programSchema>>();
-
-  const { data: status } = useQuery({
-    queryKey: ["statusProgram"],
-    enabled: isEdit,
-    queryFn: async () => {
-      return await ProgramService.getStatus();
-    },
-  });
 
   return (
     <Form {...form}>

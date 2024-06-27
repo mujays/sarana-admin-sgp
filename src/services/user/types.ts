@@ -41,9 +41,10 @@ export type StudentType = {
 };
 
 export type RequestParamsGetUserDto = {
-  page: number;
-  page_size: number;
+  page?: number;
+  page_size?: number;
   with?: string;
+  select2?: boolean;
 };
 
 export type RequestParamsGetUserDetailDto = {
@@ -66,4 +67,5 @@ export type RequestBodyTeacherDto = {
   address: string;
   password?: string;
   avatar?: string;
+  status?: "aktif" | "nonaktif";
 };

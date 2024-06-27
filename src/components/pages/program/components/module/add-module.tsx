@@ -54,6 +54,7 @@ function AddModule({}: Props) {
         form.reset();
       }
       queryClient.invalidateQueries({ queryKey: ["modules", +programId, page] });
+      queryClient.invalidateQueries({ queryKey: ["modules", +programId] });
     } catch (error: any) {
       errorResponse(error);
       throw new Error("Terjadi kesalahan");

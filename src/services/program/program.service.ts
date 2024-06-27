@@ -21,6 +21,10 @@ const ProgramService = {
     const response = await axiosConfigProgram.put<ResponseMockupDto<ProgramType>>(`/program/${id}`, payload);
     return response.data;
   },
+  updateAny: async (id: number, payload: any) => {
+    const response = await axiosConfigProgram.patch<ResponseMockupDto<ProgramType>>(`/program/${id}`, payload);
+    return response.data;
+  },
   getOne: async (id: number, params: RequestParamsGetProgramDetailDto) => {
     const response = await axiosConfigProgram.get<ResponseMockupDto<ProgramType>>(`/program/${id}`, {
       params,

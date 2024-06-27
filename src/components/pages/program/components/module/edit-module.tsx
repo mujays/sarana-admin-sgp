@@ -78,6 +78,7 @@ function EditModule({ moduleId, toggleDialog }: Props) {
         toggleDialog();
       }
       queryClient.invalidateQueries({ queryKey: ["modules", +programId, page] });
+      queryClient.invalidateQueries({ queryKey: ["modules", +programId] });
       queryClient.invalidateQueries({ queryKey: ["module", moduleId] });
     } catch (error: any) {
       errorResponse(error);

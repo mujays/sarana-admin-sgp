@@ -88,7 +88,7 @@ function DetailData({ program }: DetailProps) {
     isFetching,
     refetch,
   } = useQuery({
-    queryKey: ["module", +programId],
+    queryKey: ["modules", +programId],
     queryFn: async () => {
       return await ModuleService.getAll({
         page: 1,

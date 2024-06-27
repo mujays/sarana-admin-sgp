@@ -10,7 +10,7 @@ import { useState } from "react";
 import EditModule from "./edit-module";
 import errorResponse from "@/lib/error";
 import { useQueryClient } from "@tanstack/react-query";
-import { useParams, useSearchParams } from "next/navigation";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
 import ModuleService from "@/services/module/module.service";
 import { toast } from "sonner";
 
@@ -24,6 +24,7 @@ function ModuleCard({ module }: Props) {
   const [typeAction, setTypeAction] = useState<"lock" | "unlock" | "edit" | "delete" | null>(null);
   const queryClient = useQueryClient();
   const searchParams = useSearchParams();
+  const router = useRouter();
   const page = searchParams.get("page") ?? "1";
   const { programId } = useParams();
 
@@ -65,6 +66,7 @@ function ModuleCard({ module }: Props) {
                       toast.success("Modul berhasil dihapus!");
                     }
                     queryClient.invalidateQueries({ queryKey: ["modules", +programId, page] });
+                    queryClient.invalidateQueries({ queryKey: ["modules", +programId] });
                     queryClient.invalidateQueries({ queryKey: ["module", module.id] });
                     setOpenDialog(false);
                   } catch (error: any) {
@@ -106,6 +108,7 @@ function ModuleCard({ module }: Props) {
                       toast.success("Modul berhasil di kunci!");
                     }
                     queryClient.invalidateQueries({ queryKey: ["modules", +programId, page] });
+                    queryClient.invalidateQueries({ queryKey: ["modules", +programId] });
                     queryClient.invalidateQueries({ queryKey: ["module", module.id] });
                     setOpenDialog(false);
                   } catch (error: any) {
@@ -147,6 +150,7 @@ function ModuleCard({ module }: Props) {
                       toast.success("Modul berhasil di buka!");
                     }
                     queryClient.invalidateQueries({ queryKey: ["modules", +programId, page] });
+                    queryClient.invalidateQueries({ queryKey: ["modules", +programId] });
                     queryClient.invalidateQueries({ queryKey: ["module", module.id] });
                     setOpenDialog(false);
                   } catch (error: any) {
@@ -167,7 +171,12 @@ function ModuleCard({ module }: Props) {
     }
   };
   return (
-    <div className="border rounded-lg px-4 py-2 flex justify-between items-center hover:bg-gray-100 cursor-pointer transition-colors">
+    <div
+      onClick={() => {
+        router.push(`/program/list/${programId}/module/${module.id}`);
+      }}
+      className="border rounded-lg px-4 py-2 flex justify-between items-center hover:bg-gray-100 cursor-pointer transition-colors"
+    >
       <div>
         <div className="text-sm">
           <p className="font-bold">{module.nama}</p>

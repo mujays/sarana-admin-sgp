@@ -7,12 +7,15 @@ import ModuleService from "@/services/module/module.service";
 import { ModuleType } from "@/services/module/types";
 import { useQuery } from "@tanstack/react-query";
 import moment from "moment";
-import { useParams } from "next/navigation";
+import { useParams, usePathname, useRouter, useSearchParams } from "next/navigation";
 import { LuRefreshCw } from "react-icons/lu";
 import "moment/locale/id";
 import { SystemModule } from "@/configs/enums";
 import { cn } from "@/lib/utils";
 import { useState } from "react";
+import AttachmentCard from "./components/attachment/attachment-card";
+import Paginate from "@/components/shared/paginate";
+import AddAttachment from "./components/attachment/add-attachment";
 
 type Props = {};
 
@@ -78,6 +81,17 @@ type DetailProps = {
 
 function DetailData({ module }: DetailProps) {
   const [tab, setTab] = useState<"materi" | "tugas">("materi");
+  const searchParams = useSearchParams();
+  const page = searchParams.get("page") ?? "1";
+  const pathname = usePathname();
+  const { push } = useRouter();
+
+  const handlePageChange = (page: number) => {
+    const params = new URLSearchParams(searchParams);
+    params.set("page", page.toString());
+    push(`${pathname}?${params.toString()}`);
+  };
+
   const {
     data: attachment,
     isLoading,
@@ -85,11 +99,11 @@ function DetailData({ module }: DetailProps) {
     isFetching,
     refetch,
   } = useQuery({
-    queryKey: ["attachment", module.id],
+    queryKey: ["attachments", module.id, page],
     enabled: tab === "tugas",
     queryFn: async () => {
       return await AttachmentService.getAll({
-        page: 1,
+        page: +page,
         page_size: 5,
       });
     },
@@ -170,8 +184,26 @@ function DetailData({ module }: DetailProps) {
                 </div>
               </div>
             ) : (
-              <div className="flex justify-between">
-                <p className="font-bold">Total Tugas : {attachment?.meta.total}</p>
+              <div className="space-y-4">
+                <div className="flex justify-between items-center">
+                  <p className="font-bold">Total Tugas : {attachment?.meta.total}</p>
+                  <AddAttachment />
+                </div>
+                <div className="space-y-2">
+                  {attachment?.data.map((att) => (
+                    <AttachmentCard key={att.id} attachment={att} />
+                  ))}
+                </div>
+                {attachment?.data && (
+                  <div className="mt-5">
+                    <Paginate
+                      currentPage={parseInt(page)}
+                      handlePageChange={handlePageChange}
+                      totalPages={Math.ceil(attachment!.meta.total / attachment!.meta!.per_page || 0)}
+                      visiblePage={3}
+                    />
+                  </div>
+                )}
               </div>
             )}
           </div>

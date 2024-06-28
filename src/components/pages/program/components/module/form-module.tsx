@@ -23,7 +23,6 @@ type Props = {
 function FormModule({ isEdit }: Props) {
   const form = useFormContext<z.infer<typeof moduleSchema>>();
 
-  console.log(form.watch("sistem"));
   return (
     <Form {...form}>
       <form className="flex flex-col gap-3">
@@ -75,7 +74,7 @@ function FormModule({ isEdit }: Props) {
             name="sistem"
             render={({ field }) => (
               <FormItem className="w-full">
-                <FormLabel>Sistem edit</FormLabel>
+                <FormLabel>Sistem</FormLabel>
                 <Select
                   onValueChange={(val) => {
                     form.setValue("sistem", val);

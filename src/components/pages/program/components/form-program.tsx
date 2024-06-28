@@ -78,7 +78,7 @@ function FormProgram({ isEdit }: Props) {
                   <Popover>
                     <PopoverTrigger asChild>
                       <FormControl>
-                        <Button variant={"outline"} className={cn("w-full pl-3 text-left font-normal", !form.watch("start_program") && "text-muted-foreground")}>
+                        <Button variant={"form"} className={cn("w-full pl-3 text-left font-normal", !form.watch("start_program") && "text-muted-foreground")}>
                           {form.watch("start_program") ? (
                             `${moment(form.watch("start_program")).format("LL")} - ${moment(form.watch("end_program")).format("LL")}`
                           ) : (
@@ -116,7 +116,7 @@ function FormProgram({ isEdit }: Props) {
                   <Popover>
                     <PopoverTrigger asChild>
                       <FormControl>
-                        <Button variant={"outline"} className={cn("w-full pl-3 text-left font-normal", !form.watch("start_pendaftaran") && "text-muted-foreground")}>
+                        <Button variant={"form"} className={cn("w-full pl-3 text-left font-normal", !form.watch("start_pendaftaran") && "text-muted-foreground")}>
                           {form.watch("start_pendaftaran") ? (
                             `${moment(form.watch("start_pendaftaran")).format("LL")} - ${moment(form.watch("end_pendaftaran")).format("LL")}`
                           ) : (

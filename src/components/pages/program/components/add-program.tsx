@@ -24,7 +24,7 @@ function AddProgram({}: Props) {
     defaultValues: {
       title: "",
       deskripsi: "",
-      price: null,
+      price: 0,
       url: "",
       tipe: "",
       goal: [],

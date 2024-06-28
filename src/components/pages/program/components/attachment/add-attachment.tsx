@@ -8,6 +8,10 @@ import { useParams, useSearchParams } from "next/navigation";
 import { FormProvider, useForm } from "react-hook-form";
 import { z } from "zod";
 import FormAttachment from "./form-attachment";
+import AttachmentService from "@/services/attachment/attachment.service";
+import moment from "moment";
+import { StatusAttachment, TypeAttachment } from "@/configs/enums";
+import { toast } from "sonner";
 
 function AddAttachment() {
   const queryClient = useQueryClient();
@@ -30,12 +34,20 @@ function AddAttachment() {
 
   async function onSubmit(values: z.infer<typeof attachmentSchema>) {
     try {
-      console.log(values);
-
-      //   if (res.success) {
-      //     toast.success("Modul berhasil ditambahkan!");
-      //     form.reset();
-      //   }
+      const res = await AttachmentService.add({
+        title: values.title,
+        deskripsi: values.deskripsi,
+        deadline: `${moment(values.deadline).format("YYYY-MM-DD")}`,
+        module_id: +moduleId,
+        for: values.for as TypeAttachment,
+        status: values.status as StatusAttachment,
+        link: values.link,
+        lampiran: [],
+      });
+      if (res.success) {
+        toast.success("Tugas berhasil ditambahkan!");
+        form.reset();
+      }
       queryClient.invalidateQueries({ queryKey: ["attachments", +moduleId, page] });
     } catch (error: any) {
       errorResponse(error);

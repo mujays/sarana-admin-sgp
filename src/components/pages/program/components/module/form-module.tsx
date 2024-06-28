@@ -55,7 +55,6 @@ function FormModule({ isEdit }: Props) {
               <FormLabel>Deskripsi</FormLabel>
               <FormControl>
                 <Textarea
-                  className="resize-none"
                   placeholder="Tulis deskripsi..."
                   {...field}
                   onChange={(e) => {

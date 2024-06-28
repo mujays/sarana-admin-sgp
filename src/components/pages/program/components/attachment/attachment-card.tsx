@@ -12,6 +12,7 @@ import { Edit3Icon, EllipsisVerticalIcon, Loader2Icon, TrashIcon } from "lucide-
 import moment from "moment";
 import { cn } from "@/lib/utils";
 import { TypeAttachment } from "@/configs/enums";
+import EditAttachment from "./edit-attachment";
 
 type Props = {
   attachment: AttachmentType;
@@ -33,10 +34,14 @@ function AttachmentCard({ attachment }: Props) {
     }
   };
 
+  const toggleDialog = () => {
+    setOpenDialog(!isOpenDialog);
+  };
+
   const renderContent = (val: typeof typeAction) => {
     switch (val) {
       case "edit":
-        return "";
+        return <EditAttachment toggleDialog={toggleDialog} attachmentId={attachment.id} />;
       case "delete":
         return (
           <>
@@ -61,8 +66,6 @@ function AttachmentCard({ attachment }: Props) {
                       toast.success("Tugas berhasil dihapus!");
                     }
                     queryClient.invalidateQueries({ queryKey: ["attachments", +moduleId, page] });
-                    queryClient.invalidateQueries({ queryKey: ["modules", +moduleId] });
-                    queryClient.invalidateQueries({ queryKey: ["module", module.id] });
                     setOpenDialog(false);
                   } catch (error: any) {
                     errorResponse(error);

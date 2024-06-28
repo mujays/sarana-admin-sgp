@@ -16,6 +16,21 @@ export type AttachmentType = {
   }[];
 };
 
+export type RequestBodyAttachmentDto = {
+  module_id: number;
+  title: string;
+  deskripsi: string;
+  status: StatusAttachment;
+  for: TypeAttachment;
+  link?: string;
+  deadline: string;
+  lampiran?: {
+    name: string;
+    url: string;
+    ext: string;
+  }[];
+};
+
 export type RequestParamsGetAttachmentDto = {
   page: number;
   page_size: number;

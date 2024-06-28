@@ -15,7 +15,7 @@ function Topbar() {
         <Link
           href={"/program/list/" + programId + el.path}
           className={cn("px-10 whitespace-nowrap hover:bg-primary hover:text-background transition-colors h-full flex items-center cursor-pointer", {
-            "border-b-2 border-primary": getLastPath(pathname) === getLastPath(el.path),
+            "border-b-2 border-primary": getLastPath(pathname).startsWith(getLastPath(el.path)),
           })}
           key={el.path}
         >

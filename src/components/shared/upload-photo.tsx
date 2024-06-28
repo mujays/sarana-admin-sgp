@@ -39,7 +39,7 @@ function UploadPhoto({ label, title, onChange, value, error, onDelete, descripti
 
   useEffect(() => {
     setBlobImage(value);
-    setProcessUpload(100);
+    // setProcessUpload(100);
   }, [value]);
 
   const handleUpload = async (e: ChangeEvent<HTMLInputElement>) => {
@@ -79,6 +79,7 @@ function UploadPhoto({ label, title, onChange, value, error, onDelete, descripti
     }
   };
 
+  console.log(processUpload);
   return (
     <div className="w-full">
       <label>{title}</label>

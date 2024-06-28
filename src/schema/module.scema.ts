@@ -4,7 +4,7 @@ import * as z from "zod";
 export const moduleSchema = z
   .object({
     nama: z.string().min(1, "nama modul harus di isi"),
-    deskripsi: z.string().min(1, "deskripsi harus di isi").max(200, "deskripsi terlalu panjang, maksimal 200 karakter"),
+    deskripsi: z.string().min(1, "deskripsi harus di isi"),
     sistem: z.string().min(1, "sistem harus dipilih"),
     start_time: z.string().min(1, "waktu mulai harus di pilih"),
     end_time: z.string().min(1, "waktu selesai harus di pilih"),

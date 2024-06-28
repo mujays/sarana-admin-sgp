@@ -195,7 +195,7 @@ function FormAttachment({ isEdit }: Props) {
           render={({ field }) => (
             <FormItem className="flex-[2]">
               <FormLabel className="block md:inline">Deadline</FormLabel>
-              <Popover modal>
+              <Popover>
                 <PopoverTrigger asChild>
                   <FormControl>
                     <Button variant={"form"} className={cn("w-full pl-3 text-left font-normal", !form.watch("deadline") && "text-muted-foreground")}>

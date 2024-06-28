@@ -2,7 +2,7 @@ import * as z from "zod";
 
 export const programSchema = z.object({
   title: z.string().min(1, "nama program harus diisi"),
-  price: z.number().min(0, "harga harus diisi").nullable(),
+  price: z.number().min(10000, "harga minimal Rp. 10.000").nullable(),
   capacity: z.number().nullable(),
   start_pendaftaran: z
     .date()
@@ -23,6 +23,6 @@ export const programSchema = z.object({
   tipe: z.string().min(1, "tipe harus dipilih"),
   status: z.string().nullable().optional(),
   url: z.string().min(1, "thumbnail masih kosong"),
-  deskripsi: z.string().min(1, "deskripsi harus diisi").max(200, "deskripsi terlalu panjang, maksimal 200 karakter"),
+  deskripsi: z.string().min(1, "deskripsi harus diisi"),
   goal: z.string().array().min(1, "isi goal setidaknya 1"),
 });

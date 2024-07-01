@@ -4,9 +4,8 @@ import ProgramService from "@/services/program/program.service";
 import { ProgramType } from "@/services/program/types";
 import { useQueryClient } from "@tanstack/react-query";
 import { useSearchParams } from "next/navigation";
-import { FaEye, FaTrash } from "react-icons/fa";
+import { FaEdit, FaEye, FaTrash } from "react-icons/fa";
 import { toast } from "sonner";
-import EditProgram from "./edit-program";
 import { useState } from "react";
 import Link from "next/link";
 
@@ -42,7 +41,9 @@ function ActionProgram({ data }: Props) {
       <Link href={`/program/list/${data.id}/detail`} className="bg-violet-500 cursor-pointer text-white p-2 rounded-lg">
         <FaEye />
       </Link>
-      <EditProgram programId={data.id} isEdit={isEdit} toggleEdit={toggleEdit} />
+      <Link href={`/program/edit/${data.id}`} className="bg-success cursor-pointer text-foreground p-2 rounded-lg">
+        <FaEdit />
+      </Link>
       <ModalConfirmAsync title="Hapus" description="Data yang dihapus akan hilang permanen, apakah yakin?" onConfirm={handleDelete}>
         <div className="bg-error cursor-pointer text-foreground p-2 rounded-lg">
           <FaTrash />

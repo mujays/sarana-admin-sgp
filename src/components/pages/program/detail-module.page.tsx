@@ -105,6 +105,7 @@ function DetailData({ module }: DetailProps) {
       return await AttachmentService.getAll({
         page: +page,
         page_size: 5,
+        module: module.id,
       });
     },
   });
@@ -157,6 +158,10 @@ function DetailData({ module }: DetailProps) {
         {/* TUGAS */}
         {tab === "tugas" && (
           <div className="py-3">
+            <div className="flex justify-between items-center mb-3">
+              <p className="font-bold">Total Tugas : {attachment?.meta.total}</p>
+              <AddAttachment />
+            </div>
             {isLoading ? (
               <div className="space-y-3">
                 <Skeleton className="h-20 w-full bg-gray-200" />
@@ -185,10 +190,6 @@ function DetailData({ module }: DetailProps) {
               </div>
             ) : (
               <div className="space-y-4">
-                <div className="flex justify-between items-center">
-                  <p className="font-bold">Total Tugas : {attachment?.meta.total}</p>
-                  <AddAttachment />
-                </div>
                 <div className="space-y-2">
                   {attachment?.data.map((att) => (
                     <AttachmentCard key={att.id} attachment={att} />

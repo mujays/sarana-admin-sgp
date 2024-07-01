@@ -179,7 +179,7 @@ function EditProgram({ programId, isEdit, toggleEdit }: Props) {
             </div>
           </div>
         ) : (
-          <FormProgram isEdit />
+          <FormProgram />
         )}
       </ModalAsync>
     </FormProvider>

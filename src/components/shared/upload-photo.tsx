@@ -35,10 +35,14 @@ function UploadPhoto({ label, title, onChange, value, error, onDelete, descripti
   const [processUpload, setProcessUpload] = useState(value ? 100 : 0);
   const [cancelToken, setCancelToken] = useState<CancelTokenSource>();
   const [blobImage, setBlobImage] = useState(value);
+  const [valueImage, setValueImage] = useState("");
   const [errorMsg, setErrorMsg] = useState(error);
 
   useEffect(() => {
-    setBlobImage(value);
+    if (value) {
+      setBlobImage(value);
+      setValueImage(value);
+    }
     // setProcessUpload(100);
   }, [value]);
 
@@ -50,6 +54,7 @@ function UploadPhoto({ label, title, onChange, value, error, onDelete, descripti
         validateImage({ img: fileImg, extPermissions: ["image/jpg", "image/jpeg", "image/png", "image/PNG"], maxSize: 5000000 });
         const blob = URL.createObjectURL(fileImg);
         setBlobImage(blob);
+        setValueImage("");
 
         const source = axios.CancelToken.source();
         setCancelToken(source);
@@ -67,6 +72,7 @@ function UploadPhoto({ label, title, onChange, value, error, onDelete, descripti
           cancelToken: source.token,
         });
         onChange(response.data.data);
+        setValueImage(response.data.data);
       }
     } catch (error: any) {
       setProcessUpload(100);
@@ -123,14 +129,15 @@ function UploadPhoto({ label, title, onChange, value, error, onDelete, descripti
         {blobImage && (
           <div
             className={cn("absolute inset-0 flex justify-center items-center bg-black/70 opacity-0", {
-              "hover:opacity-100 transition-opacity opacity-0": processUpload === 100,
-              "opacity-100": processUpload < 100,
+              "hover:opacity-100 transition-opacity opacity-0": processUpload === 100 || valueImage,
+              "opacity-100": processUpload < 100 && !valueImage,
             })}
           >
-            {processUpload === 100 ? (
+            {processUpload === 100 || valueImage ? (
               <div
                 onClick={() => {
                   setBlobImage("");
+                  setValueImage("");
                   onDelete();
                 }}
                 className="text-white w-8 h-8 rounded-full border border-white flex justify-center items-center cursor-pointer"

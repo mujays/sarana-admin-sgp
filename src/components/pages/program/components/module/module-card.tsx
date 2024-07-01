@@ -7,12 +7,12 @@ import { ModuleType } from "@/services/module/types";
 import { Edit3Icon, EllipsisVerticalIcon, Loader2Icon, LockIcon, TrashIcon, UnlockIcon } from "lucide-react";
 import moment from "moment";
 import { useState } from "react";
-import EditModule from "./edit-module";
 import errorResponse from "@/lib/error";
 import { useQueryClient } from "@tanstack/react-query";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import ModuleService from "@/services/module/module.service";
 import { toast } from "sonner";
+import Link from "next/link";
 
 type Props = {
   module: ModuleType;
@@ -40,8 +40,6 @@ function ModuleCard({ module }: Props) {
 
   const renderContent = (val: typeof typeAction) => {
     switch (val) {
-      case "edit":
-        return <EditModule toggleDialog={toggleDialog} moduleId={module.id} />;
       case "delete":
         return (
           <>
@@ -208,17 +206,11 @@ function ModuleCard({ module }: Props) {
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            <DialogTrigger className="w-full">
-              <DropdownMenuItem
-                onClick={() => {
-                  setTypeAction("edit");
-                  setOpenDialog(true);
-                }}
-                className="flex items-center gap-2 cursor-pointer"
-              >
+            <DropdownMenuItem asChild>
+              <Link href={`/program/list/${programId}/module/edit/${module.id}`} className="flex items-center gap-2 cursor-pointer">
                 <Edit3Icon className="w-4 h-4 text-foreground" /> Edit
-              </DropdownMenuItem>
-            </DialogTrigger>
+              </Link>
+            </DropdownMenuItem>
             {module.status === StatusModule.LOCK ? (
               <DialogTrigger className="w-full">
                 <DropdownMenuItem

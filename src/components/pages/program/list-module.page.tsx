@@ -1,5 +1,4 @@
 "use client";
-
 import { Button } from "@/components/shared/button";
 import BodyContent from "@/components/shared/layout/body-content";
 import { Skeleton } from "@/components/shared/skeleton";
@@ -9,7 +8,7 @@ import { useParams, usePathname, useRouter, useSearchParams } from "next/navigat
 import { LuRefreshCw } from "react-icons/lu";
 import ModuleCard from "./components/module/module-card";
 import Paginate from "@/components/shared/paginate";
-import AddModule from "./components/module/add-module";
+import Link from "next/link";
 
 function ListModule() {
   const { programId } = useParams();
@@ -41,7 +40,11 @@ function ListModule() {
     push(`${pathname}?${params.toString()}`);
   };
 
-  const rightComp = () => <AddModule />;
+  const rightComp = () => (
+    <Button asChild>
+      <Link href={`/program/list/${programId}/module/add`}>Tambah Modul</Link>
+    </Button>
+  );
 
   return (
     <BodyContent title="List Semua Modul / Jejak" headerRight={rightComp()}>

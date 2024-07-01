@@ -1,30 +1,163 @@
+/* eslint-disable react-hooks/exhaustive-deps */
+"use client";
+
 import { Button } from "@/components/shared/button";
 import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/shared/form";
 import { Input } from "@/components/shared/input";
 import MultipleInput from "@/components/shared/multiple-input";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/shared/popover";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/shared/select";
+import { Skeleton } from "@/components/shared/skeleton";
 import { Textarea } from "@/components/shared/textarea";
 import { Calendar } from "@/components/shared/ui/calendar";
 import UploadPhoto from "@/components/shared/upload-photo";
+import errorResponse from "@/lib/error";
 import { cn } from "@/lib/utils";
 import { programSchema } from "@/schema/program.schema";
-import { CalendarIcon } from "lucide-react";
+import ProgramService from "@/services/program/program.service";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { CalendarIcon, Loader2Icon } from "lucide-react";
 import moment from "moment";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
+import { useEffect } from "react";
 import { DateRange } from "react-day-picker";
-import { useFormContext } from "react-hook-form";
+import { useForm } from "react-hook-form";
+import { LuRefreshCw } from "react-icons/lu";
+import { toast } from "sonner";
 import { z } from "zod";
 
-type Props = {
-  isEdit?: boolean;
-};
+function FormProgram() {
+  const queryClient = useQueryClient();
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const page = searchParams.get("page") ?? "1";
+  const { programId } = useParams();
 
-function FormProgram({ isEdit }: Props) {
-  const form = useFormContext<z.infer<typeof programSchema>>();
+  const {
+    data: program,
+    isLoading,
+    isError,
+    isFetching,
+    refetch,
+  } = useQuery({
+    queryKey: ["program", programId],
+    enabled: !!programId,
+    queryFn: async () => {
+      return await ProgramService.getOne(+programId, {
+        with: "goal",
+      });
+    },
+  });
 
-  return (
+  const form = useForm<z.infer<typeof programSchema>>({
+    resolver: zodResolver(programSchema),
+    defaultValues: {
+      title: "",
+      deskripsi: "",
+      price: 0,
+      url: "",
+      tipe: "",
+      goal: [],
+      start_pendaftaran: null,
+      end_pendaftaran: null,
+      start_program: null,
+      end_program: null,
+      capacity: null,
+      status: null,
+    },
+  });
+
+  useEffect(() => {
+    if (programId && program) {
+      form.setValue("title", program.data.title);
+      form.setValue("deskripsi", program.data.deskripsi);
+      form.setValue("start_pendaftaran", new Date(program.data.start_pendaftaran));
+      form.setValue("end_pendaftaran", new Date(program.data.end_pendaftaran));
+      form.setValue("start_program", new Date(program.data.start_program));
+      form.setValue("end_program", new Date(program.data.end_program));
+      form.setValue("capacity", program.data.capacity);
+      form.setValue("tipe", program.data.tipe);
+      form.setValue("status", program.data.status);
+      form.setValue("price", program.data.harga);
+      form.setValue("url", program.data.url);
+      form.setValue(
+        "goal",
+        program.data.goal.map((val) => val.name)
+      );
+    }
+  }, [program]);
+
+  async function onSubmit(values: z.infer<typeof programSchema>) {
+    try {
+      if (!programId) {
+        const res = await ProgramService.add({
+          title: values.title,
+          tipe: values.tipe,
+          ...(values.capacity && { capacity: values.capacity }),
+          deskripsi: values.deskripsi,
+          url: values.url,
+          harga: values.price || 0,
+          start_program: moment(values.start_program).format("YYYY-MM-DD"),
+          end_program: moment(values.end_program).format("YYYY-MM-DD"),
+          start_pendaftaran: moment(values.start_pendaftaran).format("YYYY-MM-DD"),
+          end_pendaftaran: moment(values.end_pendaftaran).format("YYYY-MM-DD"),
+          goal: values.goal.map((val) => ({ name: val })),
+          meta: [
+            {
+              name: "title",
+              value: values.title,
+            },
+            {
+              name: "description",
+              value: values.deskripsi,
+            },
+          ],
+        });
+        if (res.success) {
+          toast.success("Program berhasil ditambahkan!");
+          router.replace("/program/list");
+        }
+      } else {
+        const res = await ProgramService.update(+programId, {
+          title: values.title,
+          tipe: values.tipe,
+          ...(values.capacity && { capacity: values.capacity }),
+          deskripsi: values.deskripsi,
+          url: values.url,
+          harga: values.price || 0,
+          start_program: moment(values.start_program).format("YYYY-MM-DD"),
+          end_program: moment(values.end_program).format("YYYY-MM-DD"),
+          start_pendaftaran: moment(values.start_pendaftaran).format("YYYY-MM-DD"),
+          end_pendaftaran: moment(values.end_pendaftaran).format("YYYY-MM-DD"),
+          goal: values.goal.map((val) => ({ name: val })),
+          meta: [
+            {
+              name: "title",
+              value: values.title,
+            },
+            {
+              name: "description",
+              value: values.deskripsi,
+            },
+          ],
+        });
+        if (res.success) {
+          toast.success("Program berhasil diubah!");
+          router.replace("/program/list");
+        }
+        queryClient.invalidateQueries({ queryKey: ["program", programId] });
+      }
+      queryClient.invalidateQueries({ queryKey: ["programs", page] });
+    } catch (error: any) {
+      errorResponse(error);
+      throw new Error("Terjadi kesalahan");
+    }
+  }
+
+  const renderForm = () => (
     <Form {...form}>
-      <form className="flex flex-col gap-3">
+      <form onSubmit={form.handleSubmit(onSubmit)} className="bg-background p-4 rounded-lg flex flex-col gap-3">
         <FormField
           control={form.control}
           name="title"
@@ -54,6 +187,7 @@ function FormProgram({ isEdit }: Props) {
               <FormLabel>Deskripsi</FormLabel>
               <FormControl>
                 <Textarea
+                  rows={10}
                   className="resize-none"
                   placeholder="Tulis deskripsi..."
                   {...field}
@@ -178,7 +312,7 @@ function FormProgram({ isEdit }: Props) {
                 </FormItem>
               )}
             />
-            {isEdit && form.watch("tipe") && (
+            {programId && form.watch("tipe") && (
               <FormField
                 control={form.control}
                 name="tipe"
@@ -207,7 +341,7 @@ function FormProgram({ isEdit }: Props) {
                 )}
               />
             )}
-            {!isEdit && (
+            {!programId && (
               <FormField
                 control={form.control}
                 name="tipe"
@@ -298,8 +432,52 @@ function FormProgram({ isEdit }: Props) {
             />
           </div>
         </div>
+        <div className="flex justify-end items-center gap-3">
+          <Button disabled={form.formState.isSubmitting} variant="default" size="sm" className="w-20" type="submit">
+            {form.formState.isSubmitting ? <Loader2Icon className="animate-spin" /> : "Simpan"}
+          </Button>
+        </div>
       </form>
     </Form>
+  );
+
+  return !programId ? (
+    renderForm()
+  ) : isLoading ? (
+    <div className="space-y-3">
+      <Skeleton className="h-28 w-full bg-gray-200" />
+      <div className="grid grid-cols-2 gap-3">
+        <Skeleton className="h-14 w-full bg-gray-200" />
+        <Skeleton className="h-14 w-full bg-gray-200" />
+        <Skeleton className="h-14 w-full bg-gray-200" />
+        <Skeleton className="h-14 w-full bg-gray-200" />
+      </div>
+      <Skeleton className="h-20 w-full bg-gray-200" />
+      <Skeleton className="h-20 w-full bg-gray-200" />
+      <Skeleton className="h-20 w-full bg-gray-200" />
+    </div>
+  ) : isError && !isFetching ? (
+    <div className="w-full flex justify-center">
+      <div className="flex flex-col items-center gap-2">
+        <p>Terjadi kesalahan</p>
+        <Button
+          size="sm"
+          onClick={() => {
+            refetch();
+          }}
+        >
+          <LuRefreshCw size={24} />
+        </Button>
+      </div>
+    </div>
+  ) : !program?.data ? (
+    <div className="flex justify-center">
+      <div className="text-center space-y-2">
+        <p>Program Tidak Ditemukan</p>
+      </div>
+    </div>
+  ) : (
+    renderForm()
   );
 }
 

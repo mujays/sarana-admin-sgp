@@ -10,7 +10,7 @@ import { PAGE_SIZE } from "@/configs/app.config";
 import { useQuery } from "@tanstack/react-query";
 import ProgramService from "@/services/program/program.service";
 import useProgram from "./hooks/useProgram";
-import AddProgram from "./components/add-program";
+import Link from "next/link";
 
 function ListProgram() {
   const searchParams = useSearchParams();
@@ -43,7 +43,14 @@ function ListProgram() {
   };
 
   return (
-    <BodyContent title="Program" headerRight={<AddProgram />}>
+    <BodyContent
+      title="Program"
+      headerRight={
+        <Button asChild>
+          <Link href="/program/add">Tambah Program</Link>
+        </Button>
+      }
+    >
       <div className="pt-5">
         {isLoading ? (
           <LoadingTable />

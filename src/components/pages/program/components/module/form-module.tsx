@@ -1,3 +1,5 @@
+/* eslint-disable react-hooks/exhaustive-deps */
+"use client";
 import { Button } from "@/components/shared/button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/shared/form";
 import { Input } from "@/components/shared/input";
@@ -8,24 +10,123 @@ import { Calendar } from "@/components/shared/ui/calendar";
 import { SystemModule } from "@/configs/enums";
 import { cn } from "@/lib/utils";
 import { moduleSchema } from "@/schema/module.scema";
-import { CalendarIcon } from "lucide-react";
+import { CalendarIcon, Loader2Icon } from "lucide-react";
 import moment from "moment";
-import { useFormContext } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { z } from "zod";
 import "moment/locale/id";
 import { InputTime } from "@/components/shared/input-time";
 import UploadMultiple from "@/components/shared/upload-multiple";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
+import { zodResolver } from "@hookform/resolvers/zod";
+import ModuleService from "@/services/module/module.service";
+import { toast } from "sonner";
+import errorResponse from "@/lib/error";
+import { useEffect } from "react";
+import { Skeleton } from "@/components/shared/skeleton";
+import { LuRefreshCw } from "react-icons/lu";
 
 type Props = {
   isEdit?: boolean;
 };
 
 function FormModule({ isEdit }: Props) {
-  const form = useFormContext<z.infer<typeof moduleSchema>>();
+  const queryClient = useQueryClient();
+  const searchParams = useSearchParams();
+  const page = searchParams.get("page") ?? "1";
+  const { programId, moduleId } = useParams();
+  const router = useRouter();
 
-  return (
+  const {
+    data: module,
+    isLoading,
+    isError,
+    isFetching,
+    refetch,
+  } = useQuery({
+    queryKey: ["module", moduleId],
+    enabled: !!moduleId,
+    queryFn: async () => {
+      return await ModuleService.getOne(+moduleId, {});
+    },
+  });
+
+  const form = useForm<z.infer<typeof moduleSchema>>({
+    resolver: zodResolver(moduleSchema),
+    defaultValues: {
+      nama: "",
+      deskripsi: "",
+      alamat: "",
+      date: null,
+      link_zoom: "",
+      materi: [],
+      sistem: "",
+      start_time: "00:00",
+      end_time: "00:00",
+    },
+  });
+
+  async function onSubmit(values: z.infer<typeof moduleSchema>) {
+    try {
+      if (!moduleId) {
+        const res = await ModuleService.add({
+          nama: values.nama,
+          deskripsi: values.deskripsi,
+          start_date: `${moment(values.date).format("YYYY-MM-DD")} ${values.start_time}`,
+          end_date: `${moment(values.date).format("YYYY-MM-DD")} ${values.end_time}`,
+          program_id: +programId,
+          sistem: values.sistem as SystemModule,
+          link_zoom: values.link_zoom,
+          alamat: values.alamat,
+        });
+
+        if (res.success) {
+          toast.success("Modul berhasil ditambahkan!");
+          form.reset();
+        }
+      } else {
+        const res = await ModuleService.update(+moduleId, {
+          nama: values.nama,
+          deskripsi: values.deskripsi,
+          start_date: `${moment(values.date).format("YYYY-MM-DD")} ${values.start_time}`,
+          end_date: `${moment(values.date).format("YYYY-MM-DD")} ${values.end_time}`,
+          program_id: +programId,
+          sistem: values.sistem as SystemModule,
+          link_zoom: values.link_zoom,
+          alamat: values.alamat,
+        });
+
+        if (res.success) {
+          toast.success("Modul berhasil diubah!");
+          form.reset();
+        }
+        queryClient.invalidateQueries({ queryKey: ["module", moduleId] });
+      }
+      queryClient.invalidateQueries({ queryKey: ["modules", +programId, page] });
+      queryClient.invalidateQueries({ queryKey: ["modules", +programId] });
+      router.push(`/program/list/${programId}/module`);
+    } catch (error: any) {
+      errorResponse(error);
+    }
+  }
+
+  useEffect(() => {
+    if (module) {
+      form.setValue("nama", module.data.nama);
+      form.setValue("deskripsi", module.data.deskripsi);
+      form.setValue("sistem", module.data.sistem);
+      module.data.alamat && form.setValue("alamat", module.data.alamat);
+      module.data.link_zoom && form.setValue("link_zoom", module.data.link_zoom);
+      form.setValue("date", new Date(module.data.start_date));
+      form.setValue("start_time", moment(module.data.start_date).format("LT").split(".").join(":"));
+      form.setValue("end_time", moment(module.data.end_date).format("LT").split(".").join(":"));
+    }
+  }, [module]);
+
+  const renderForm = () => (
     <Form {...form}>
-      <form className="flex flex-col gap-3">
+      <form onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col gap-3 bg-background p-4 rounded-lg">
         <FormField
           control={form.control}
           name="nama"
@@ -67,7 +168,7 @@ function FormModule({ isEdit }: Props) {
             </FormItem>
           )}
         />
-        {isEdit && form.watch("sistem") && (
+        {moduleId && form.watch("sistem") && (
           <FormField
             control={form.control}
             name="sistem"
@@ -98,7 +199,7 @@ function FormModule({ isEdit }: Props) {
             )}
           />
         )}
-        {!isEdit && (
+        {!moduleId && (
           <FormField
             control={form.control}
             name="sistem"
@@ -248,8 +349,52 @@ function FormModule({ isEdit }: Props) {
           />
         </div>
         <UploadMultiple />
+        <div className="flex justify-end items-center gap-3">
+          <Button disabled={form.formState.isSubmitting} variant="default" size="sm" className="w-20" type="submit">
+            {form.formState.isSubmitting ? <Loader2Icon className="animate-spin" /> : "Simpan"}
+          </Button>
+        </div>
       </form>
     </Form>
+  );
+
+  return !moduleId ? (
+    renderForm()
+  ) : isLoading ? (
+    <div className="space-y-3">
+      <Skeleton className="h-28 w-full bg-gray-200" />
+      <div className="grid grid-cols-2 gap-3">
+        <Skeleton className="h-14 w-full bg-gray-200" />
+        <Skeleton className="h-14 w-full bg-gray-200" />
+        <Skeleton className="h-14 w-full bg-gray-200" />
+        <Skeleton className="h-14 w-full bg-gray-200" />
+      </div>
+      <Skeleton className="h-20 w-full bg-gray-200" />
+      <Skeleton className="h-20 w-full bg-gray-200" />
+      <Skeleton className="h-20 w-full bg-gray-200" />
+    </div>
+  ) : isError && !isFetching ? (
+    <div className="w-full flex justify-center">
+      <div className="flex flex-col items-center gap-2">
+        <p>Terjadi kesalahan</p>
+        <Button
+          size="sm"
+          onClick={() => {
+            refetch();
+          }}
+        >
+          <LuRefreshCw size={24} />
+        </Button>
+      </div>
+    </div>
+  ) : !module?.data ? (
+    <div className="flex justify-center">
+      <div className="text-center space-y-2">
+        <p>Modul Tidak Ditemukan</p>
+      </div>
+    </div>
+  ) : (
+    renderForm()
   );
 }
 

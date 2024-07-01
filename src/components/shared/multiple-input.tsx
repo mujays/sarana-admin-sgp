@@ -1,8 +1,8 @@
 import { PlusIcon, TrashIcon } from "lucide-react";
-import { Button } from "./button";
 import { Input } from "./input";
 import { useEffect, useState } from "react";
 import { generateRandomAlphaNumeric } from "@/lib/utils";
+import { Button } from "./button";
 
 type Props = {
   label: string;
@@ -45,11 +45,14 @@ function MultipleInput({ label, value, placeholder, onChange, error }: Props) {
             onKeyDown={(e) => {
               if (e.key === "Enter") {
                 submitData();
+                e.preventDefault();
               }
             }}
           />
-          <Button type="button" onClick={submitData} variant="violet">
-            <PlusIcon />
+          <Button asChild variant="violet">
+            <div className="cursor-pointer" onClick={submitData}>
+              <PlusIcon />
+            </div>
           </Button>
         </div>
         <p className="text-sm text-destructive">{error || errorMessage}</p>

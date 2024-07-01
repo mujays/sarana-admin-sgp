@@ -28,7 +28,7 @@ function ModalAsync({ children, onConfirm, title, description, trigger, onClose 
       >
         {trigger}
       </DialogTrigger>
-      <DialogContent className="sm:max-w-[425px] md:max-w-[40rem] lg:max-w-[50rem] max-h-[80vh] overflow-auto">
+      <DialogContent className="sm:max-w-[425px] md:max-w-[40rem] lg:max-w-[50rem] max-h-[90vh] overflow-auto">
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
           {description && <DialogDescription>{description}</DialogDescription>}

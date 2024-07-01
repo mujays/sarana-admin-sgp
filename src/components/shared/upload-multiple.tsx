@@ -1,26 +1,49 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import { generateRandomAlphaNumeric } from "@/lib/utils";
+import axiosConfigProgram from "@/configs/axios.program";
+import { cn, generateRandomAlphaNumeric } from "@/lib/utils";
+import { ResponseMockupDto } from "@/types/mockup.type";
+import axios from "axios";
 import { EyeIcon, PlusIcon, TrashIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import { FaFilePdf, FaRegFileExcel, FaRegFileImage, FaRegFileWord } from "react-icons/fa";
 import { FaNoteSticky, FaRegFileZipper } from "react-icons/fa6";
 
-type Props = {};
+type Props = {
+  placeholder: string;
+  onChange: (value: { filename: string; ext: string; url: string; id: string }[]) => void;
+};
 
-function UploadMultiple({}: Props) {
+function UploadMultiple({ placeholder, onChange }: Props) {
   const [fileUploaded, setFileUploaded] = useState<{ id: string; file: File }[]>([]);
+
+  const [successFiles, setSuccessFiles] = useState<{ filename: string; ext: string; url: string; id: string }[]>([]);
 
   const deleteFile = (id: string) => {
     const hasDeleted = fileUploaded.filter((f) => f.id !== id);
+    const hasDeletedSuccess = successFiles.filter((f) => f.id !== id);
     setFileUploaded(hasDeleted);
+    setSuccessFiles(hasDeletedSuccess);
   };
+
+  useEffect(() => {
+    if (successFiles.length) {
+      onChange(successFiles);
+    }
+  }, [successFiles]);
 
   return (
     <div className="space-y-3">
-      <label>Upload</label>
+      <label>{placeholder}</label>
       <div className="flex flex-wrap gap-3">
         {fileUploaded.map((file) => (
-          <ItemUploaded key={file.id} file={file} deleteFile={deleteFile} />
+          <ItemUploaded
+            key={file.id}
+            file={file}
+            deleteFile={deleteFile}
+            onChange={(val) => {
+              setSuccessFiles([...successFiles, val]);
+            }}
+          />
         ))}
         <div className="border border-dashed hover:bg-gray-200 w-20 h-20 rounded-lg">
           <label htmlFor="file-upload" className="w-full h-full cursor-pointer flex justify-center items-center">
@@ -32,7 +55,6 @@ function UploadMultiple({}: Props) {
             className="hidden"
             onChange={(e) => {
               if (e.target.files) {
-                console.log(e.target.files[0].name.split(".").pop());
                 setFileUploaded([
                   ...fileUploaded,
                   {
@@ -56,22 +78,80 @@ type ItemUploadedProps = {
     file: File;
   };
   deleteFile: (id: string) => void;
+  onChange: (value: { filename: string; ext: string; url: string; id: string }) => void;
 };
-function ItemUploaded({ file }: ItemUploadedProps) {
-  const [blobFile, setBlobFile] = useState("");
+function ItemUploaded({ file, deleteFile, onChange }: ItemUploadedProps) {
+  const [blobFile, setBlobFile] = useState<null | { filename?: string; ext?: string; url?: string; status: "success" | "error" | "uploading" }>(null);
+
+  const [processUpload, setProcessUpload] = useState(0);
+
+  const uploadProcess = async () => {
+    try {
+      setBlobFile({
+        status: "uploading",
+      });
+      const formData = new FormData();
+      const source = axios.CancelToken.source();
+      formData.append("upload", file.file);
+      const response = await axiosConfigProgram.post<ResponseMockupDto<string>>("/upload", formData, {
+        onUploadProgress: (progressEvent) => {
+          if (progressEvent) {
+            const percentCompleted = (progressEvent.loaded / (progressEvent.total || 0)) * 100;
+            if (percentCompleted <= 100) {
+              setProcessUpload(percentCompleted);
+            }
+          }
+        },
+        cancelToken: source.token,
+      });
+      setBlobFile({
+        status: "success",
+        ext: file.file.name.split(".").pop(),
+        filename: file.file.name,
+        url: response.data.data,
+      });
+      onChange({
+        ext: file.file.name.split(".").pop() as string,
+        filename: file.file.name,
+        url: response.data.data,
+        id: file.id,
+      });
+    } catch (error) {
+      setBlobFile({
+        status: "error",
+      });
+    }
+  };
 
   useEffect(() => {
-    const blob = URL.createObjectURL(file.file);
-    setBlobFile(blob);
+    uploadProcess();
   }, []);
-
+  console.log(blobFile);
   return (
-    <div className="relative w-20 h-20 rounded-lg overflow-hidden">
-      {renderTypeFile(file.file.name.split(".").pop() as string)}
-      <div className="absolute inset-0 bg-black/30 opacity-0 hover:opacity-100 transition-opacity flex justify-center items-center gap-2">
-        <TrashIcon className="text-background cursor-pointer w-5 h-5" />
-        <EyeIcon className="text-background cursor-pointer w-5 h-5" />
-      </div>
+    <div
+      className={cn("relative w-20 h-20 rounded-lg overflow-hidden border-destructive", {
+        "border-destructive border-2": blobFile?.status === "error",
+      })}
+    >
+      {blobFile?.status === "uploading" || processUpload === 100 ? (
+        <div className="w-full h-full flex flex-col items-center justify-center bg-gray-100">
+          <p className="text-[10px]">Uploading</p>
+          <p className="text-[10px]">{processUpload.toFixed()}%</p>
+        </div>
+      ) : (
+        <>
+          {renderTypeFile(file.file.name.split(".").pop() as string)}
+          <div className={cn("absolute inset-0 bg-black/30 opacity-0 hover:opacity-100 transition-opacity flex justify-center items-center gap-2")}>
+            <TrashIcon
+              className="text-background cursor-pointer w-5 h-5"
+              onClick={() => {
+                deleteFile(file.id);
+              }}
+            />
+            <EyeIcon className="text-background cursor-pointer w-5 h-5" />
+          </div>
+        </>
+      )}
     </div>
   );
 }

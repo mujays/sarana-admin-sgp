@@ -79,6 +79,7 @@ function FormModule({ isEdit }: Props) {
           sistem: values.sistem as SystemModule,
           link_zoom: values.link_zoom,
           alamat: values.alamat,
+          materi: values.materi?.map((m) => ({ ext: m.ext, nama: m.name, url: m.url })),
         });
 
         if (res.success) {
@@ -95,6 +96,7 @@ function FormModule({ isEdit }: Props) {
           sistem: values.sistem as SystemModule,
           link_zoom: values.link_zoom,
           alamat: values.alamat,
+          materi: values.materi?.map((m) => ({ ext: m.ext, nama: m.name, url: m.url })),
         });
 
         if (res.success) {
@@ -348,7 +350,19 @@ function FormModule({ isEdit }: Props) {
             )}
           />
         </div>
-        <UploadMultiple />
+        <UploadMultiple
+          placeholder="Materi"
+          onChange={(val) => {
+            form.setValue(
+              "materi",
+              val.map((v) => ({
+                name: v.filename,
+                url: v.url,
+                ext: v.ext,
+              }))
+            );
+          }}
+        />
         <div className="flex justify-end items-center gap-3">
           <Button disabled={form.formState.isSubmitting} variant="default" size="sm" className="w-20" type="submit">
             {form.formState.isSubmitting ? <Loader2Icon className="animate-spin" /> : "Simpan"}

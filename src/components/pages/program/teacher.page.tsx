@@ -17,29 +17,6 @@ import * as React from "react";
 import { LuRefreshCw } from "react-icons/lu";
 import { toast } from "sonner";
 
-const frameworks = [
-  {
-    value: "next.js",
-    label: "Next.js",
-  },
-  {
-    value: "sveltekit",
-    label: "SvelteKit",
-  },
-  {
-    value: "nuxt.js",
-    label: "Nuxt.js",
-  },
-  {
-    value: "remix",
-    label: "Remix",
-  },
-  {
-    value: "astro",
-    label: "Astro",
-  },
-];
-
 function TeacherProgramPage() {
   const { programId } = useParams();
 
@@ -48,8 +25,6 @@ function TeacherProgramPage() {
   const [value, setValue] = React.useState("");
 
   const queryClient = useQueryClient();
-
-  console.log(value);
 
   const {
     data: program,
@@ -143,7 +118,7 @@ function TeacherProgramPage() {
               <p className="font-bold">Total Guru : {program.data.guru_count}</p>
               <div className="space-y-2">
                 {program.data.guru?.map((teach) => (
-                  <div key={teach.id} className="border rounded-lg px-2 py-2 flex justify-between items-center hover:bg-gray-100 cursor-pointer transition-colors">
+                  <div key={teach.id} className="border rounded-lg px-2 py-2 flex justify-between items-center transition-colors">
                     <div className="flex gap-2">
                       <Avatar>
                         <AvatarImage src={teach.avatar || "/images/avatar.png"} />
@@ -174,7 +149,7 @@ function TeacherProgramPage() {
                         }
                       }}
                     >
-                      <Button size="sm" variant="destructive" className="hover:bg-red-500">
+                      <Button size="sm" variant="destructive" className="bg-red-500">
                         <TrashIcon />
                       </Button>
                     </ModalConfirmAsync>

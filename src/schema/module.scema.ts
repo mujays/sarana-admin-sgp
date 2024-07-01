@@ -18,6 +18,7 @@ export const moduleSchema = z
       .object({
         name: z.string(),
         url: z.string(),
+        ext: z.string(),
       })
       .array()
       .optional(),

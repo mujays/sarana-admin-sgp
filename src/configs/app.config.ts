@@ -33,7 +33,7 @@ export const TOPBAR_PROGRAM = [
     name: "Modul / Jejak Program",
   },
   {
-    path: "/student",
+    path: "/members",
     name: "Murid",
   },
   {

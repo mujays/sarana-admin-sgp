@@ -18,6 +18,7 @@ export type ModuleType = {
   materi?: {
     name: string;
     url: string;
+    ext: string;
   }[];
 };
 
@@ -43,5 +44,6 @@ export type RequestBodyModuleDto = {
   materi?: {
     nama: string;
     url: string;
+    ext: string;
   }[];
 };

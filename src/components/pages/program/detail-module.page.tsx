@@ -16,6 +16,8 @@ import { useState } from "react";
 import AttachmentCard from "./components/attachment/attachment-card";
 import Paginate from "@/components/shared/paginate";
 import AddAttachment from "./components/attachment/add-attachment";
+import { LinkIcon, MapPinIcon } from "lucide-react";
+import Link from "next/link";
 
 type Props = {};
 
@@ -129,6 +131,20 @@ function DetailData({ module }: DetailProps) {
           </div>
         </div>
       </div>
+      {module.sistem === SystemModule.OFFLINE && (
+        <div className="flex gap-1 items-center text-gray-400">
+          <MapPinIcon className="w-5 h-5" />
+          <p className="text-blue-500">{module.alamat}</p>
+        </div>
+      )}
+      {module.sistem === SystemModule.ONLINE && (
+        <div className="flex gap-1 items-center text-gray-400">
+          <LinkIcon className="w-5 h-5" />
+          <Link target="_blank" href={module.link_zoom || "/"} className="text-blue-500">
+            {module.link_zoom}
+          </Link>
+        </div>
+      )}
       <div>{module.deskripsi}</div>
       <div>
         <div className="border-b flex mt-6">

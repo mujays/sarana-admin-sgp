@@ -1,6 +1,6 @@
 import { AttachmentType } from "@/services/attachment/types";
 import { useQueryClient } from "@tanstack/react-query";
-import { useParams, useRouter, useSearchParams } from "next/navigation";
+import { useParams, usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/shared/dialog";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/shared/dropdown-menu";
 import { useState } from "react";
@@ -13,6 +13,7 @@ import moment from "moment";
 import { cn } from "@/lib/utils";
 import { TypeAttachment } from "@/configs/enums";
 import EditAttachment from "./edit-attachment";
+import Link from "next/link";
 
 type Props = {
   attachment: AttachmentType;
@@ -27,6 +28,7 @@ function AttachmentCard({ attachment }: Props) {
   const router = useRouter();
   const page = searchParams.get("page") ?? "1";
   const { moduleId } = useParams();
+  const pathname = usePathname();
 
   const openChangeWrapper = (value: boolean) => {
     if (typeAction !== "edit") {
@@ -87,12 +89,7 @@ function AttachmentCard({ attachment }: Props) {
 
   return (
     <div className="relative">
-      <div
-        onClick={() => {
-          //   router.push(`/program/list/${moduleId}/module/${module.id}`);
-        }}
-        className="border rounded-lg px-4 py-2 flex justify-between items-center hover:bg-gray-100 cursor-pointer transition-colors"
-      >
+      <Link href={pathname + "/" + attachment.id} className="border rounded-lg px-4 py-2 flex justify-between items-center hover:bg-gray-100 cursor-pointer transition-colors">
         <div>
           <div className="text-sm">
             <p className="font-bold">{attachment.title}</p>
@@ -109,7 +106,7 @@ function AttachmentCard({ attachment }: Props) {
             {attachment.for}
           </div>
         </div>
-      </div>
+      </Link>
       <Dialog open={isOpenDialog} onOpenChange={openChangeWrapper}>
         <DropdownMenu modal={false}>
           <DropdownMenuTrigger asChild>

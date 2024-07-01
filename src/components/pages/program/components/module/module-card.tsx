@@ -47,7 +47,7 @@ function ModuleCard({ module }: Props) {
               <DialogTitle>Hapus Modul</DialogTitle>
               <DialogDescription>Apakah yakin ingin menghapus modul ini?</DialogDescription>
             </DialogHeader>
-            <DialogFooter className="flex flex-col md:flex-row gap-3 md:gap-0">
+            <div className="flex md:flex-row justify-end gap-3 md:gap-0">
               <DialogClose asChild>
                 <Button variant="secondary" className="w-20 text-foreground" size="sm">
                   Batal
@@ -77,7 +77,7 @@ function ModuleCard({ module }: Props) {
               >
                 {isLoading ? <Loader2Icon className="animate-spin" /> : "Ya"}
               </Button>
-            </DialogFooter>
+            </div>
           </>
         );
       case "lock":
@@ -170,10 +170,8 @@ function ModuleCard({ module }: Props) {
   };
   return (
     <div className="relative">
-      <div
-        onClick={() => {
-          router.push(`/program/list/${programId}/module/${module.id}`);
-        }}
+      <Link
+        href={`/program/list/${programId}/module/${module.id}`}
         className="border rounded-lg px-4 py-2 flex justify-between items-center hover:bg-gray-100 cursor-pointer transition-colors"
       >
         <div>
@@ -196,7 +194,7 @@ function ModuleCard({ module }: Props) {
           </div>
           {module.status === StatusModule.UNLOCK ? <UnlockIcon className="w-4 h-4 text-blue-500" /> : <LockIcon className="w-4 h-4 text-red-500" />}
         </div>
-      </div>
+      </Link>
       <Dialog open={isOpenDialog} onOpenChange={openChangeWrapper}>
         <DropdownMenu modal={false}>
           <DropdownMenuTrigger asChild>

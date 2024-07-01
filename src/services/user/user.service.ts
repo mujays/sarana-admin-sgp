@@ -27,7 +27,7 @@ const UserService = {
     });
     return response.data;
   },
-  getAllStudent: async (params: RequestParamsGetUserDto) => {
+  getAllStudent: async (params: any) => {
     const response = await axiosConfig.get<ResponseMockupPaginateDto<StudentType[]>>("/member", {
       params,
     });

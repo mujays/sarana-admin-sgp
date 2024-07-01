@@ -48,7 +48,9 @@ function FormModule({ isEdit }: Props) {
     queryKey: ["module", moduleId],
     enabled: !!moduleId,
     queryFn: async () => {
-      return await ModuleService.getOne(+moduleId, {});
+      return await ModuleService.getOne(+moduleId, {
+        with: "materi",
+      });
     },
   });
 
@@ -118,6 +120,14 @@ function FormModule({ isEdit }: Props) {
       form.setValue("nama", module.data.nama);
       form.setValue("deskripsi", module.data.deskripsi);
       form.setValue("sistem", module.data.sistem);
+      form.setValue(
+        "materi",
+        module.data.materi?.map((m) => ({
+          ext: m.ext,
+          name: m.nama,
+          url: m.url,
+        }))
+      );
       module.data.alamat && form.setValue("alamat", module.data.alamat);
       module.data.link_zoom && form.setValue("link_zoom", module.data.link_zoom);
       form.setValue("date", new Date(module.data.start_date));
@@ -350,19 +360,7 @@ function FormModule({ isEdit }: Props) {
             )}
           />
         </div>
-        <UploadMultiple
-          placeholder="Materi"
-          onChange={(val) => {
-            form.setValue(
-              "materi",
-              val.map((v) => ({
-                name: v.filename,
-                url: v.url,
-                ext: v.ext,
-              }))
-            );
-          }}
-        />
+        <UploadMultiple />
         <div className="flex justify-end items-center gap-3">
           <Button disabled={form.formState.isSubmitting} variant="default" size="sm" className="w-20" type="submit">
             {form.formState.isSubmitting ? <Loader2Icon className="animate-spin" /> : "Simpan"}

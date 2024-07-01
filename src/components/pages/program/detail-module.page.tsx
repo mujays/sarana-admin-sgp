@@ -33,9 +33,13 @@ function DetailModulePage({}: Props) {
   } = useQuery({
     queryKey: ["module", moduleId],
     queryFn: async () => {
-      return await ModuleService.getOne(+moduleId, {});
+      return await ModuleService.getOne(+moduleId, {
+        with: "materi",
+      });
     },
   });
+
+  console.log(module);
 
   return (
     <BodyContent title={`Detail Modul`}>

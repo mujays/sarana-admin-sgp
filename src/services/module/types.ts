@@ -16,7 +16,7 @@ export type ModuleType = {
   updated_at: Date;
   program?: ProgramType;
   materi?: {
-    name: string;
+    nama: string;
     url: string;
     ext: string;
   }[];

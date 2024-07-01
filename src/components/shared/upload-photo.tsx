@@ -85,7 +85,6 @@ function UploadPhoto({ label, title, onChange, value, error, onDelete, descripti
     }
   };
 
-  console.log(processUpload);
   return (
     <div className="w-full">
       <label>{title}</label>

@@ -4,7 +4,7 @@ import BodyContent from "@/components/shared/layout/body-content";
 import { Skeleton } from "@/components/shared/skeleton";
 import ProgramService from "@/services/program/program.service";
 import { ProgramType } from "@/services/program/types";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import moment from "moment";
 import Image from "next/image";
 import { useParams } from "next/navigation";
@@ -13,9 +13,14 @@ import "moment/locale/id";
 import ModuleCard from "./components/module/module-card";
 import ModuleService from "@/services/module/module.service";
 import Link from "next/link";
+import { StatusProgram } from "@/configs/enums";
+import errorResponse from "@/lib/error";
+import { useState } from "react";
+import { toast } from "sonner";
 
 function DetailProgram() {
   const { programId } = useParams();
+
   const {
     data: program,
     isLoading,
@@ -23,7 +28,7 @@ function DetailProgram() {
     isFetching,
     refetch,
   } = useQuery({
-    queryKey: ["program", programId],
+    queryKey: ["program", +programId],
     enabled: !!programId,
     queryFn: async () => {
       return await ProgramService.getOne(parseInt(programId as string), {
@@ -81,6 +86,9 @@ type DetailProps = {
 
 function DetailData({ program }: DetailProps) {
   const { programId } = useParams();
+  const queryClient = useQueryClient();
+  const [loading, setLoading] = useState(false);
+
   const {
     data: module,
     isLoading,
@@ -97,7 +105,7 @@ function DetailData({ program }: DetailProps) {
       });
     },
   });
-
+  console.log(program.status);
   return (
     <div className="bg-background rounded-lg p-4 space-y-8">
       <div className="flex flex-col lg:flex-row gap-8">
@@ -125,6 +133,95 @@ function DetailData({ program }: DetailProps) {
           </div>
         </div>
         <div className="basis-8/12 space-y-4">
+          <div className="flex justify-end">
+            {program.status === StatusProgram.DRAFT && (
+              <Button
+                variant="violet"
+                disabled={loading}
+                onClick={async () => {
+                  try {
+                    setLoading(true);
+                    await ProgramService.updateAny(program.id, {
+                      status: StatusProgram.OPEN_REGISTRATION,
+                    });
+                    queryClient.invalidateQueries({ queryKey: ["program", program.id] });
+                    setLoading(false);
+                    toast.success("Status program berhasil diubah!");
+                  } catch (error: any) {
+                    errorResponse(error);
+                    setLoading(false);
+                  }
+                }}
+              >
+                Open Registrasi
+              </Button>
+            )}
+            {program.status === StatusProgram.OPEN_REGISTRATION && (
+              <Button
+                disabled={loading}
+                variant="destructive"
+                onClick={async () => {
+                  try {
+                    setLoading(true);
+                    await ProgramService.updateAny(program.id, {
+                      status: StatusProgram.CLOSE_REGISTRATION,
+                    });
+                    queryClient.invalidateQueries({ queryKey: ["program", program.id] });
+                    setLoading(false);
+                    toast.success("Status program berhasil diubah!");
+                  } catch (error: any) {
+                    errorResponse(error);
+                    setLoading(false);
+                  }
+                }}
+              >
+                Close Registrasi
+              </Button>
+            )}
+            {program.status === StatusProgram.CLOSE_REGISTRATION && (
+              <Button
+                disabled={loading}
+                onClick={async () => {
+                  try {
+                    setLoading(true);
+                    await ProgramService.updateAny(program.id, {
+                      status: StatusProgram.ON_GOING,
+                    });
+                    queryClient.invalidateQueries({ queryKey: ["program", program.id] });
+                    setLoading(false);
+                    toast.success("Status program berhasil diubah!");
+                  } catch (error: any) {
+                    errorResponse(error);
+                    setLoading(false);
+                  }
+                }}
+              >
+                Mulai Program
+              </Button>
+            )}
+            {program.status === StatusProgram.ON_GOING && (
+              <Button
+                disabled={loading}
+                variant="violet"
+                onClick={async () => {
+                  try {
+                    setLoading(true);
+                    await ProgramService.updateAny(program.id, {
+                      status: StatusProgram.COMPLETED,
+                    });
+                    queryClient.invalidateQueries({ queryKey: ["program", program.id] });
+                    setLoading(false);
+                    toast.success("Status program berhasil diubah!");
+                  } catch (error: any) {
+                    errorResponse(error);
+                    setLoading(false);
+                  }
+                }}
+              >
+                Selesaikan Program
+              </Button>
+            )}
+          </div>
           <div className="flex flex-wrap gap-x-10 gap-y-4">
             <div>
               <p className="font-bold">Nama Program</p>

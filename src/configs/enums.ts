@@ -1,3 +1,11 @@
+export enum StatusProgram {
+  DRAFT = "Draft",
+  OPEN_REGISTRATION = "Open Registration",
+  CLOSE_REGISTRATION = "Closed Registration",
+  ON_GOING = "On Going",
+  COMPLETED = "Completed",
+}
+
 export enum StatusModule {
   UNLOCK = "unlock",
   LOCK = "lock",

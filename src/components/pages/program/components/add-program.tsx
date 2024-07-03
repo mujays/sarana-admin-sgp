@@ -12,6 +12,7 @@ import moment from "moment";
 import { toast } from "sonner";
 import ProgramService from "@/services/program/program.service";
 import { useSearchParams } from "next/navigation";
+import { Suspense } from "react";
 
 type Props = {};
 
@@ -73,24 +74,26 @@ function AddProgram({}: Props) {
   }
 
   return (
-    <FormProvider {...form}>
-      <ModalAsync
-        onConfirm={async () => {
-          await form.trigger();
-          if (!form.formState.isValid) {
-            throw new Error("form not valid");
-          }
-          await form.handleSubmit(onSubmit)();
-        }}
-        title="Tambah Program"
-        trigger={<Button>Tambah Program</Button>}
-        onClose={() => {
-          form.reset();
-        }}
-      >
-        <FormProgram />
-      </ModalAsync>
-    </FormProvider>
+    <Suspense>
+      <FormProvider {...form}>
+        <ModalAsync
+          onConfirm={async () => {
+            await form.trigger();
+            if (!form.formState.isValid) {
+              throw new Error("form not valid");
+            }
+            await form.handleSubmit(onSubmit)();
+          }}
+          title="Tambah Program"
+          trigger={<Button>Tambah Program</Button>}
+          onClose={() => {
+            form.reset();
+          }}
+        >
+          <FormProgram />
+        </ModalAsync>
+      </FormProvider>
+    </Suspense>
   );
 }
 

@@ -39,8 +39,6 @@ function DetailModulePage({}: Props) {
     },
   });
 
-  console.log(module);
-
   return (
     <BodyContent title={`Detail Modul`}>
       {isLoading ? (

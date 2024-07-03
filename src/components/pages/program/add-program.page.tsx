@@ -1,11 +1,14 @@
+import { Suspense } from "react";
 import FormProgram from "./components/form-program";
 import BodyContent from "@/components/shared/layout/body-content";
 
 function AddProgram() {
   return (
-    <BodyContent title="Tambah Program">
-      <FormProgram />
-    </BodyContent>
+    <Suspense>
+      <BodyContent title="Tambah Program">
+        <FormProgram />
+      </BodyContent>
+    </Suspense>
   );
 }
 

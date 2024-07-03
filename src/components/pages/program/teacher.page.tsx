@@ -52,8 +52,6 @@ function TeacherProgramPage() {
     },
   });
 
-  console.log(teachers);
-
   const assignTeacher = async () => {
     try {
       if (program?.data) {

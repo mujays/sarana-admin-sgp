@@ -361,6 +361,13 @@ function FormModule({ isEdit }: Props) {
           />
         </div>
         <UploadMultiple
+          value={form.getValues("materi")?.map((v) => ({
+            ext: v.ext,
+            filename: v.name,
+            id: v.url,
+            url: v.url,
+          }))}
+          defaultLength={module?.data?.materi?.length || 0}
           placeholder="Materi"
           onChange={(val) => {
             form.setValue(

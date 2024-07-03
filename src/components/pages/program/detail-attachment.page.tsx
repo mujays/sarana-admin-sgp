@@ -28,8 +28,6 @@ function DetailAttachment() {
     },
   });
 
-  console.log(attachment);
-
   return (
     <BodyContent title={`Detail Tugas`}>
       {isLoading ? (

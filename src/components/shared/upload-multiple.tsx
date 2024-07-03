@@ -9,38 +9,71 @@ import { FaFilePdf, FaRegFileExcel, FaRegFileImage, FaRegFileWord, FaSpinner } f
 import { FaNoteSticky, FaRegFileZipper } from "react-icons/fa6";
 
 type Props = {
+  defaultLength: number;
   placeholder: string;
   onChange: (value: { filename: string; ext: string; url: string; id: string }[]) => void;
+  value?: { filename: string; ext: string; url: string; id: string }[];
 };
 
-function UploadMultiple({ placeholder, onChange }: Props) {
+function UploadMultiple({ placeholder, onChange, value = [], defaultLength }: Props) {
   const [fileUploaded, setFileUploaded] = useState<{ id: string; file: File }[]>([]);
 
   const [successFiles, setSuccessFiles] = useState<{ filename: string; ext: string; url: string; id: string }[]>([]);
+  const [values, setValues] = useState<{ filename: string; ext: string; url: string; id: string }[]>(value ? value : []);
 
   const deleteFile = (id: string) => {
     const hasDeleted = fileUploaded.filter((f) => f.id !== id);
     const hasDeletedSuccess = successFiles.filter((f) => f.id !== id);
+    const hasDeletedValues = values.filter((f) => f.id !== id);
+
     setFileUploaded(hasDeleted);
+    setValues(hasDeletedValues);
     setSuccessFiles(hasDeletedSuccess);
+    onChange([...hasDeletedSuccess, ...hasDeletedValues]);
   };
 
+  // useEffect(() => {
+  //   if (successFiles.length) {
+  //     console.log([...values, ...successFiles]);
+  //     onChange([...values, ...successFiles]);
+  //   }
+  // }, [JSON.stringify(successFiles), JSON.stringify(values)]);
+
   useEffect(() => {
-    if (successFiles.length) {
-      onChange(successFiles);
+    if (value?.length) {
+      setValues((prev) => {
+        if (value.length) {
+          if (prev.length && JSON.stringify(value) === JSON.stringify(prev)) {
+            return value;
+          }
+          if (prev.length && JSON.stringify(value) !== JSON.stringify(prev)) {
+            return prev;
+          }
+          if (!prev.length && value.length === defaultLength) {
+            return value;
+          } else {
+            return prev;
+          }
+        }
+        return [];
+      });
     }
-  }, [successFiles]);
+  }, [JSON.stringify(value)]);
 
   return (
     <div className="space-y-3">
       <label>{placeholder}</label>
       <div className="flex flex-wrap gap-3">
+        {values.map((file) => (
+          <ValueUploaded key={file.id} file={file} deleteFile={deleteFile} />
+        ))}
         {fileUploaded.map((file) => (
           <ItemUploaded
             key={file.id}
             file={file}
             deleteFile={deleteFile}
             onChange={(val) => {
+              onChange([...successFiles, ...values, val]);
               setSuccessFiles([...successFiles, val]);
             }}
           />
@@ -67,6 +100,32 @@ function UploadMultiple({ placeholder, onChange }: Props) {
             }}
           />
         </div>
+      </div>
+    </div>
+  );
+}
+
+type ValueUploadedProps = {
+  file: {
+    filename: string;
+    ext: string;
+    url: string;
+    id: string;
+  };
+  deleteFile: (id: string) => void;
+};
+function ValueUploaded({ file, deleteFile }: ValueUploadedProps) {
+  return (
+    <div className={cn("relative w-20 h-20 rounded-lg overflow-hidden")}>
+      {renderTypeFile(file.ext)}
+      <div className={cn("absolute inset-0 bg-black/30 opacity-0 hover:opacity-100 transition-opacity flex justify-center items-center gap-2")}>
+        <TrashIcon
+          className="text-background cursor-pointer w-5 h-5"
+          onClick={() => {
+            deleteFile(file.id);
+          }}
+        />
+        <EyeIcon className="text-background cursor-pointer w-5 h-5" />
       </div>
     </div>
   );
@@ -126,7 +185,6 @@ function ItemUploaded({ file, deleteFile, onChange }: ItemUploadedProps) {
   useEffect(() => {
     uploadProcess();
   }, []);
-  console.log(blobFile);
   return (
     <div
       className={cn("relative w-20 h-20 rounded-lg overflow-hidden border-destructive", {

@@ -105,7 +105,6 @@ function DetailData({ program }: DetailProps) {
       });
     },
   });
-  console.log(program.status);
   return (
     <div className="bg-background rounded-lg p-4 space-y-8">
       <div className="flex flex-col lg:flex-row gap-8">

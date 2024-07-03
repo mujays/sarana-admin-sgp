@@ -10,7 +10,7 @@ export type AttachmentType = {
   deskripsi: string;
   deadline: null | Date;
   lampiran?: {
-    name: string;
+    nama: string;
     url: string;
     ext: string;
   }[];
@@ -25,7 +25,7 @@ export type RequestBodyAttachmentDto = {
   link?: string;
   deadline: string;
   lampiran?: {
-    name: string;
+    nama: string;
     url: string;
     ext: string;
   }[];

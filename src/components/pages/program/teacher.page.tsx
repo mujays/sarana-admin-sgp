@@ -54,7 +54,7 @@ function TeacherProgramPage() {
 
   const assignTeacher = async () => {
     try {
-      if (program?.data) {
+      if (program?.data && value) {
         setIsLoadingAssignment(true);
         const idTeachers = program.data.guru!.map((g) => g.id);
         const res = await ProgramService.updateAny(program.data.id, {
@@ -194,7 +194,7 @@ function TeacherProgramPage() {
               </Command>
             </PopoverContent>
           </Popover>
-          <Button onClick={assignTeacher} disabled={isLoadingAssignment}>
+          <Button onClick={assignTeacher} disabled={isLoadingAssignment || !value}>
             {isLoadingAssignment ? <Loader2Icon className="animate-spin" /> : <PlusIcon />}
           </Button>
         </div>

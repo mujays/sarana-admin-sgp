@@ -42,7 +42,7 @@ function AddAttachment() {
         for: values.for as TypeAttachment,
         status: values.status as StatusAttachment,
         link: values.link,
-        lampiran: [],
+        lampiran: values.lampiran?.map((m) => ({ ext: m.ext, nama: m.name, url: m.url })),
       });
       if (res.success) {
         toast.success("Tugas berhasil ditambahkan!");

@@ -18,6 +18,7 @@ import Paginate from "@/components/shared/paginate";
 import AddAttachment from "./components/attachment/add-attachment";
 import { LinkIcon, MapPinIcon } from "lucide-react";
 import Link from "next/link";
+import UploadMultiple from "@/components/shared/upload-multiple";
 
 type Props = {};
 
@@ -172,7 +173,22 @@ function DetailData({ module }: DetailProps) {
           </div>
         </div>
         {/* MATERI */}
-        {tab === "materi" && <div>Materi</div>}
+        {tab === "materi" && (
+          <div className="py-3">
+            <UploadMultiple
+              readonly
+              onChange={() => {}}
+              placeholder=""
+              defaultLength={module.materi?.length || 0}
+              value={module.materi?.map((v) => ({
+                ext: v.ext,
+                filename: v.nama,
+                id: v.url,
+                url: v.url,
+              }))}
+            />
+          </div>
+        )}
         {/* TUGAS */}
         {tab === "tugas" && (
           <div className="py-3">

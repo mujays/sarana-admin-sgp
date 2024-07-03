@@ -12,6 +12,7 @@ import moment from "moment";
 import { useParams, usePathname, useRouter, useSearchParams } from "next/navigation";
 import { LuRefreshCw } from "react-icons/lu";
 import "moment/locale/id";
+import UploadMultiple from "@/components/shared/upload-multiple";
 
 function DetailAttachment() {
   const { attachmentId } = useParams();
@@ -24,7 +25,9 @@ function DetailAttachment() {
   } = useQuery({
     queryKey: ["attachment", attachmentId],
     queryFn: async () => {
-      return await AttachmentService.getOne(+attachmentId, {});
+      return await AttachmentService.getOne(+attachmentId, {
+        with: "lampiran",
+      });
     },
   });
 
@@ -104,6 +107,20 @@ function DetailData({ attachment }: DetailProps) {
         </span>
       </div>
       <div>{attachment.deskripsi}</div>
+      <div className="py-3">
+        <UploadMultiple
+          readonly
+          onChange={() => {}}
+          placeholder="Lampiran"
+          defaultLength={attachment.lampiran?.length || 0}
+          value={attachment.lampiran?.map((v) => ({
+            ext: v.ext,
+            filename: v.nama,
+            id: v.url,
+            url: v.url,
+          }))}
+        />
+      </div>
     </div>
   );
 }

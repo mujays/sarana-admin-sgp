@@ -5,6 +5,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/shared/pop
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/shared/select";
 import { Textarea } from "@/components/shared/textarea";
 import { Calendar } from "@/components/shared/ui/calendar";
+import UploadMultiple from "@/components/shared/upload-multiple";
 import { StatusAttachment, TypeAttachment } from "@/configs/enums";
 import { cn } from "@/lib/utils";
 import { attachmentSchema } from "@/schema/attachment.scema";
@@ -15,9 +16,10 @@ import { z } from "zod";
 
 type Props = {
   isEdit?: boolean;
+  countLampiran?: number;
 };
 
-function FormAttachment({ isEdit }: Props) {
+function FormAttachment({ isEdit, countLampiran }: Props) {
   const form = useFormContext<z.infer<typeof attachmentSchema>>();
 
   return (
@@ -240,6 +242,26 @@ function FormAttachment({ isEdit }: Props) {
               <FormMessage />
             </FormItem>
           )}
+        />
+        <UploadMultiple
+          value={form.getValues("lampiran")?.map((v) => ({
+            ext: v.ext,
+            filename: v.name,
+            id: v.url,
+            url: v.url,
+          }))}
+          defaultLength={countLampiran || 0}
+          placeholder="Lampiran"
+          onChange={(val) => {
+            form.setValue(
+              "lampiran",
+              val.map((v) => ({
+                name: v.filename,
+                url: v.url,
+                ext: v.ext,
+              }))
+            );
+          }}
         />
       </form>
     </Form>

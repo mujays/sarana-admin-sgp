@@ -233,7 +233,7 @@ function FormProgram() {
                             form.clearErrors("end_program");
                           }
                         }}
-                        disabled={(date: Date) => date > new Date() || date < new Date("1900-01-01")}
+                        disabled={(date: Date) => date < new Date() || date < new Date("1900-01-01")}
                       />
                     </PopoverContent>
                   </Popover>
@@ -271,7 +271,6 @@ function FormProgram() {
                             form.clearErrors("end_pendaftaran");
                           }
                         }}
-                        disabled={(date: Date) => date > new Date() || date < new Date("1900-01-01")}
                       />
                     </PopoverContent>
                   </Popover>
@@ -332,8 +331,8 @@ function FormProgram() {
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        <SelectItem value={"Tematik"}>Tematik</SelectItem>
                         <SelectItem value={"Lengkap"}>Lengkap</SelectItem>
+                        <SelectItem value={"Tematik"}>Tematik</SelectItem>
                       </SelectContent>
                     </Select>
                     <FormMessage />

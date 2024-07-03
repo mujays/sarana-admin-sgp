@@ -313,7 +313,6 @@ function FormModule({ isEdit }: Props) {
                         form.setValue("date", date as Date);
                         form.clearErrors("date");
                       }}
-                      disabled={(date: Date) => date > new Date() || date < new Date("1900-01-01")}
                     />
                   </PopoverContent>
                 </Popover>

@@ -1,3 +1,5 @@
+import { TeacherType } from "../user/types";
+
 export type ProgramType = {
   id: number;
   title: string;
@@ -16,6 +18,8 @@ export type ProgramType = {
   published_at: null | Date;
   created_at: null | Date;
   updated_at: null | Date;
+  guru_count?: number;
+  guru?: TeacherType[];
   meta: {
     id: number;
     name: string;

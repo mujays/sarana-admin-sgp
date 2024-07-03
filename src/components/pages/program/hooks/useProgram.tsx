@@ -4,7 +4,7 @@ import { ProgramType } from "@/services/program/types";
 import { formatCurrency } from "@/lib/utils";
 import moment from "moment";
 import "moment/locale/id";
-import ActionProgram from "../action-program";
+import ActionProgram from "../components/action-program";
 import ModalConfirmAsync from "@/components/shared/modal-confirm-async";
 import { toast } from "sonner";
 import errorResponse from "@/lib/error";
@@ -55,10 +55,14 @@ function useProgram({ currentPage }: { currentPage: number }) {
       },
     },
     {
-      accessorKey: "createdAt",
-      header: "Created At",
+      accessorKey: "program",
+      header: "Pelaksanaan",
       cell: ({ row }) => {
-        return <span className="whitespace-nowrap">{moment(row.original.created_at).format("LL")}</span>;
+        return (
+          <span className="whitespace-nowrap">
+            {moment(row.original.start_program).format("LL")} - {moment(row.original.end_program).format("LL")}
+          </span>
+        );
       },
     },
     {
@@ -89,13 +93,6 @@ function useProgram({ currentPage }: { currentPage: number }) {
             </span>
           </ModalConfirmAsync>
         );
-      },
-    },
-    {
-      accessorKey: "publishedAt",
-      header: "Tanggal Publish",
-      cell: ({ row }) => {
-        return <span className="whitespace-nowrap">{row.original.published_at ? moment(row.original.published_at).format("LL") : "-"}</span>;
       },
     },
     {

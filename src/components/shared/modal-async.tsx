@@ -3,7 +3,7 @@
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/shared/dialog";
 import * as React from "react";
 import { Button } from "./button";
-import { X } from "lucide-react";
+import { Loader2Icon, X } from "lucide-react";
 
 type ModalAsyncProps = {
   children: React.ReactNode;
@@ -28,7 +28,7 @@ function ModalAsync({ children, onConfirm, title, description, trigger, onClose 
       >
         {trigger}
       </DialogTrigger>
-      <DialogContent className="sm:max-w-[425px] md:max-w-[40rem] lg:max-w-[50rem] max-h-[80vh] overflow-auto">
+      <DialogContent className="sm:max-w-[425px] md:max-w-[40rem] lg:max-w-[50rem] max-h-[90vh] overflow-auto">
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
           {description && <DialogDescription>{description}</DialogDescription>}
@@ -65,7 +65,7 @@ function ModalAsync({ children, onConfirm, title, description, trigger, onClose 
             className="w-20"
             type="submit"
           >
-            {isLoading ? "Loading" : "Simpan"}
+            {isLoading ? <Loader2Icon className="animate-spin" /> : "Simpan"}
           </Button>
         </div>
         <DialogClose

@@ -50,7 +50,7 @@
 
 @layer base {
   * {
-    @apply border-border font-nunito box-border;
+    @apply border-border font-nunito box-border scrollbar scrollbar-thin;
   }
   body {
     @apply bg-background;

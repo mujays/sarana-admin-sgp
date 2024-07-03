@@ -17,14 +17,13 @@ import UserService from "@/services/user/user.service";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useParams, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { LuRefreshCw } from "react-icons/lu";
 import { toast } from "sonner";
 import { z } from "zod";
 
 function FormTeacher() {
-  const [page, setCurrentPage] = useState(1);
   const router = useRouter();
   const { teacherId } = useParams();
   const queryClient = useQueryClient();
@@ -68,7 +67,7 @@ function FormTeacher() {
   async function onSubmit(values: z.infer<typeof teacherSchema>) {
     try {
       if (!teacherId) {
-        const response = await UserService.createTeacher(values);
+        const response = await UserService.createTeacher({ ...values, status: "aktif" });
         if (response.success) {
           toast.success("Guru Berhasil Ditambahkan");
           form.reset();

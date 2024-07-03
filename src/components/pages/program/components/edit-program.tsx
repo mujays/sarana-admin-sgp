@@ -90,7 +90,6 @@ function EditProgram({ programId, isEdit, toggleEdit }: Props) {
         tipe: values.tipe,
         ...(values.capacity && { capacity: values.capacity }),
         deskripsi: values.deskripsi,
-        status: values.status || "",
         url: values.url,
         harga: values.price || 0,
         start_program: moment(values.start_program).format("YYYY-MM-DD"),
@@ -131,7 +130,7 @@ function EditProgram({ programId, isEdit, toggleEdit }: Props) {
           }
           await form.handleSubmit(onSubmit)();
         }}
-        title="Tambah Program"
+        title="Edit Program"
         trigger={
           <div
             onClick={() => {
@@ -180,7 +179,7 @@ function EditProgram({ programId, isEdit, toggleEdit }: Props) {
             </div>
           </div>
         ) : (
-          <FormProgram isEdit />
+          <FormProgram />
         )}
       </ModalAsync>
     </FormProvider>

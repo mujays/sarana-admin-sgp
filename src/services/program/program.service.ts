@@ -1,4 +1,4 @@
-import { ResponseMockupDto, ResponseMockupPaginateDto } from "@/types/mockup.type";
+import { ResponseMockupDto, ResponseMockupPaginateDto, TotalOnly } from "@/types/mockup.type";
 import axiosConfigProgram from "@/configs/axios.program";
 import { ProgramType, RequestBodyProgramDto, RequestParamsGetProgramDetailDto, RequestParamsGetProgramDto } from "./types";
 
@@ -6,6 +6,25 @@ const ProgramService = {
   getAll: async (params: RequestParamsGetProgramDto) => {
     const response = await axiosConfigProgram.get<ResponseMockupPaginateDto<ProgramType[]>>("/program", {
       params,
+    });
+    return response.data;
+  },
+  getTotal: async (params: any) => {
+    const response = await axiosConfigProgram.get<ResponseMockupPaginateDto<TotalOnly>>("/program", {
+      params: {
+        total_only: true,
+        ...params,
+      },
+    });
+    return response.data;
+  },
+  getChart: async (params: any) => {
+    const response = await axiosConfigProgram.get<ResponseMockupDto<{ month: string[]; value: number[] }>>("/program", {
+      params: {
+        chart: true,
+        year: new Date().getFullYear(),
+        ...params,
+      },
     });
     return response.data;
   },
@@ -19,6 +38,10 @@ const ProgramService = {
   },
   update: async (id: number, payload: RequestBodyProgramDto) => {
     const response = await axiosConfigProgram.put<ResponseMockupDto<ProgramType>>(`/program/${id}`, payload);
+    return response.data;
+  },
+  updateAny: async (id: number, payload: any) => {
+    const response = await axiosConfigProgram.patch<ResponseMockupDto<ProgramType>>(`/program/${id}`, payload);
     return response.data;
   },
   getOne: async (id: number, params: RequestParamsGetProgramDetailDto) => {

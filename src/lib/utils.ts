@@ -29,3 +29,12 @@ export function generateRandomAlphaNumeric(length: number): string {
   }
   return result;
 }
+
+export function getLastPath(pathname: string) {
+  const arrPath = pathname.split("/");
+  const length = arrPath.length;
+  if (length) {
+    return arrPath[length - 1];
+  }
+  return "/";
+}

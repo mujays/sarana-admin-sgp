@@ -18,3 +18,34 @@ export const AVATAR_LISTS = [
   "https://smart-school-1.s3.ap-southeast-1.amazonaws.com/ckeditor/IQZVL5TIww4JljIXVQFHREQWEiCyfT00c5rpQkQ0.png",
   "https://smart-school-1.s3.ap-southeast-1.amazonaws.com/ckeditor/FtwI6wYE55JQDrhaveSzXrkzkYDBOY5suv2xxXRp.png",
 ];
+
+/*
+    === NAVBAR PROGRAM ===
+*/
+
+export const TOPBAR_PROGRAM = [
+  {
+    path: "/detail",
+    name: "Detail",
+  },
+  {
+    path: "/module",
+    name: "Modul / Jejak Program",
+  },
+  {
+    path: "/members",
+    name: "Murid",
+  },
+  {
+    path: "/teacher",
+    name: "Guru",
+  },
+  {
+    path: "/absensi",
+    name: "Absensi",
+  },
+  {
+    path: "/assignment",
+    name: "Tugas",
+  },
+];

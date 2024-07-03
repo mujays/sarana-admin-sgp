@@ -1,0 +1,202 @@
+/* eslint-disable react-hooks/exhaustive-deps */
+import axiosConfigProgram from "@/configs/axios.program";
+import { cn, generateRandomAlphaNumeric } from "@/lib/utils";
+import { ResponseMockupDto } from "@/types/mockup.type";
+import axios from "axios";
+import { EyeIcon, PlusIcon, TrashIcon } from "lucide-react";
+import { useEffect, useState } from "react";
+import { FaFilePdf, FaRegFileExcel, FaRegFileImage, FaRegFileWord, FaSpinner } from "react-icons/fa";
+import { FaNoteSticky, FaRegFileZipper } from "react-icons/fa6";
+
+type Props = {
+  placeholder: string;
+  onChange: (value: { filename: string; ext: string; url: string; id: string }[]) => void;
+};
+
+function UploadMultiple({ placeholder, onChange }: Props) {
+  const [fileUploaded, setFileUploaded] = useState<{ id: string; file: File }[]>([]);
+
+  const [successFiles, setSuccessFiles] = useState<{ filename: string; ext: string; url: string; id: string }[]>([]);
+
+  const deleteFile = (id: string) => {
+    const hasDeleted = fileUploaded.filter((f) => f.id !== id);
+    const hasDeletedSuccess = successFiles.filter((f) => f.id !== id);
+    setFileUploaded(hasDeleted);
+    setSuccessFiles(hasDeletedSuccess);
+  };
+
+  useEffect(() => {
+    if (successFiles.length) {
+      onChange(successFiles);
+    }
+  }, [successFiles]);
+
+  return (
+    <div className="space-y-3">
+      <label>{placeholder}</label>
+      <div className="flex flex-wrap gap-3">
+        {fileUploaded.map((file) => (
+          <ItemUploaded
+            key={file.id}
+            file={file}
+            deleteFile={deleteFile}
+            onChange={(val) => {
+              setSuccessFiles([...successFiles, val]);
+            }}
+          />
+        ))}
+        <div className="border border-dashed hover:bg-gray-200 w-20 h-20 rounded-lg">
+          <label htmlFor="file-upload" className="w-full h-full cursor-pointer flex justify-center items-center">
+            <PlusIcon />
+          </label>
+          <input
+            type="file"
+            id="file-upload"
+            className="hidden"
+            onChange={(e) => {
+              if (e.target.files) {
+                setFileUploaded([
+                  ...fileUploaded,
+                  {
+                    id: generateRandomAlphaNumeric(6),
+                    file: e.target.files[0],
+                  },
+                ]);
+              }
+              e.target.value = "";
+            }}
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+type ItemUploadedProps = {
+  file: {
+    id: string;
+    file: File;
+  };
+  deleteFile: (id: string) => void;
+  onChange: (value: { filename: string; ext: string; url: string; id: string }) => void;
+};
+function ItemUploaded({ file, deleteFile, onChange }: ItemUploadedProps) {
+  const [blobFile, setBlobFile] = useState<null | { filename?: string; ext?: string; url?: string; status: "success" | "error" | "uploading" }>(null);
+
+  const [processUpload, setProcessUpload] = useState(0);
+
+  const uploadProcess = async () => {
+    try {
+      setBlobFile({
+        status: "uploading",
+      });
+      const formData = new FormData();
+      const source = axios.CancelToken.source();
+      formData.append("upload", file.file);
+      const response = await axiosConfigProgram.post<ResponseMockupDto<string>>("/upload", formData, {
+        onUploadProgress: (progressEvent) => {
+          if (progressEvent) {
+            const percentCompleted = (progressEvent.loaded / (progressEvent.total || 0)) * 100;
+            if (percentCompleted <= 100) {
+              setProcessUpload(percentCompleted);
+            }
+          }
+        },
+        cancelToken: source.token,
+      });
+      setBlobFile({
+        status: "success",
+        ext: file.file.name.split(".").pop(),
+        filename: file.file.name,
+        url: response.data.data,
+      });
+      onChange({
+        ext: file.file.name.split(".").pop() as string,
+        filename: file.file.name,
+        url: response.data.data,
+        id: file.id,
+      });
+    } catch (error) {
+      setBlobFile({
+        status: "error",
+      });
+    }
+  };
+
+  useEffect(() => {
+    uploadProcess();
+  }, []);
+  console.log(blobFile);
+  return (
+    <div
+      className={cn("relative w-20 h-20 rounded-lg overflow-hidden border-destructive", {
+        "border-destructive border-2": blobFile?.status === "error",
+      })}
+    >
+      {blobFile?.status === "uploading" ? (
+        <div className="w-full h-full flex flex-col items-center justify-center bg-gray-100">
+          <p className="text-[10px]">Uploading</p>
+          <FaSpinner className="animate-spin" />
+        </div>
+      ) : (
+        <>
+          {renderTypeFile(file.file.name.split(".").pop() as string)}
+          <div className={cn("absolute inset-0 bg-black/30 opacity-0 hover:opacity-100 transition-opacity flex justify-center items-center gap-2")}>
+            <TrashIcon
+              className="text-background cursor-pointer w-5 h-5"
+              onClick={() => {
+                deleteFile(file.id);
+              }}
+            />
+            <EyeIcon className="text-background cursor-pointer w-5 h-5" />
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+const renderTypeFile = (typeFile: string) => {
+  if (["jpg", "jpeg", "png", "webp", "svg"].includes(typeFile.toLowerCase())) {
+    return (
+      <div className="w-full h-full flex items-center justify-center bg-orange-100">
+        <FaRegFileImage className="text-orange-500 w-6 h-6" />
+      </div>
+    );
+  }
+  if (["pdf"].includes(typeFile.toLowerCase())) {
+    return (
+      <div className="w-full h-full flex items-center justify-center bg-red-100">
+        <FaFilePdf className="text-red-500 w-6 h-6" />
+      </div>
+    );
+  }
+  if (["docx"].includes(typeFile.toLowerCase())) {
+    return (
+      <div className="w-full h-full flex items-center justify-center bg-blue-100">
+        <FaRegFileWord className="text-blue-500 w-6 h-6" />
+      </div>
+    );
+  }
+  if (["xlsx", "csv"].includes(typeFile.toLowerCase())) {
+    return (
+      <div className="w-full h-full flex items-center justify-center bg-green-100">
+        <FaRegFileExcel className="text-green-500 w-6 h-6" />
+      </div>
+    );
+  }
+  if (["zip", "rar"].includes(typeFile.toLowerCase())) {
+    return (
+      <div className="w-full h-full flex items-center justify-center bg-violet-100">
+        <FaRegFileZipper className="text-violet-500 w-6 h-6" />
+      </div>
+    );
+  }
+  return (
+    <div className="w-full h-full flex items-center justify-center bg-orange-100">
+      <FaNoteSticky className="text-orange-500 w-6 h-6" />
+    </div>
+  );
+};
+
+export default UploadMultiple;

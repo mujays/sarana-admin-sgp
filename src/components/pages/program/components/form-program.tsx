@@ -20,7 +20,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { CalendarIcon, Loader2Icon } from "lucide-react";
 import moment from "moment";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
-import { useEffect } from "react";
+import { Suspense, useEffect } from "react";
 import { DateRange } from "react-day-picker";
 import { useForm } from "react-hook-form";
 import { LuRefreshCw } from "react-icons/lu";
@@ -441,43 +441,47 @@ function FormProgram() {
     </Form>
   );
 
-  return !programId ? (
-    renderForm()
-  ) : isLoading ? (
-    <div className="space-y-3">
-      <Skeleton className="h-28 w-full bg-gray-200" />
-      <div className="grid grid-cols-2 gap-3">
-        <Skeleton className="h-14 w-full bg-gray-200" />
-        <Skeleton className="h-14 w-full bg-gray-200" />
-        <Skeleton className="h-14 w-full bg-gray-200" />
-        <Skeleton className="h-14 w-full bg-gray-200" />
-      </div>
-      <Skeleton className="h-20 w-full bg-gray-200" />
-      <Skeleton className="h-20 w-full bg-gray-200" />
-      <Skeleton className="h-20 w-full bg-gray-200" />
-    </div>
-  ) : isError && !isFetching ? (
-    <div className="w-full flex justify-center">
-      <div className="flex flex-col items-center gap-2">
-        <p>Terjadi kesalahan</p>
-        <Button
-          size="sm"
-          onClick={() => {
-            refetch();
-          }}
-        >
-          <LuRefreshCw size={24} />
-        </Button>
-      </div>
-    </div>
-  ) : !program?.data ? (
-    <div className="flex justify-center">
-      <div className="text-center space-y-2">
-        <p>Program Tidak Ditemukan</p>
-      </div>
-    </div>
-  ) : (
-    renderForm()
+  return (
+    <Suspense>
+      {!programId ? (
+        renderForm()
+      ) : isLoading ? (
+        <div className="space-y-3">
+          <Skeleton className="h-28 w-full bg-gray-200" />
+          <div className="grid grid-cols-2 gap-3">
+            <Skeleton className="h-14 w-full bg-gray-200" />
+            <Skeleton className="h-14 w-full bg-gray-200" />
+            <Skeleton className="h-14 w-full bg-gray-200" />
+            <Skeleton className="h-14 w-full bg-gray-200" />
+          </div>
+          <Skeleton className="h-20 w-full bg-gray-200" />
+          <Skeleton className="h-20 w-full bg-gray-200" />
+          <Skeleton className="h-20 w-full bg-gray-200" />
+        </div>
+      ) : isError && !isFetching ? (
+        <div className="w-full flex justify-center">
+          <div className="flex flex-col items-center gap-2">
+            <p>Terjadi kesalahan</p>
+            <Button
+              size="sm"
+              onClick={() => {
+                refetch();
+              }}
+            >
+              <LuRefreshCw size={24} />
+            </Button>
+          </div>
+        </div>
+      ) : !program?.data ? (
+        <div className="flex justify-center">
+          <div className="text-center space-y-2">
+            <p>Program Tidak Ditemukan</p>
+          </div>
+        </div>
+      ) : (
+        renderForm()
+      )}
+    </Suspense>
   );
 }
 

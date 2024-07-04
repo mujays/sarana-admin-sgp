@@ -14,6 +14,5 @@ export const teacherSchema = z.object({
       }
     }, "nomor hp minimal 10 angka"),
   address: z.string().min(1, "alamat harus diisi"),
-  avatar: z.string().min(1, "avatar harus dipilih"),
   password: z.string().min(6, "minimal 6 karakter"),
 });

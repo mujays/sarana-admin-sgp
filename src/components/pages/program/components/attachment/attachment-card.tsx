@@ -27,7 +27,7 @@ function AttachmentCard({ attachment }: Props) {
   const searchParams = useSearchParams();
   const router = useRouter();
   const page = searchParams.get("page") ?? "1";
-  const { moduleId } = useParams();
+  const { moduleId, programId } = useParams();
   const pathname = usePathname();
 
   const openChangeWrapper = (value: boolean) => {
@@ -89,7 +89,10 @@ function AttachmentCard({ attachment }: Props) {
 
   return (
     <div className="relative">
-      <Link href={pathname + "/" + attachment.id} className="border rounded-lg px-4 py-2 flex justify-between items-center hover:bg-gray-100 cursor-pointer transition-colors">
+      <Link
+        href={`/program/list/${programId}/assignment/${attachment.id}`}
+        className="border rounded-lg px-4 py-2 flex justify-between items-center hover:bg-gray-100 cursor-pointer transition-colors"
+      >
         <div>
           <div className="text-sm">
             <p className="font-bold">{attachment.title}</p>

@@ -12,10 +12,11 @@ type Props = {
   defaultLength: number;
   placeholder: string;
   onChange: (value: { filename: string; ext: string; url: string; id: string }[]) => void;
+  readonly?: boolean;
   value?: { filename: string; ext: string; url: string; id: string }[];
 };
 
-function UploadMultiple({ placeholder, onChange, value = [], defaultLength }: Props) {
+function UploadMultiple({ placeholder, onChange, value = [], defaultLength, readonly = false }: Props) {
   const [fileUploaded, setFileUploaded] = useState<{ id: string; file: File }[]>([]);
 
   const [successFiles, setSuccessFiles] = useState<{ filename: string; ext: string; url: string; id: string }[]>([]);
@@ -65,7 +66,7 @@ function UploadMultiple({ placeholder, onChange, value = [], defaultLength }: Pr
       <label>{placeholder}</label>
       <div className="flex flex-wrap gap-3">
         {values.map((file) => (
-          <ValueUploaded key={file.id} file={file} deleteFile={deleteFile} />
+          <ValueUploaded key={file.id} file={file} deleteFile={deleteFile} readonly={readonly} />
         ))}
         {fileUploaded.map((file) => (
           <ItemUploaded
@@ -78,28 +79,30 @@ function UploadMultiple({ placeholder, onChange, value = [], defaultLength }: Pr
             }}
           />
         ))}
-        <div className="border border-dashed hover:bg-gray-200 w-20 h-20 rounded-lg">
-          <label htmlFor="file-upload" className="w-full h-full cursor-pointer flex justify-center items-center">
-            <PlusIcon />
-          </label>
-          <input
-            type="file"
-            id="file-upload"
-            className="hidden"
-            onChange={(e) => {
-              if (e.target.files) {
-                setFileUploaded([
-                  ...fileUploaded,
-                  {
-                    id: generateRandomAlphaNumeric(6),
-                    file: e.target.files[0],
-                  },
-                ]);
-              }
-              e.target.value = "";
-            }}
-          />
-        </div>
+        {!readonly && (
+          <div className="border border-dashed hover:bg-gray-200 w-20 h-20 rounded-lg">
+            <label htmlFor="file-upload" className="w-full h-full cursor-pointer flex justify-center items-center">
+              <PlusIcon />
+            </label>
+            <input
+              type="file"
+              id="file-upload"
+              className="hidden"
+              onChange={(e) => {
+                if (e.target.files) {
+                  setFileUploaded([
+                    ...fileUploaded,
+                    {
+                      id: generateRandomAlphaNumeric(6),
+                      file: e.target.files[0],
+                    },
+                  ]);
+                }
+                e.target.value = "";
+              }}
+            />
+          </div>
+        )}
       </div>
     </div>
   );
@@ -113,19 +116,22 @@ type ValueUploadedProps = {
     id: string;
   };
   deleteFile: (id: string) => void;
+  readonly?: boolean;
 };
-function ValueUploaded({ file, deleteFile }: ValueUploadedProps) {
+function ValueUploaded({ file, deleteFile, readonly = false }: ValueUploadedProps) {
   return (
     <div className={cn("relative w-20 h-20 rounded-lg overflow-hidden")}>
       {renderTypeFile(file.ext)}
       <div className={cn("absolute inset-0 bg-black/30 opacity-0 hover:opacity-100 transition-opacity flex justify-center items-center gap-2")}>
-        <TrashIcon
-          className="text-background cursor-pointer w-5 h-5"
-          onClick={() => {
-            deleteFile(file.id);
-          }}
-        />
-        <EyeIcon className="text-background cursor-pointer w-5 h-5" />
+        {!readonly && (
+          <TrashIcon
+            className="text-background cursor-pointer w-5 h-5"
+            onClick={() => {
+              deleteFile(file.id);
+            }}
+          />
+        )}
+        <EyeIcon onClick={() => window.open(file.url, "_blank")} className="text-background cursor-pointer w-5 h-5" />
       </div>
     </div>
   );
@@ -185,73 +191,77 @@ function ItemUploaded({ file, deleteFile, onChange }: ItemUploadedProps) {
   useEffect(() => {
     uploadProcess();
   }, []);
+
   return (
-    <div
-      className={cn("relative w-20 h-20 rounded-lg overflow-hidden border-destructive", {
-        "border-destructive border-2": blobFile?.status === "error",
-      })}
-    >
-      {blobFile?.status === "uploading" ? (
-        <div className="w-full h-full flex flex-col items-center justify-center bg-gray-100">
-          <p className="text-[10px]">Uploading</p>
-          <FaSpinner className="animate-spin" />
-        </div>
-      ) : (
-        <>
-          {renderTypeFile(file.file.name.split(".").pop() as string)}
-          <div className={cn("absolute inset-0 bg-black/30 opacity-0 hover:opacity-100 transition-opacity flex justify-center items-center gap-2")}>
-            <TrashIcon
-              className="text-background cursor-pointer w-5 h-5"
-              onClick={() => {
-                deleteFile(file.id);
-              }}
-            />
-            <EyeIcon className="text-background cursor-pointer w-5 h-5" />
+    <>
+      <div
+        className={cn("relative w-20 h-20 rounded-lg border-destructive", {
+          "border-destructive border-2": blobFile?.status === "error",
+        })}
+      >
+        {blobFile?.status === "uploading" ? (
+          <div className="w-full h-full rounded-lg flex flex-col items-center justify-center bg-gray-100">
+            <p className="text-[10px]">Uploading</p>
+            <FaSpinner className="animate-spin" />
           </div>
-        </>
-      )}
-    </div>
+        ) : (
+          <>
+            {renderTypeFile(file.file.name.split(".").pop() as string)}
+            <div className={cn("absolute rounded-lg inset-0 bg-black/30 opacity-0 hover:opacity-100 transition-opacity flex justify-center items-center gap-2")}>
+              <TrashIcon
+                className="text-background cursor-pointer w-5 h-5"
+                onClick={() => {
+                  deleteFile(file.id);
+                }}
+              />
+              <EyeIcon onClick={() => window.open(URL.createObjectURL(file.file), "_blank")} className="text-background cursor-pointer w-5 h-5" />
+            </div>
+          </>
+        )}
+        {blobFile?.status === "error" && <p className="absolute -bottom-5 text-center w-full text-xs text-destructive">upload error</p>}
+      </div>
+    </>
   );
 }
 
 const renderTypeFile = (typeFile: string) => {
   if (["jpg", "jpeg", "png", "webp", "svg"].includes(typeFile.toLowerCase())) {
     return (
-      <div className="w-full h-full flex items-center justify-center bg-orange-100">
+      <div className="w-full rounded-lg h-full flex items-center justify-center bg-orange-100">
         <FaRegFileImage className="text-orange-500 w-6 h-6" />
       </div>
     );
   }
   if (["pdf"].includes(typeFile.toLowerCase())) {
     return (
-      <div className="w-full h-full flex items-center justify-center bg-red-100">
+      <div className="w-full rounded-lg h-full flex items-center justify-center bg-red-100">
         <FaFilePdf className="text-red-500 w-6 h-6" />
       </div>
     );
   }
   if (["docx"].includes(typeFile.toLowerCase())) {
     return (
-      <div className="w-full h-full flex items-center justify-center bg-blue-100">
+      <div className="w-full rounded-lg h-full flex items-center justify-center bg-blue-100">
         <FaRegFileWord className="text-blue-500 w-6 h-6" />
       </div>
     );
   }
   if (["xlsx", "csv"].includes(typeFile.toLowerCase())) {
     return (
-      <div className="w-full h-full flex items-center justify-center bg-green-100">
+      <div className="w-full rounded-lg h-full flex items-center justify-center bg-green-100">
         <FaRegFileExcel className="text-green-500 w-6 h-6" />
       </div>
     );
   }
   if (["zip", "rar"].includes(typeFile.toLowerCase())) {
     return (
-      <div className="w-full h-full flex items-center justify-center bg-violet-100">
+      <div className="w-full rounded-lg h-full flex items-center justify-center bg-violet-100">
         <FaRegFileZipper className="text-violet-500 w-6 h-6" />
       </div>
     );
   }
   return (
-    <div className="w-full h-full flex items-center justify-center bg-orange-100">
+    <div className="w-full rounded-lg h-full flex items-center justify-center bg-orange-100">
       <FaNoteSticky className="text-orange-500 w-6 h-6" />
     </div>
   );

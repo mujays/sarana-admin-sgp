@@ -39,7 +39,9 @@ function EditAttachment({ attachmentId, toggleDialog }: Props) {
   } = useQuery({
     queryKey: ["attachment", attachmentId],
     queryFn: async () => {
-      return await AttachmentService.getOne(attachmentId, {});
+      return await AttachmentService.getOne(attachmentId, {
+        with: "lampiran",
+      });
     },
   });
 
@@ -67,7 +69,7 @@ function EditAttachment({ attachmentId, toggleDialog }: Props) {
         for: values.for as TypeAttachment,
         status: values.status as StatusAttachment,
         link: values.link,
-        lampiran: [],
+        lampiran: values.lampiran?.map((m) => ({ ext: m.ext, nama: m.name, url: m.url })),
       });
 
       if (res.success) {
@@ -92,6 +94,14 @@ function EditAttachment({ attachmentId, toggleDialog }: Props) {
       form.setValue("deskripsi", attachment.data.deskripsi);
       form.setValue("for", attachment.data.for);
       form.setValue("status", attachment.data.status);
+      form.setValue(
+        "lampiran",
+        attachment.data.lampiran?.map((m) => ({
+          ext: m.ext,
+          name: m.nama,
+          url: m.url,
+        }))
+      );
 
       attachment.data.link && form.setValue("link", attachment.data.link);
       attachment.data.deadline && form.setValue("deadline", new Date(attachment.data.deadline));
@@ -138,7 +148,7 @@ function EditAttachment({ attachmentId, toggleDialog }: Props) {
             </div>
           </div>
         ) : (
-          <FormAttachment isEdit />
+          <FormAttachment isEdit countLampiran={attachment.data.lampiran?.length} />
         )}
         <div className="flex justify-end items-center gap-3">
           <DialogClose asChild>

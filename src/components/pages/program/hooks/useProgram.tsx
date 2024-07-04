@@ -55,6 +55,17 @@ function useProgram({ currentPage }: { currentPage: number }) {
       },
     },
     {
+      accessorKey: "register",
+      header: "Pendaftaran",
+      cell: ({ row }) => {
+        return (
+          <span className="whitespace-nowrap">
+            {moment(row.original.start_pendaftaran).format("LL")} - {moment(row.original.end_pendaftaran).format("LL")}
+          </span>
+        );
+      },
+    },
+    {
       accessorKey: "program",
       header: "Pelaksanaan",
       cell: ({ row }) => {

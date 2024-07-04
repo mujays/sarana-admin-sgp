@@ -42,7 +42,7 @@ const InputTime = React.forwardRef<HTMLInputElement, InputProps>(({ onChange, va
               <SelectValue placeholder="Hour" />
             </SelectTrigger>
             <SelectContent>
-              {Array.from({ length: 25 }, (_, i) => {
+              {Array.from({ length: 24 }, (_, i) => {
                 const value = i < 10 ? `0${i}` : i.toString();
                 return (
                   <SelectItem key={value} value={value}>
@@ -63,7 +63,7 @@ const InputTime = React.forwardRef<HTMLInputElement, InputProps>(({ onChange, va
               <SelectValue placeholder="Minute" />
             </SelectTrigger>
             <SelectContent>
-              {Array.from({ length: 61 }, (_, i) => {
+              {Array.from({ length: 60 }, (_, i) => {
                 const value = i < 10 ? `0${i}` : i.toString();
                 return (
                   <SelectItem key={value} value={value}>

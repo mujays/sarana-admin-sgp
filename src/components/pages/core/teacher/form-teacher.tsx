@@ -1,7 +1,5 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 "use client";
-import { Avatar, AvatarImage } from "@/components/shared/avatar";
-import AvatarChange from "@/components/shared/avatar-change";
 import { Button } from "@/components/shared/button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/shared/form";
 import { Input } from "@/components/shared/input";
@@ -9,7 +7,6 @@ import { InputPassword } from "@/components/shared/input-password";
 import BodyContent from "@/components/shared/layout/body-content";
 import { Skeleton } from "@/components/shared/skeleton";
 import { Textarea } from "@/components/shared/textarea";
-import { AVATAR_LISTS } from "@/configs/app.config";
 import errorResponse from "@/lib/error";
 import { cn } from "@/lib/utils";
 import { teacherSchema } from "@/schema/teacher.schema";
@@ -48,7 +45,6 @@ function FormTeacher() {
       name: "",
       email: "",
       password: "",
-      avatar: "",
       address: "",
       phone: "+62",
     },
@@ -60,7 +56,6 @@ function FormTeacher() {
       form.setValue("email", user.data.email);
       form.setValue("phone", user.data.phone);
       form.setValue("address", user.data.address);
-      form.setValue("avatar", user.data?.avatar || "");
     }
   }, [user]);
 
@@ -93,24 +88,6 @@ function FormTeacher() {
   const renderForm = () => (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="bg-background p-5 rounded-lg border flex flex-col items-center gap-3">
-        <AvatarChange
-          onChange={(val) => {
-            form.setValue("avatar", val);
-            form.clearErrors("avatar");
-          }}
-          onClose={() => {}}
-          options={AVATAR_LISTS}
-          value={form.watch("avatar")}
-        >
-          <div className="flex flex-col items-center gap-3">
-            <Avatar className="w-20 h-20 relative">
-              <AvatarImage src={form.watch("avatar") || "/images/avatar.png"} alt="avatar" />
-              <label className="absolute z-10 inset-0 cursor-pointer"></label>
-            </Avatar>
-            <label className="text-sm text-primary font-medium cursor-pointer">Ganti Photo</label>
-            {form.formState.errors.avatar && <span className="text-destructive">{form.formState.errors.avatar.message}</span>}
-          </div>
-        </AvatarChange>
         <div className="grid gap-3 grid-cols-1 lg:grid-cols-2 w-full">
           <FormField
             control={form.control}

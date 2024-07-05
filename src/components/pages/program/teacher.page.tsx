@@ -102,7 +102,7 @@ function TeacherProgramPage() {
           ) : !program?.data ? (
             <div className="flex justify-center">
               <div className="text-center space-y-2">
-                <p>Program Tidak Ditemukan</p>
+                <p>Guru Tidak Ditemukan</p>
               </div>
             </div>
           ) : program.data.guru?.length === 0 ? (

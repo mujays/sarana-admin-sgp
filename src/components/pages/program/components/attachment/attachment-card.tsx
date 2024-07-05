@@ -100,6 +100,7 @@ function AttachmentCard({ attachment }: Props) {
           </div>
         </div>
         <div className="flex gap-3 items-center pr-10">
+          <div className={cn("rounded-full bg-green-100 text-green-500 px-4 py-1 text-xs capitalize font-semibold")}>{attachment.status.toUpperCase()}</div>
           <div
             className={cn("rounded-full px-4 py-1 text-xs capitalize font-semibold", {
               "bg-orange-100 text-orange-500": attachment.for.toUpperCase() === TypeAttachment.GROUP.toUpperCase(),

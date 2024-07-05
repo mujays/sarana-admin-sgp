@@ -2,7 +2,6 @@ import { Toaster } from "@/components/shared/sonner";
 import "./globals.css";
 import QueryProvider from "@/providers/query-client";
 import NextTopLoader from "nextjs-toploader";
-import { AntdRegistry } from "@ant-design/nextjs-registry";
 
 export default function RootLayout({
   children,
@@ -13,9 +12,7 @@ export default function RootLayout({
     <html lang="en">
       <body>
         <NextTopLoader />
-        <QueryProvider>
-          <AntdRegistry>{children}</AntdRegistry>
-        </QueryProvider>
+        <QueryProvider>{children}</QueryProvider>
         <Toaster richColors />
       </body>
     </html>

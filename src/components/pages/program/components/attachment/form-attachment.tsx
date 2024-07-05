@@ -214,7 +214,6 @@ function FormAttachment({ isEdit, countLampiran }: Props) {
                       form.setValue("deadline", date as Date);
                       form.clearErrors("deadline");
                     }}
-                    disabled={(date: Date) => date > new Date() || date < new Date("1900-01-01")}
                   />
                 </PopoverContent>
               </Popover>

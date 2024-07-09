@@ -1,6 +1,6 @@
 import { ResponseMockupDto, ResponseMockupPaginateDto } from "@/types/mockup.type";
 import axiosConfigProgram from "@/configs/axios.program";
-import { AttachmentType, RequestBodyAttachmentDto, RequestParamsGetAttachmentDetailDto, RequestParamsGetAttachmentDto } from "./types";
+import { AssignmentType, AttachmentType, RequestBodyAttachmentDto, RequestParamsGetAttachmentDetailDto, RequestParamsGetAttachmentDto } from "./types";
 
 const AttachmentService = {
   getAll: async (params: RequestParamsGetAttachmentDto) => {
@@ -11,6 +11,18 @@ const AttachmentService = {
   },
   getOne: async (id: number, params: RequestParamsGetAttachmentDetailDto) => {
     const response = await axiosConfigProgram.get<ResponseMockupPaginateDto<AttachmentType>>(`/tugas/${id}`, {
+      params,
+    });
+    return response.data;
+  },
+  getAssignment: async (params: { with?: string; tugas: number }) => {
+    const response = await axiosConfigProgram.get<ResponseMockupPaginateDto<AssignmentType[]>>(`/tugas-member`, {
+      params,
+    });
+    return response.data;
+  },
+  getAssignmentOne: async (id: number, params: { with?: string }) => {
+    const response = await axiosConfigProgram.get<ResponseMockupDto<AssignmentType>>(`/tugas-member/${id}`, {
       params,
     });
     return response.data;

@@ -19,6 +19,7 @@ export type ProgramType = {
   created_at: null | Date;
   updated_at: null | Date;
   guru_count?: number;
+  member_count?: number;
   guru?: TeacherType[];
   meta: {
     id: number;

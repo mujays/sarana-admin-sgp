@@ -23,7 +23,7 @@ import UploadMultiple from "@/components/shared/upload-multiple";
 type Props = {};
 
 function DetailModulePage({}: Props) {
-  const { moduleId } = useParams();
+  const { moduleId, programId } = useParams();
 
   const {
     data: module,
@@ -41,7 +41,14 @@ function DetailModulePage({}: Props) {
   });
 
   return (
-    <BodyContent title={`Detail Modul`}>
+    <BodyContent
+      title={`Detail Modul`}
+      headerRight={
+        <Button asChild variant="outline">
+          <Link href={`/program/list/${programId}/module/edit/${moduleId}`}>Edit Jejak Program</Link>
+        </Button>
+      }
+    >
       {isLoading ? (
         <div className="space-y-3">
           <div className="flex">
@@ -70,7 +77,7 @@ function DetailModulePage({}: Props) {
       ) : !module?.data ? (
         <div className="flex justify-center">
           <div className="text-center space-y-2">
-            <p>Program Tidak Ditemukan</p>
+            <p>Modul Tidak Ditemukan</p>
           </div>
         </div>
       ) : (

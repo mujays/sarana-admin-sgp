@@ -1,4 +1,5 @@
 import { StatusAttachment, TypeAttachment } from "@/configs/enums";
+import { StudentType } from "../user/types";
 
 export type AttachmentType = {
   id: number;
@@ -14,6 +15,23 @@ export type AttachmentType = {
     url: string;
     ext: string;
   }[];
+};
+
+export type AssignmentType = {
+  id: number;
+  member_id: number;
+  tugas_id: number;
+  deskripsi: null | string;
+  title: string;
+  tanggal_dikumpulin: Date;
+  created_at: Date;
+  updated_at: Date;
+  lampiran?: {
+    nama: string;
+    url: string;
+    ext: string;
+  }[];
+  member: StudentType;
 };
 
 export type RequestBodyAttachmentDto = {

@@ -32,8 +32,8 @@ function DetailProgram() {
     enabled: !!programId,
     queryFn: async () => {
       return await ProgramService.getOne(parseInt(programId as string), {
-        with: "goal,guru",
-        count: "guru",
+        with: "goal,guru,member",
+        count: "guru,member",
       });
     },
   });
@@ -124,10 +124,14 @@ function DetailData({ program }: DetailProps) {
               }}
             />
           </div>
-          <div className="flex">
+          <div className="flex gap-2">
             <div className="bg-blue-500 text-background rounded-lg flex flex-col justify-center items-center w-20 h-16">
               <span className="text-xl font-bold">{program.guru_count}</span>
               <p className="text-[10px]">Jumlah Guru</p>
+            </div>
+            <div className="bg-blue-500 text-background rounded-lg flex flex-col justify-center items-center w-20 h-16">
+              <span className="text-xl font-bold">{program.member_count}</span>
+              <p className="text-[10px]">Jumlah Member</p>
             </div>
           </div>
         </div>

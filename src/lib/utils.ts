@@ -1,4 +1,5 @@
 import { type ClassValue, clsx } from "clsx";
+import moment from "moment-timezone";
 import { twMerge } from "tailwind-merge";
 
 export function cn(...inputs: ClassValue[]) {
@@ -37,4 +38,8 @@ export function getLastPath(pathname: string) {
     return arrPath[length - 1];
   }
   return "/";
+}
+
+export function dateUTC(date: Date) {
+  return moment.utc(date).tz("Asia/Jakarta");
 }

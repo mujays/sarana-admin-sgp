@@ -25,7 +25,7 @@ function DetailAssignmentPage({}: Props) {
     isFetching,
     refetch,
   } = useQuery({
-    queryKey: ["assignmentOne"],
+    queryKey: ["assignmentOne", +assignmentId],
     queryFn: async () => {
       return await AttachmentService.getAssignmentOne(+assignmentId, {
         with: "member,lampiran",

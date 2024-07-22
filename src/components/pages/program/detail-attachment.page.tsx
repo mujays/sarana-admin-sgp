@@ -3,16 +3,17 @@ import { Button } from "@/components/shared/button";
 import BodyContent from "@/components/shared/layout/body-content";
 import { Skeleton } from "@/components/shared/skeleton";
 import { StatusAttachment } from "@/configs/enums";
-import { cn, dateUTC } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 import AttachmentService from "@/services/attachment/attachment.service";
 import { AttachmentType } from "@/services/attachment/types";
 import { useQuery } from "@tanstack/react-query";
 import moment from "moment";
-import { useParams, usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useParams } from "next/navigation";
 import { LuRefreshCw } from "react-icons/lu";
 import "moment/locale/id";
 import UploadMultiple from "@/components/shared/upload-multiple";
-import Link from "next/link";
+import LMSAssignment from "./components/attachment/lms-assignment";
+import MMSAssignment from "./components/attachment/mms-assignment";
 
 function DetailAttachment() {
   const { attachmentId } = useParams();
@@ -76,36 +77,6 @@ type DetailProps = {
 };
 
 function DetailData({ attachment }: DetailProps) {
-  const searchParams = useSearchParams();
-  const page = searchParams.get("page") ?? "1";
-  const pathname = usePathname();
-  const { push } = useRouter();
-  const { programId } = useParams();
-
-  const handlePageChange = (page: number) => {
-    const params = new URLSearchParams(searchParams);
-    params.set("page", page.toString());
-    push(`${pathname}?${params.toString()}`);
-  };
-
-  const {
-    data: assignment,
-    isLoading,
-    isError,
-    isFetching,
-    refetch,
-  } = useQuery({
-    queryKey: ["assignments", attachment.id],
-    queryFn: async () => {
-      return await AttachmentService.getAssignment({
-        tugas: attachment.id,
-        with: "member",
-      });
-    },
-  });
-
-  console.log(assignment);
-
   return (
     <div className="bg-background rounded-lg p-4 space-y-2">
       <div className="flex justify-between">
@@ -142,26 +113,8 @@ function DetailData({ attachment }: DetailProps) {
           />
         </div>
       ) : null}
-      <div className="space-y-2">
-        <p className="font-bold">Tugas Masuk</p>
-        {assignment?.data.map((ass) => (
-          <Link
-            key={ass.id}
-            href={`/program/list/${programId}/assignment/${attachment.id}/attachment/${ass.id}`}
-            className="border rounded-lg px-4 py-2 flex justify-between items-center hover:bg-gray-100 cursor-pointer transition-colors"
-          >
-            <div>
-              <div className="text-sm">
-                <p className="font-bold">{ass.title}</p>
-                <p className="text-gray-400">Dikumpulkan : {dateUTC(ass.tanggal_dikumpulin).format("LLLL")}</p>
-              </div>
-            </div>
-            <div className="flex gap-3 items-center">
-              <div className={cn("rounded-full bg-green-100 text-green-500 px-4 py-1 text-xs capitalize font-semibold")}>{ass.member.name}</div>
-            </div>
-          </Link>
-        ))}
-      </div>
+      {attachment.status === StatusAttachment.LMS && <LMSAssignment attachment={attachment} />}
+      {attachment.status === StatusAttachment.MMS && <MMSAssignment attachment={attachment} />}
     </div>
   );
 }

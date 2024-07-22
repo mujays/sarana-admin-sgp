@@ -12,6 +12,7 @@ import UploadMultiple from "@/components/shared/upload-multiple";
 import { AssignmentType } from "@/services/attachment/types";
 import { Avatar } from "@/components/shared/avatar";
 import { AvatarImage } from "@radix-ui/react-avatar";
+import ListCommentLMS from "./list-comment-lms";
 
 type Props = {};
 
@@ -108,6 +109,12 @@ function DetailData({ assign }: DetailProps) {
             url: v.url,
           }))}
         />
+        {/* {assign. === StatusAttachment.LMS && <LMSAssignment attachment={attachment} />}
+        {assign.status === StatusAttachment.MMS && <MMSAssignment attachment={attachment} />} */}
+        <div className="my-3">
+          <p>Komentar</p>
+          <ListCommentLMS assignment={assign} />
+        </div>
       </div>
     </div>
   );

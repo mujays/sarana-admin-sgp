@@ -33,13 +33,6 @@ function UploadMultiple({ placeholder, onChange, value = [], defaultLength, read
     onChange([...hasDeletedSuccess, ...hasDeletedValues]);
   };
 
-  // useEffect(() => {
-  //   if (successFiles.length) {
-  //     console.log([...values, ...successFiles]);
-  //     onChange([...values, ...successFiles]);
-  //   }
-  // }, [JSON.stringify(successFiles), JSON.stringify(values)]);
-
   useEffect(() => {
     if (value?.length) {
       setValues((prev) => {

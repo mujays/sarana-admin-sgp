@@ -98,6 +98,9 @@ function ListCommentLMS({ assignment }: Props) {
                       {comment.commentable.id === assignment.member_id ? (
                         <span className="font-medium text-xs block px-2 border border-green-500 text-green-500 rounded-full">Penulis</span>
                       ) : null}
+                      {comment.commentable_type.split("\\").pop()?.toUpperCase() === "GURU" ? (
+                        <span className="font-medium text-xs block px-2 border border-blue-500 text-blue-500 rounded-full">Guru</span>
+                      ) : null}
                     </div>
                     <span className="text-xs text-gray-400">
                       {formatDistance(comment.created_at, new Date(), {

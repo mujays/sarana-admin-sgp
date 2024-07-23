@@ -1,4 +1,4 @@
-import { UserType } from "../auth/auth.type";
+import { UserType } from "../user/types";
 
 export type PostType = {
   id: number;

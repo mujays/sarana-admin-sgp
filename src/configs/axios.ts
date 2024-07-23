@@ -1,4 +1,4 @@
-import { getSession, logout } from "@/lib/auth";
+import { getSession } from "@/lib/auth";
 import axios, { AxiosError } from "axios";
 
 const API_VERSION = "/api/v1";
@@ -32,8 +32,8 @@ axiosConfig.interceptors.response.use(
       if (error.response.status === 401) {
         // * Unauthorized
         try {
-          logout();
-          window.location.href = "/";
+          // logout();
+          // window.location.href = "/";
         } catch (_error) {
           return Promise.reject(_error);
         }

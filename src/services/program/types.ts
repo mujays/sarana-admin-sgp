@@ -1,4 +1,5 @@
-import { TeacherType } from "../user/types";
+import { ModuleType } from "../module/types";
+import { TeacherType, UserType } from "../user/types";
 
 export type ProgramType = {
   id: number;
@@ -31,6 +32,17 @@ export type ProgramType = {
     program_id: number;
     name: string;
   }[];
+};
+
+export type AbsenceType = {
+  id: number;
+  module_id: number;
+  member_id: number;
+  waktu_hadir: Date;
+  created_at: Date | null;
+  updated_at: Date | null;
+  module?: ModuleType;
+  member?: UserType;
 };
 
 export type RequestParamsGetProgramDto = {

@@ -1,6 +1,6 @@
 import { ResponseMockupDto, ResponseMockupPaginateDto, TotalOnly } from "@/types/mockup.type";
 import axiosConfigProgram from "@/configs/axios.program";
-import { ProgramType, RequestBodyProgramDto, RequestParamsGetProgramDetailDto, RequestParamsGetProgramDto } from "./types";
+import { AbsenceType, ProgramType, RequestBodyProgramDto, RequestParamsGetProgramDetailDto, RequestParamsGetProgramDto } from "./types";
 
 const ProgramService = {
   getAll: async (params: RequestParamsGetProgramDto) => {
@@ -25,6 +25,12 @@ const ProgramService = {
         year: new Date().getFullYear(),
         ...params,
       },
+    });
+    return response.data;
+  },
+  getAbsence: async (params: any) => {
+    const response = await axiosConfigProgram.get<ResponseMockupPaginateDto<AbsenceType[]>>(`/absen`, {
+      params,
     });
     return response.data;
   },

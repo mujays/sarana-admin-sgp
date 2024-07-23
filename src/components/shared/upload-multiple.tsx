@@ -4,7 +4,7 @@ import { cn, generateRandomAlphaNumeric } from "@/lib/utils";
 import { ResponseMockupDto } from "@/types/mockup.type";
 import axios from "axios";
 import { EyeIcon, PlusIcon, TrashIcon } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FaFilePdf, FaRegFileExcel, FaRegFileImage, FaRegFileWord, FaSpinner } from "react-icons/fa";
 import { FaNoteSticky, FaRegFileZipper } from "react-icons/fa6";
 
@@ -32,13 +32,6 @@ function UploadMultiple({ placeholder, onChange, value = [], defaultLength, read
     setSuccessFiles(hasDeletedSuccess);
     onChange([...hasDeletedSuccess, ...hasDeletedValues]);
   };
-
-  // useEffect(() => {
-  //   if (successFiles.length) {
-  //     console.log([...values, ...successFiles]);
-  //     onChange([...values, ...successFiles]);
-  //   }
-  // }, [JSON.stringify(successFiles), JSON.stringify(values)]);
 
   useEffect(() => {
     if (value?.length) {
@@ -150,6 +143,8 @@ function ItemUploaded({ file, deleteFile, onChange }: ItemUploadedProps) {
 
   const [processUpload, setProcessUpload] = useState(0);
 
+  const initialized = useRef(false);
+
   const uploadProcess = async () => {
     try {
       setBlobFile({
@@ -189,7 +184,10 @@ function ItemUploaded({ file, deleteFile, onChange }: ItemUploadedProps) {
   };
 
   useEffect(() => {
-    uploadProcess();
+    if (!initialized.current) {
+      initialized.current = true;
+      uploadProcess();
+    }
   }, []);
 
   return (

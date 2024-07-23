@@ -41,7 +41,7 @@ export const TOPBAR_PROGRAM = [
     name: "Guru",
   },
   {
-    path: "/absensi",
+    path: "/absen",
     name: "Absensi",
   },
   {

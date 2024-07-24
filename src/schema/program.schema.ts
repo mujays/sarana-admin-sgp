@@ -2,8 +2,8 @@ import * as z from "zod";
 
 export const programSchema = z.object({
   title: z.string().min(1, "nama program harus diisi"),
-  price: z.number().min(10000, "harga minimal Rp. 10.000").nullable(),
-  capacity: z.number().nullable(),
+  price: z.number(),
+  capacity: z.number().min(1, "minimal 1"),
   start_pendaftaran: z
     .date()
     .nullable()

@@ -63,7 +63,7 @@ function FormProgram() {
       end_pendaftaran: null,
       start_program: null,
       end_program: null,
-      capacity: null,
+      capacity: 0,
       status: null,
     },
   });
@@ -76,7 +76,7 @@ function FormProgram() {
       form.setValue("end_pendaftaran", new Date(program.data.end_pendaftaran));
       form.setValue("start_program", new Date(program.data.start_program));
       form.setValue("end_program", new Date(program.data.end_program));
-      form.setValue("capacity", program.data.capacity);
+      form.setValue("capacity", program.data.capacity || 0);
       form.setValue("tipe", program.data.tipe);
       form.setValue("status", program.data.status);
       form.setValue("price", program.data.harga);
@@ -97,7 +97,7 @@ function FormProgram() {
           ...(values.capacity && { capacity: values.capacity }),
           deskripsi: values.deskripsi,
           url: values.url,
-          harga: values.price || 0,
+          harga: values.price < 10000 ? 0 : values.price,
           start_program: moment(values.start_program).format("YYYY-MM-DD"),
           end_program: moment(values.end_program).format("YYYY-MM-DD"),
           start_pendaftaran: moment(values.start_pendaftaran).format("YYYY-MM-DD"),
@@ -125,7 +125,7 @@ function FormProgram() {
           ...(values.capacity && { capacity: values.capacity }),
           deskripsi: values.deskripsi,
           url: values.url,
-          harga: values.price || 0,
+          harga: values.price < 10000 ? 0 : values.price,
           start_program: moment(values.start_program).format("YYYY-MM-DD"),
           end_program: moment(values.end_program).format("YYYY-MM-DD"),
           start_pendaftaran: moment(values.start_pendaftaran).format("YYYY-MM-DD"),
@@ -271,6 +271,7 @@ function FormProgram() {
                             form.clearErrors("end_pendaftaran");
                           }
                         }}
+                        disabled={(date: Date) => date < new Date() || date < new Date("1900-01-01")}
                       />
                     </PopoverContent>
                   </Popover>
@@ -293,7 +294,7 @@ function FormProgram() {
                       onChange={(e) => {
                         const inputValue = e.target.value;
                         if (inputValue === "") {
-                          form.setValue("capacity", null);
+                          form.setValue("capacity", 0);
                           return;
                         }
                         if (inputValue.startsWith("0")) {
@@ -384,7 +385,7 @@ function FormProgram() {
                       onChange={(e) => {
                         const inputValue = e.target.value;
                         if (inputValue === "") {
-                          form.setValue("price", null);
+                          form.setValue("price", 0);
                           return;
                         }
                         if (inputValue.startsWith("0")) {
@@ -399,7 +400,7 @@ function FormProgram() {
                     />
                   </FormControl>
                   <FormMessage />
-                  <FormDescription>Jika kursus gratis masukkan angka 0</FormDescription>
+                  <FormDescription>Jika kursus gratis masukkan angka dibawah Rp. 10.000</FormDescription>
                 </FormItem>
               )}
             />

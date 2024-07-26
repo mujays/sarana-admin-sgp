@@ -37,7 +37,7 @@ const TransactionService = {
     const response = await axiosConfigFinance.get<ResponseMockupDto<AppsType>>(`/apps`);
     return response.data;
   },
-  updateApps: async (payload: AppsType) => {
+  updateApps: async (payload: any) => {
     const response = await axiosConfigFinance.put<ResponseMockupDto<AppsType>>(`/apps`, payload);
     return response.data;
   },

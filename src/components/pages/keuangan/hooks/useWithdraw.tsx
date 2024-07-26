@@ -3,7 +3,10 @@ import { ColumnDef } from "@tanstack/react-table";
 import "moment/locale/id";
 import { formatCurrency } from "@/lib/utils";
 import { WithdrawType } from "@/services/transaction/types";
+import ModalConfirmAsync from "@/components/shared/modal-confirm-async";
 import { TrashIcon } from "lucide-react";
+import TransactionService from "@/services/transaction/transaction.service";
+import errorResponse from "@/lib/error";
 
 function useWithdraw({ currentPage }: { currentPage: number }) {
   const tableHeader: ColumnDef<WithdrawType>[] = [
@@ -47,7 +50,20 @@ function useWithdraw({ currentPage }: { currentPage: number }) {
       header: "Action",
       enableHiding: false,
       cell: ({ row }) => {
-        return row.original.status.toLowerCase() === "pending" ? <TrashIcon className="w-4 h-4 cursor-pointer text-destructive" /> : null;
+        return row.original.status.toLowerCase() === "pending" ? (
+          <ModalConfirmAsync
+            onConfirm={async () => {
+              try {
+                await TransactionService.deleteWithdrawl(row.original.id);
+              } catch (error: any) {
+                errorResponse(error);
+              }
+            }}
+            title="Hapus Penarikan"
+          >
+            <TrashIcon className="w-4 h-4 cursor-pointer text-destructive" />
+          </ModalConfirmAsync>
+        ) : null;
       },
     },
   ];

@@ -33,6 +33,10 @@ const TransactionService = {
     const response = await axiosConfigFinance.put<ResponseMockupDto<ClientType>>(`/client`, payload);
     return response.data;
   },
+  deleteWithdrawl: async (id: number) => {
+    const response = await axiosConfigFinance.delete<ResponseMockupDto<WithdrawType>>(`/withdraw/${id}`);
+    return response.data;
+  },
   getApps: async () => {
     const response = await axiosConfigFinance.get<ResponseMockupDto<AppsType>>(`/apps`);
     return response.data;

@@ -28,6 +28,9 @@ const renderTile = (path: string) => {
   if (path.startsWith("/program")) {
     return <p className="text-info">Program Apps</p>;
   }
+  if (path.startsWith("/keuangan")) {
+    return <p className="text-info">Keuangan Apps</p>;
+  }
 };
 
 function Sidebar() {

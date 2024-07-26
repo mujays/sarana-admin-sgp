@@ -73,3 +73,32 @@ export async function updateSessionProgram() {
   const parsed = await decrypt(session);
   login(parsed);
 }
+
+// KEUANGAN AUTH
+export async function loginKeuangan(data: any) {
+  const session = await encrypt({
+    data,
+  });
+
+  Cookies.set("session_keuangan", session, {
+    expires: process.env.NODE_ENV === "development" ? 7 : 1,
+  });
+}
+
+export async function logoutKeuangan() {
+  Cookies.remove("session_keuangan");
+}
+
+export async function getSessionKeuangan() {
+  const session = Cookies.get("session_keuangan");
+  if (!session) return null;
+  return await decrypt(session);
+}
+
+export async function updateSessionKeuangan() {
+  const session = Cookies.get("session_keuangan");
+  if (!session) return;
+
+  const parsed = await decrypt(session);
+  login(parsed);
+}

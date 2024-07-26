@@ -3,11 +3,11 @@ import { Avatar, AvatarImage } from "@/components/shared/avatar";
 import CardLink from "@/components/shared/card-link";
 import BodyContent from "@/components/shared/layout/body-content";
 import useAuth from "@/hooks/useAuth";
-import { loginProgram } from "@/lib/auth";
+import { loginKeuangan, loginProgram } from "@/lib/auth";
 import errorResponse from "@/lib/error";
 import AuthService from "@/services/auth/auth.service";
 import { RoleType } from "@/services/role/types";
-import { NotebookPenIcon, UsersIcon } from "lucide-react";
+import { HandCoinsIcon, NotebookPenIcon, UsersIcon } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
@@ -67,6 +67,26 @@ export default function Portal() {
           title="Anda akan masuk ke Program App"
           icon={<NotebookPenIcon className="w-10 h-10" />}
           text="Program"
+        />
+        <CardLink
+          isConfirm
+          onConfirm={async () => {
+            try {
+              const response = await AuthService.loginFinance({
+                email: user?.email,
+              });
+              if (response.success) {
+                toast.success("Login Berhasil");
+                await loginKeuangan(response.data);
+                window.location.href = "/keuangan";
+              }
+            } catch (error: any) {
+              errorResponse(error);
+            }
+          }}
+          title="Anda akan masuk ke Keuangan App"
+          icon={<HandCoinsIcon className="w-10 h-10" />}
+          text="Keuangan"
         />
       </div>
     </BodyContent>

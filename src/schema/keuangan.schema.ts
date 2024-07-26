@@ -11,4 +11,5 @@ export const clientSchema = z.object({
 export const appsScema = z.object({
   fee_per_transaction: z.string().min(1, "fee harus diisi"),
   fee_per_withdrawal: z.string().min(1, "fee harus diisi"),
+  type: z.string().min(1, "type harus diisi"),
 });

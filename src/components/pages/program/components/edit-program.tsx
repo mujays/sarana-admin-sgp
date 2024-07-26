@@ -50,7 +50,7 @@ function EditProgram({ programId, isEdit, toggleEdit }: Props) {
     defaultValues: {
       title: "",
       deskripsi: "",
-      price: null,
+      price: 0,
       url: "",
       tipe: "",
       goal: [],
@@ -58,7 +58,7 @@ function EditProgram({ programId, isEdit, toggleEdit }: Props) {
       end_pendaftaran: null,
       start_program: null,
       end_program: null,
-      capacity: null,
+      capacity: 0,
       status: null,
     },
   });
@@ -71,7 +71,7 @@ function EditProgram({ programId, isEdit, toggleEdit }: Props) {
       form.setValue("end_pendaftaran", new Date(program.data.end_pendaftaran));
       form.setValue("start_program", new Date(program.data.start_program));
       form.setValue("end_program", new Date(program.data.end_program));
-      form.setValue("capacity", program.data.capacity);
+      form.setValue("capacity", program.data.capacity || 0);
       form.setValue("tipe", program.data.tipe);
       form.setValue("status", program.data.status);
       form.setValue("price", program.data.harga);

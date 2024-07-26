@@ -33,7 +33,7 @@ function AddProgram({}: Props) {
       end_pendaftaran: null,
       start_program: null,
       end_program: null,
-      capacity: null,
+      capacity: 0,
       status: null,
     },
   });

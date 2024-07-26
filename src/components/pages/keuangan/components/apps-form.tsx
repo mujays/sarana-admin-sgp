@@ -5,7 +5,6 @@ import { Input } from "@/components/shared/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/shared/select";
 import { Skeleton } from "@/components/shared/skeleton";
 import errorResponse from "@/lib/error";
-import { cn } from "@/lib/utils";
 import { appsScema } from "@/schema/keuangan.schema";
 import TransactionService from "@/services/transaction/transaction.service";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -78,6 +77,7 @@ function AppsForm({}: Props) {
                 <FormLabel>Fee Withdrawl</FormLabel>
                 <FormControl>
                   <Input
+                    disabled
                     autoComplete="off"
                     className="w-full"
                     placeholder="Rp."
@@ -106,6 +106,7 @@ function AppsForm({}: Props) {
           <div className="w-full flex gap-2">
             {form.watch("type") && (
               <FormField
+                disabled
                 control={form.control}
                 name="type"
                 render={({ field }) => (
@@ -142,6 +143,7 @@ function AppsForm({}: Props) {
                   <FormLabel>Fee Transaksi</FormLabel>
                   <FormControl>
                     <Input
+                      disabled
                       autoComplete="off"
                       className="w-full"
                       placeholder="Rp."
@@ -168,11 +170,6 @@ function AppsForm({}: Props) {
               )}
             />
           </div>
-        </div>
-        <div className={cn("py-4")}>
-          <Button disabled={form.formState.isSubmitting} type="submit">
-            {form.formState.isSubmitting ? "Loading" : "Simpan"}
-          </Button>
         </div>
       </form>
     </Form>

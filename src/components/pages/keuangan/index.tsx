@@ -1,3 +1,5 @@
+"use client";
+
 import BodyContent from "@/components/shared/layout/body-content";
 import TransactionService from "@/services/transaction/transaction.service";
 import { useQuery } from "@tanstack/react-query";

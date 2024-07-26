@@ -113,6 +113,7 @@ function AppsForm({}: Props) {
                   <FormItem className="w-20">
                     <FormLabel>Tipe</FormLabel>
                     <Select
+                      disabled
                       onValueChange={(val) => {
                         form.setValue("type", val);
                         form.clearErrors("type");

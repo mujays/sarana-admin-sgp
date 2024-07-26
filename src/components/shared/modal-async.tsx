@@ -4,6 +4,7 @@ import { Dialog, DialogClose, DialogContent, DialogDescription, DialogHeader, Di
 import * as React from "react";
 import { Button } from "./button";
 import { Loader2Icon, X } from "lucide-react";
+import errorResponse from "@/lib/error";
 
 type ModalAsyncProps = {
   children: React.ReactNode;
@@ -54,7 +55,8 @@ function ModalAsync({ children, onConfirm, title, description, trigger, onClose 
                 await onConfirm();
                 onClose && onClose();
                 setOpenDialog(false);
-              } catch (error) {
+              } catch (error: any) {
+                errorResponse(error);
                 console.error(error);
               } finally {
                 setLoading(false);

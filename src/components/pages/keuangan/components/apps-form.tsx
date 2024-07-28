@@ -2,7 +2,6 @@
 import { Button } from "@/components/shared/button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/shared/form";
 import { Input } from "@/components/shared/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/shared/select";
 import { Skeleton } from "@/components/shared/skeleton";
 import errorResponse from "@/lib/error";
 import { appsScema } from "@/schema/keuangan.schema";
@@ -104,38 +103,6 @@ function AppsForm({}: Props) {
             )}
           />
           <div className="w-full flex gap-2">
-            {form.watch("type") && (
-              <FormField
-                disabled
-                control={form.control}
-                name="type"
-                render={({ field }) => (
-                  <FormItem className="w-20">
-                    <FormLabel>Tipe</FormLabel>
-                    <Select
-                      disabled
-                      onValueChange={(val) => {
-                        form.setValue("type", val);
-                        form.clearErrors("type");
-                      }}
-                      value={field.value}
-                    >
-                      <FormControl>
-                        <SelectTrigger>
-                          <SelectValue placeholder="Select Tipe" />
-                        </SelectTrigger>
-                      </FormControl>
-                      <SelectContent>
-                        <SelectItem value={"Nominal"}>Rp</SelectItem>
-                        <SelectItem value={"Persentase"}>%</SelectItem>
-                      </SelectContent>
-                    </Select>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            )}
-
             <FormField
               control={form.control}
               name="fee_per_transaction"

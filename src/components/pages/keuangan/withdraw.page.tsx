@@ -60,7 +60,7 @@ function WithdrawPage() {
       <div className="space-y-3">
         <div className="flex gap-3">
           <div className="bg-background shadow p-3 rounded-lg w-52">
-            <p>Saldo</p>
+            <p>Saldo di Ipaymu</p>
             {isLoadingClient ? "..." : <p className="font-bold">{formatCurrency(client?.data.saldo as any)}</p>}
           </div>
           <div className="bg-background shadow p-3 rounded-lg w-52">

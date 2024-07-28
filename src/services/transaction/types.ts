@@ -1,4 +1,5 @@
 import { ProgramType } from "../program/types";
+import { UserType } from "../user/types";
 
 export type TransactionType = {
   id: number;
@@ -15,6 +16,7 @@ export type TransactionType = {
   created_at: Date;
   updated_at: Date;
   program?: ProgramType;
+  member?: UserType;
 };
 
 export type WithdrawType = {
@@ -58,6 +60,9 @@ export type RequestParamsGetTransactionDto = {
   page: number;
   page_size: number;
   with?: string;
+  from?: string;
+  to?: string;
+  status?: string;
 };
 export type RequestParamsGetTransactionDetailDto = {
   with?: string;

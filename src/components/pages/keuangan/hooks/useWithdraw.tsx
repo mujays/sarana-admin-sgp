@@ -7,6 +7,7 @@ import ModalConfirmAsync from "@/components/shared/modal-confirm-async";
 import { TrashIcon } from "lucide-react";
 import TransactionService from "@/services/transaction/transaction.service";
 import errorResponse from "@/lib/error";
+import moment from "moment";
 
 function useWithdraw({ currentPage }: { currentPage: number }) {
   const tableHeader: ColumnDef<WithdrawType>[] = [
@@ -37,6 +38,13 @@ function useWithdraw({ currentPage }: { currentPage: number }) {
       header: "Harga",
       cell: ({ row }) => {
         return <span className="whitespace-nowrap">{formatCurrency(row.original.jumlah)}</span>;
+      },
+    },
+    {
+      accessorKey: "trf",
+      header: "Waktu Transfer",
+      cell: ({ row }) => {
+        return <span className="whitespace-nowrap">{moment(row.original.transfer_at).format("LLLL")}</span>;
       },
     },
     {

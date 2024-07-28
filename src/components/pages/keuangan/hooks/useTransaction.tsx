@@ -37,6 +37,13 @@ function useTransaction({ currentPage }: { currentPage: number }) {
       },
     },
     {
+      accessorKey: "buyer",
+      header: "Nama Pembeli",
+      cell: ({ row }) => {
+        return <span className="whitespace-nowrap capitalize">{row.original.member?.name}</span>;
+      },
+    },
+    {
       accessorKey: "price",
       header: "Harga Kotor",
       cell: ({ row }) => {

@@ -1,5 +1,4 @@
 "use client";
-
 import { DataTable } from "@/components/shared/datatable";
 import Paginate from "@/components/shared/paginate";
 import TransactionService from "@/services/transaction/transaction.service";
@@ -7,12 +6,24 @@ import { useQuery } from "@tanstack/react-query";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import useTransaction from "./hooks/useTransaction";
 import BodyContent from "@/components/shared/layout/body-content";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/shared/popover";
+import { Button } from "@/components/shared/button";
+import { cn } from "@/lib/utils";
+import { CalendarIcon } from "lucide-react";
+import { Calendar } from "@/components/shared/ui/calendar";
+import { DateRange } from "react-day-picker";
+import { useState } from "react";
+import moment from "moment";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/shared/select";
 
 function TransactionPage() {
   const searchParams = useSearchParams();
   const page = searchParams.get("page") ?? "1";
   const pathname = usePathname();
   const { push } = useRouter();
+
+  const [date, setDate] = useState<DateRange | undefined>();
+  const [status, setStatus] = useState<string>("");
 
   const {
     data: transactions,
@@ -21,12 +32,15 @@ function TransactionPage() {
     isFetching,
     refetch,
   } = useQuery({
-    queryKey: ["transactions", page],
+    queryKey: ["transactions", page, date?.from, date?.to, status],
     queryFn: async () => {
       return await TransactionService.getAll({
         page: parseInt(page),
         page_size: 10,
-        with: "program",
+        with: "program,member",
+        ...(date?.from && { from: moment(date?.from).format("YYYY-MM-DD") }),
+        ...(date?.from && { to: moment(date?.to).format("YYYY-MM-DD") }),
+        ...(status && { status }),
       });
     },
   });
@@ -41,7 +55,47 @@ function TransactionPage() {
 
   return (
     <BodyContent title="Transaksi">
-      <div className="pt-5">
+      <div>
+        <div className="bg-background p-2 rounded-lg mb-3 flex gap-3">
+          <Popover>
+            <PopoverTrigger asChild>
+              <Button id="date" variant={"form"} className={cn("w-[300px] justify-start text-left font-normal", !date && "text-muted-foreground")}>
+                <CalendarIcon className="mr-2 h-4 w-4" />
+                {date?.from ? (
+                  date.to ? (
+                    <>
+                      {moment(date.from).format("LL")} - {moment(date.to).format("LL")}
+                    </>
+                  ) : (
+                    moment(date.from).format("LL")
+                  )
+                ) : (
+                  <span>Pilih Tanggal</span>
+                )}
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent className="w-auto p-0" align="start">
+              <Calendar initialFocus mode="range" defaultMonth={date?.from} selected={date} onSelect={setDate} numberOfMonths={2} />
+            </PopoverContent>
+          </Popover>
+          <Select
+            onValueChange={(val) => {
+              setStatus(val);
+            }}
+            value={status}
+          >
+            <SelectTrigger className="w-[280px]">
+              <SelectValue placeholder="Pilih Status" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value={"Berhasil"}>Berhasil</SelectItem>
+              <SelectItem value={"Pending"}>Pending</SelectItem>
+            </SelectContent>
+          </Select>
+          <Button onClick={() => [setDate(undefined), setStatus("")]} className="bg-red-500 hover:bg-red-600">
+            Reset
+          </Button>
+        </div>
         <DataTable refetch={refetch} isError={isError} isFetching={isFetching} isLoading={isLoading} columns={tableHeader} data={transactions?.data} />
         {transactions?.data && (
           <div className="mt-5">

@@ -14,9 +14,10 @@ import ModuleCard from "./components/module/module-card";
 import ModuleService from "@/services/module/module.service";
 import Link from "next/link";
 import { StatusProgram } from "@/configs/enums";
-import errorResponse from "@/lib/error";
 import { useState } from "react";
-import { toast } from "sonner";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/shared/select";
+import errorResponse from "@/lib/error";
+import { LoaderIcon } from "lucide-react";
 
 function DetailProgram() {
   const { programId } = useParams();
@@ -137,92 +138,47 @@ function DetailData({ program }: DetailProps) {
         </div>
         <div className="basis-8/12 space-y-4">
           <div className="flex justify-end">
-            {program.status === StatusProgram.DRAFT && (
-              <Button
-                variant="violet"
-                disabled={loading}
-                onClick={async () => {
+            {loading ? (
+              <LoaderIcon className="animate-spin" />
+            ) : (
+              <Select
+                disabled={!program.is_publish}
+                onValueChange={async (val) => {
                   try {
                     setLoading(true);
                     await ProgramService.updateAny(program.id, {
-                      status: StatusProgram.OPEN_REGISTRATION,
+                      status: val,
                     });
                     queryClient.invalidateQueries({ queryKey: ["program", program.id] });
-                    setLoading(false);
-                    toast.success("Status program berhasil diubah!");
                   } catch (error: any) {
                     errorResponse(error);
+                  } finally {
                     setLoading(false);
                   }
                 }}
+                value={program.status}
               >
-                Open Registrasi
-              </Button>
-            )}
-            {program.status === StatusProgram.OPEN_REGISTRATION && (
-              <Button
-                disabled={loading}
-                variant="destructive"
-                onClick={async () => {
-                  try {
-                    setLoading(true);
-                    await ProgramService.updateAny(program.id, {
-                      status: StatusProgram.CLOSE_REGISTRATION,
-                    });
-                    queryClient.invalidateQueries({ queryKey: ["program", program.id] });
-                    setLoading(false);
-                    toast.success("Status program berhasil diubah!");
-                  } catch (error: any) {
-                    errorResponse(error);
-                    setLoading(false);
-                  }
-                }}
-              >
-                Close Registrasi
-              </Button>
-            )}
-            {program.status === StatusProgram.CLOSE_REGISTRATION && (
-              <Button
-                disabled={loading}
-                onClick={async () => {
-                  try {
-                    setLoading(true);
-                    await ProgramService.updateAny(program.id, {
-                      status: StatusProgram.ON_GOING,
-                    });
-                    queryClient.invalidateQueries({ queryKey: ["program", program.id] });
-                    setLoading(false);
-                    toast.success("Status program berhasil diubah!");
-                  } catch (error: any) {
-                    errorResponse(error);
-                    setLoading(false);
-                  }
-                }}
-              >
-                Mulai Program
-              </Button>
-            )}
-            {program.status === StatusProgram.ON_GOING && (
-              <Button
-                disabled={loading}
-                variant="violet"
-                onClick={async () => {
-                  try {
-                    setLoading(true);
-                    await ProgramService.updateAny(program.id, {
-                      status: StatusProgram.COMPLETED,
-                    });
-                    queryClient.invalidateQueries({ queryKey: ["program", program.id] });
-                    setLoading(false);
-                    toast.success("Status program berhasil diubah!");
-                  } catch (error: any) {
-                    errorResponse(error);
-                    setLoading(false);
-                  }
-                }}
-              >
-                Selesaikan Program
-              </Button>
+                <SelectTrigger className="w-[280px]">
+                  <SelectValue placeholder="Pilih Status" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem disabled={program.status !== StatusProgram.DRAFT} value={StatusProgram.DRAFT}>
+                    {StatusProgram.DRAFT}
+                  </SelectItem>
+                  <SelectItem disabled={[StatusProgram.COMPLETED, StatusProgram.ON_GOING].includes(program.status as StatusProgram)} value={StatusProgram.OPEN_REGISTRATION}>
+                    {StatusProgram.OPEN_REGISTRATION}
+                  </SelectItem>
+                  <SelectItem disabled={[StatusProgram.COMPLETED, StatusProgram.ON_GOING].includes(program.status as StatusProgram)} value={StatusProgram.CLOSE_REGISTRATION}>
+                    {StatusProgram.CLOSE_REGISTRATION}
+                  </SelectItem>
+                  <SelectItem disabled={program.status === StatusProgram.DRAFT} value={StatusProgram.ON_GOING}>
+                    {StatusProgram.ON_GOING}
+                  </SelectItem>
+                  <SelectItem disabled={program.status !== StatusProgram.ON_GOING} value={StatusProgram.COMPLETED}>
+                    {StatusProgram.COMPLETED}
+                  </SelectItem>
+                </SelectContent>
+              </Select>
             )}
           </div>
           <div className="flex flex-wrap gap-x-10 gap-y-4">

@@ -15,6 +15,48 @@ const TransactionService = {
     });
     return response.data;
   },
+  getCountNetPayment: async () => {
+    const response = await axiosConfigFinance.get<ResponseMockupPaginateDto<{ total: number }>>(`/transaction`, {
+      params: {
+        status: "berhasil",
+        sum_only: true,
+        sum: "net_payment",
+      },
+    });
+    return response.data;
+  },
+  getCountTransaction: async (type: "Lengkap" | "Tematik") => {
+    const response = await axiosConfigFinance.get<ResponseMockupPaginateDto<{ total: number }>>(`/transaction`, {
+      params: {
+        status: "berhasil",
+        total_only: true,
+        type_program: type,
+      },
+    });
+    return response.data;
+  },
+  getChartPayment: async () => {
+    const response = await axiosConfigFinance.get<ResponseMockupPaginateDto<{ month: string[]; value: number[] }>>(`/transaction`, {
+      params: {
+        status: "berhasil",
+        sum: "net_payment",
+        chart_sum: true,
+        year: new Date().getFullYear(),
+      },
+    });
+    return response.data;
+  },
+  getChartCountTransaction: async () => {
+    const response = await axiosConfigFinance.get<ResponseMockupPaginateDto<{ month: string[]; value: number[] }>>(`/transaction`, {
+      params: {
+        status: "berhasil",
+        sum: "net_payment",
+        chart_count: true,
+        year: new Date().getFullYear(),
+      },
+    });
+    return response.data;
+  },
   getWithdrawl: async (params: RequestParamsGetTransactionDto) => {
     const response = await axiosConfigFinance.get<ResponseMockupPaginateDto<WithdrawType[]>>(`/withdraw`, {
       params,

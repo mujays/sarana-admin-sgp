@@ -4,7 +4,7 @@ import axios, { AxiosError } from "axios";
 const API_VERSION = "/api/v1";
 
 const axiosConfigProgram = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_BASE_URL_PROGRAM + API_VERSION,
+  baseURL: "/api/program" + API_VERSION,
   headers: {
     Accept: "application/json",
   },

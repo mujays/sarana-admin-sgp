@@ -18,7 +18,7 @@ import Paginate from "@/components/shared/paginate";
 import AddAttachment from "./components/attachment/add-attachment";
 import { LinkIcon, MapPinIcon } from "lucide-react";
 import Link from "next/link";
-import UploadMultiple from "@/components/shared/upload-multiple";
+import ListMateri from "./components/materi/list-materi";
 
 type Props = {};
 
@@ -121,6 +121,7 @@ function DetailData({ module }: DetailProps) {
       });
     },
   });
+
   return (
     <div className="bg-background rounded-lg p-4 space-y-2">
       <div className="flex justify-between">
@@ -182,18 +183,7 @@ function DetailData({ module }: DetailProps) {
         {/* MATERI */}
         {tab === "materi" && (
           <div className="py-3">
-            <UploadMultiple
-              readonly
-              onChange={() => {}}
-              placeholder=""
-              defaultLength={module.materi?.length || 0}
-              value={module.materi?.map((v) => ({
-                ext: v.ext,
-                filename: v.nama,
-                id: v.url,
-                url: v.url,
-              }))}
-            />
+            <ListMateri />
           </div>
         )}
         {/* TUGAS */}

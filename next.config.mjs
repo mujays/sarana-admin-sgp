@@ -1,5 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  webpack: (config) => {
+    config.resolve.alias.canvas = false;
+    return config;
+  },
   images: {
     remotePatterns: [
       {
@@ -10,6 +14,10 @@ const nextConfig = {
   },
   async rewrites() {
     return [
+      {
+        source: "/file/:path*",
+        destination: `https://sekolahgurupemimpin.s3.ap-southeast-1.amazonaws.com/:path*`,
+      },
       {
         source: "/api/core/:path*",
         destination: `${process.env.NEXT_PUBLIC_API_BASE_URL}/:path*`,

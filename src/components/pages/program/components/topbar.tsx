@@ -9,6 +9,8 @@ function Topbar() {
   const { programId } = useParams();
   const router = useRouter();
 
+  if (getLastPath(pathname) === "classroom") return null;
+
   return (
     <nav className="bg-background h-10 flex items-center overflow-auto border-b">
       {TOPBAR_PROGRAM.map((el) => (

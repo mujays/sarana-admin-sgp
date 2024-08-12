@@ -1,5 +1,6 @@
 import Sidebar from "@/components/shared/layout/sidebar";
 import Navbar from "@/components/shared/layout/navbar";
+import { AntdRegistry } from "@ant-design/nextjs-registry";
 
 export default function RootLayout({
   children,
@@ -7,12 +8,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <div className="flex min-h-screen">
-      <Sidebar />
-      <main className="grow flex-1 bg-secondary min-w-0">
-        <Navbar />
-        {children}
-      </main>
-    </div>
+    <AntdRegistry>
+      <div className="flex min-h-screen">
+        <Sidebar />
+        <main className="grow flex-1 bg-secondary min-w-0">
+          <Navbar />
+          {children}
+        </main>
+      </div>
+    </AntdRegistry>
   );
 }

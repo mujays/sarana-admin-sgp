@@ -17,7 +17,7 @@ import { StatusProgram } from "@/configs/enums";
 import { useState } from "react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/shared/select";
 import errorResponse from "@/lib/error";
-import { LoaderIcon } from "lucide-react";
+import { DoorOpenIcon, LoaderIcon } from "lucide-react";
 
 function DetailProgram() {
   const { programId } = useParams();
@@ -125,6 +125,11 @@ function DetailData({ program }: DetailProps) {
               }}
             />
           </div>
+          <Button asChild variant="outline" className="hover:bg-blue-500 border-blue-500 text-blue-500">
+            <Link href={`/program/list/${program.id}/classroom`} className="w-full flex gap-2">
+              <DoorOpenIcon /> View Student
+            </Link>
+          </Button>
           <div className="flex gap-2">
             <div className="bg-blue-500 text-background rounded-lg flex flex-col justify-center items-center w-20 h-16">
               <span className="text-xl font-bold">{program.guru_count}</span>

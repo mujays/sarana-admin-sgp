@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { MenuType, getMenus } from "@/configs/menu";
 import Link from "next/link";
-import { cn } from "@/lib/utils";
+import { cn, getLastPath } from "@/lib/utils";
 import { FaHouse } from "react-icons/fa6";
 import { LuLogOut } from "react-icons/lu";
 import { FaChevronDown } from "react-icons/fa";
@@ -82,6 +82,9 @@ function Sidebar() {
           },
         },
       };
+
+  if (getLastPath(pathname) === "classroom") return null;
+
   return (
     <>
       <nav

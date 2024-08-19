@@ -15,11 +15,18 @@ export type ModuleType = {
   created_at: Date;
   updated_at: Date;
   program?: ProgramType;
-  materi?: {
-    nama: string;
-    url: string;
-    ext: string;
-  }[];
+  materi?: MateriType[];
+};
+
+export type MateriType = {
+  nama: string;
+  url: string;
+  ext: string;
+  id: number;
+  module_id: number;
+  tilte: string;
+  isi: string;
+  waktu: string;
 };
 
 export type RequestParamsGetModuleDto = {
@@ -28,8 +35,16 @@ export type RequestParamsGetModuleDto = {
   with?: string;
   program?: number;
 };
+
 export type RequestParamsGetModuleDetailDto = {
   with?: string;
+};
+
+export type RequestParamsGetMateriDto = {
+  page: number;
+  page_size: number;
+  with?: string;
+  module?: number;
 };
 
 export type RequestBodyModuleDto = {
@@ -46,4 +61,13 @@ export type RequestBodyModuleDto = {
     url: string;
     ext: string;
   }[];
+};
+
+export type RequestBodyMateriDto = {
+  module_id: number;
+  nama: string;
+  isi: string;
+  url: string;
+  ext: string;
+  waktu: string;
 };

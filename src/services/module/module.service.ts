@@ -1,6 +1,6 @@
 import { ResponseMockupDto, ResponseMockupPaginateDto } from "@/types/mockup.type";
 import axiosConfigProgram from "@/configs/axios.program";
-import { ModuleType, RequestBodyModuleDto, RequestParamsGetModuleDetailDto, RequestParamsGetModuleDto } from "./types";
+import { MateriType, ModuleType, RequestBodyMateriDto, RequestBodyModuleDto, RequestParamsGetMateriDto, RequestParamsGetModuleDetailDto, RequestParamsGetModuleDto } from "./types";
 
 const ModuleService = {
   getAll: async (params: RequestParamsGetModuleDto) => {
@@ -15,6 +15,16 @@ const ModuleService = {
     });
     return response.data;
   },
+  getMateri: async (params: RequestParamsGetMateriDto) => {
+    const response = await axiosConfigProgram.get<ResponseMockupPaginateDto<MateriType[]>>(`/materi`, {
+      params,
+    });
+    return response.data;
+  },
+  getOneMateri: async (id: number) => {
+    const response = await axiosConfigProgram.get<ResponseMockupDto<MateriType>>(`/materi/${id}`);
+    return response.data;
+  },
   update: async (id: number, payload: RequestBodyModuleDto) => {
     const response = await axiosConfigProgram.put<ResponseMockupDto<ModuleType>>(`/module/${id}`, payload);
     return response.data;
@@ -27,8 +37,20 @@ const ModuleService = {
     const response = await axiosConfigProgram.delete<ResponseMockupDto<ModuleType>>(`/module/${id}`);
     return response.data;
   },
+  deleteMateri: async (id: number) => {
+    const response = await axiosConfigProgram.delete<ResponseMockupDto<MateriType>>(`/materi/${id}`);
+    return response.data;
+  },
   add: async (payload: RequestBodyModuleDto) => {
     const response = await axiosConfigProgram.post<ResponseMockupDto<ModuleType>>("/module", payload);
+    return response.data;
+  },
+  addMateri: async (payload: RequestBodyMateriDto) => {
+    const response = await axiosConfigProgram.post<ResponseMockupDto<MateriType>>("/materi", payload);
+    return response.data;
+  },
+  editMateri: async (id: number, payload: RequestBodyMateriDto) => {
+    const response = await axiosConfigProgram.put<ResponseMockupDto<MateriType>>(`/materi/${id}`, payload);
     return response.data;
   },
 };

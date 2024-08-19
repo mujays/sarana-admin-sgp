@@ -12,17 +12,41 @@ import { LuRefreshCw } from "react-icons/lu";
 import "moment/locale/id";
 import { SystemModule } from "@/configs/enums";
 import { cn } from "@/lib/utils";
-import { useState } from "react";
 import AttachmentCard from "./components/attachment/attachment-card";
 import Paginate from "@/components/shared/paginate";
 import AddAttachment from "./components/attachment/add-attachment";
 import { LinkIcon, MapPinIcon } from "lucide-react";
 import Link from "next/link";
 import ListMateri from "./components/materi/list-materi";
+import ListQuiz from "./components/quiz/list-quiz";
 
 type Props = {};
 
 function DetailModulePage({}: Props) {
+  if (typeof Promise.withResolvers === "undefined") {
+    if (typeof window !== "undefined") {
+      // @ts-expect-error This does not exist outside of polyfill which this is doing
+      window.Promise.withResolvers = function () {
+        let resolve, reject;
+        const promise = new Promise((res, rej) => {
+          resolve = res;
+          reject = rej;
+        });
+        return { promise, resolve, reject };
+      };
+    } else {
+      // @ts-expect-error This does not exist outside of polyfill which this is doing
+      global.Promise.withResolvers = function () {
+        let resolve, reject;
+        const promise = new Promise((res, rej) => {
+          resolve = res;
+          reject = rej;
+        });
+        return { promise, resolve, reject };
+      };
+    }
+  }
+
   const { moduleId, programId } = useParams();
 
   const {
@@ -92,9 +116,9 @@ type DetailProps = {
 };
 
 function DetailData({ module }: DetailProps) {
-  const [tab, setTab] = useState<"materi" | "tugas">("materi");
   const searchParams = useSearchParams();
   const page = searchParams.get("page") ?? "1";
+  const tab = searchParams.get("tab") ?? "materi";
   const pathname = usePathname();
   const { push } = useRouter();
 
@@ -164,7 +188,9 @@ function DetailData({ module }: DetailProps) {
               "border-b border-primary": tab === "materi",
             })}
             onClick={() => {
-              setTab("materi");
+              const params = new URLSearchParams(searchParams);
+              params.set("tab", "materi");
+              push(`${pathname}?${params.toString()}`);
             }}
           >
             Materi
@@ -174,10 +200,24 @@ function DetailData({ module }: DetailProps) {
               "border-b border-primary": tab === "tugas",
             })}
             onClick={() => {
-              setTab("tugas");
+              const params = new URLSearchParams(searchParams);
+              params.set("tab", "tugas");
+              push(`${pathname}?${params.toString()}`);
             }}
           >
             Tugas
+          </div>
+          <div
+            className={cn("py-2 px-8 hover:bg-gray-100 transition-colors cursor-pointer", {
+              "border-b border-primary": tab === "kuis",
+            })}
+            onClick={() => {
+              const params = new URLSearchParams(searchParams);
+              params.set("tab", "kuis");
+              push(`${pathname}?${params.toString()}`);
+            }}
+          >
+            Kuis
           </div>
         </div>
         {/* MATERI */}
@@ -238,6 +278,12 @@ function DetailData({ module }: DetailProps) {
                 )}
               </div>
             )}
+          </div>
+        )}
+        {/* KUIS */}
+        {tab === "kuis" && (
+          <div className="py-3">
+            <ListQuiz />
           </div>
         )}
       </div>

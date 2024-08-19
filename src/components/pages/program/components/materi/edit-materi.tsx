@@ -55,7 +55,6 @@ function EditMateri({ materiId, toggleDialog }: Props) {
   async function onSubmit(values: z.infer<typeof materiSchema>) {
     try {
       setLoading(true);
-      console.log(values);
       const res = await ModuleService.editMateri(materiId, {
         nama: values.nama,
         isi: values.isi,

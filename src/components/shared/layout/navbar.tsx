@@ -15,7 +15,7 @@ function Navbar() {
   const { user } = useAuth();
   const router = useRouter();
   return (
-    <div className="h-14 bg-background z-50 sticky top-0 w-full flex justify-end items-center px-5">
+    <div className="h-14 bg-background z-50 sticky top-0 w-full flex justify-end items-center px-5 border-b">
       <div className="flex items-center mx-5 gap-3">
         <Avatar>
           <AvatarImage src={user?.avatar || "/images/avatar.png"} />

@@ -26,28 +26,38 @@ function RenderContent({ materi }: Props) {
       }
 
       return (
-        <div>
+        <div
+          onContextMenu={(e) => {
+            e.preventDefault();
+          }}
+        >
           <PDFViewer url={host + urlFile[1]} />
         </div>
       );
     }
 
-    if (["MP4"].includes(materi.ext.toUpperCase())) {
+    if (["mov", "mp4", "3gp", "avi", "webm", "mkv"].includes(materi.ext.toLowerCase())) {
       return (
-        <ReactPlayer
-          config={{
-            file: {
-              attributes: {
-                controlsList: "nodownload",
-              },
-            },
+        <div
+          onContextMenu={(e) => {
+            e.preventDefault();
           }}
-          controls
-          playing={false}
-          width="100%"
-          height="100%"
-          url={materi.url}
-        />
+        >
+          <ReactPlayer
+            config={{
+              file: {
+                attributes: {
+                  controlsList: "nodownload",
+                },
+              },
+            }}
+            controls
+            playing={false}
+            width="100%"
+            height="100%"
+            url={materi.url}
+          />
+        </div>
       );
     }
     if (["png", "jpg", "jpeg", "webp"].includes(materi.ext.toLowerCase())) {
@@ -59,7 +69,7 @@ function RenderContent({ materi }: Props) {
     }
   }
 
-  return <div>RenderContent</div>;
+  return null;
 }
 
 export default RenderContent;

@@ -30,7 +30,6 @@ function AddMateri() {
 
   async function onSubmit(values: z.infer<typeof materiSchema>) {
     try {
-      console.log(values);
       const res = await ModuleService.addMateri({
         nama: values.nama,
         isi: values.isi,

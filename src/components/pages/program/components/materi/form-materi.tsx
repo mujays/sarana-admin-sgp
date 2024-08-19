@@ -11,7 +11,6 @@ import { DockIcon, TrashIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import dynamic from "next/dynamic";
-import { InputTime } from "@/components/shared/input-time";
 const ReactPlayer = dynamic(() => import("react-player"), { ssr: false });
 
 type Props = {
@@ -67,7 +66,7 @@ function FormMateri({ isEdit }: Props) {
             </FormItem>
           )}
         />
-        <FormField
+        {/* <FormField
           control={form.control}
           name="waktu"
           render={() => (
@@ -85,7 +84,7 @@ function FormMateri({ isEdit }: Props) {
               <FormMessage />
             </FormItem>
           )}
-        />
+        /> */}
         {form.formState.errors.url?.message && <span className="text-red-500">{form.formState.errors.url?.message}</span>}
         {form.watch("url") ? (
           <div

@@ -127,7 +127,7 @@ function DetailData({ program }: DetailProps) {
           </div>
           <Button asChild variant="outline" className="hover:bg-blue-500 border-blue-500 text-blue-500">
             <Link href={`/program/list/${program.id}/classroom`} className="w-full flex gap-2">
-              <DoorOpenIcon /> View Student
+              <DoorOpenIcon /> Tampilan LMS
             </Link>
           </Button>
           <div className="flex gap-2">

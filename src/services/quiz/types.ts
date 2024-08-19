@@ -1,0 +1,43 @@
+export type QuizType = {
+  id: number;
+  module_id: number;
+  name: string;
+  created_at: string;
+  updated_at: string;
+  question_count?: number;
+  question: QuestionType[];
+};
+
+export type QuestionType = {
+  id: number;
+  quiz_id: number;
+  questions: string;
+  answer: AnswerType[];
+};
+
+export type AnswerType = {
+  id: number | string;
+  question_id: number;
+  answers: string;
+  is_true: boolean;
+};
+
+export type RequestBodyQuizDto = {
+  module_id: number;
+  name: string;
+  question: {
+    questions: string;
+    answer: {
+      answers: string;
+      is_true: boolean;
+    }[];
+  }[];
+};
+
+export type RequestParamsGetQuizDto = {
+  module?: number;
+  with?: string;
+  count?: string;
+  page: number;
+  page_size: number;
+};

@@ -45,7 +45,7 @@ function MateriCard({ materi }: Props) {
         return (
           <>
             <DialogHeader>
-              <DialogTitle>Hapus Tugas</DialogTitle>
+              <DialogTitle>Hapus Materi</DialogTitle>
               <DialogDescription>Apakah yakin ingin menghapus materi ini?</DialogDescription>
             </DialogHeader>
             <DialogFooter className="flex flex-col md:flex-row gap-3 md:gap-0">

@@ -1,11 +1,20 @@
-import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
-import { useState } from "react";
-import { Document, Page, pdfjs } from "react-pdf";
-import "react-pdf/dist/Page/AnnotationLayer.css";
-import "react-pdf/dist/Page/TextLayer.css";
-import { Button } from "./button";
+"use client";
 
-pdfjs.GlobalWorkerOptions.workerSrc = new URL("pdfjs-dist/build/pdf.worker.min.mjs", import.meta.url).toString();
+import { ChevronLeftIcon, ChevronRightIcon, Loader2Icon } from "lucide-react";
+import { useState } from "react";
+import "react-pdf/dist/esm/Page/AnnotationLayer.css";
+import "react-pdf/dist/esm/Page/TextLayer.css";
+import { Button } from "./button";
+import { Document, Page, pdfjs } from "react-pdf";
+
+// pdfjs.GlobalWorkerOptions.workerSrc = new URL("pdfjs-dist/legacy/build/pdf.worker.min.mjs", import.meta.url).toString();
+
+pdfjs.GlobalWorkerOptions.workerSrc = new URL("pdfjs-dist/legacy/build/pdf.worker.min.js", import.meta.url).toString();
+
+const options = {
+  cMapUrl: "/cmaps/",
+  standardFontDataUrl: "/standard_fonts/",
+};
 
 export default function PDFViewer({ url }: { url: string }) {
   const [numPages, setNumPages] = useState(1);
@@ -17,7 +26,16 @@ export default function PDFViewer({ url }: { url: string }) {
 
   return (
     <div>
-      <Document file={url} onLoadSuccess={onDocumentLoadSuccess}>
+      <Document
+        loading={
+          <div className="h-10 flex justify-center items-center">
+            <Loader2Icon className="w-8 h-8 text-blue-500 animate-spin" />
+          </div>
+        }
+        file={url}
+        onLoadSuccess={onDocumentLoadSuccess}
+        options={options}
+      >
         <Page className="bg-black flex justify-center" pageNumber={pageNumber} />
       </Document>
       <div className="flex justify-between">

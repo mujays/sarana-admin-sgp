@@ -12,6 +12,7 @@ import { LuRefreshCw } from "react-icons/lu";
 import VisualMateri from "./components/classroom/visual-materi";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import { StatusModule } from "@/configs/enums";
 
 function getCenteredArray(a: number[], selected: number): (number | null)[] {
   const b: (number | null)[] = [];
@@ -94,8 +95,8 @@ function ClassPage() {
       const idsMateri = modules.data.flatMap((item) => item.materi).map((mat) => mat?.id);
 
       if (!materiId) {
-        const firstModul = modules.data[0];
-        const firstMateri = firstModul.materi?.length ? firstModul.materi[0] : null;
+        const firstModul = modules.data.filter((mod) => mod.status === StatusModule.UNLOCK && mod.materi?.length)[0];
+        const firstMateri = firstModul?.materi?.length ? firstModul.materi[0] : null;
         if (firstMateri) {
           onSelectMateri(firstMateri.id.toString());
           const materiSelect = getCenteredArray(idsMateri as number[], firstMateri.id);

@@ -64,6 +64,8 @@ function UploadPhoto({ label, title, onChange, value, error, onDelete, descripti
           onUploadProgress: (progressEvent) => {
             if (progressEvent) {
               const percentCompleted = (progressEvent.loaded / (progressEvent.total || 0)) * 100;
+
+              console.log(progressEvent);
               if (percentCompleted <= 100) {
                 setProcessUpload(percentCompleted);
               }
@@ -72,6 +74,7 @@ function UploadPhoto({ label, title, onChange, value, error, onDelete, descripti
           cancelToken: source.token,
         });
         onChange(response.data.data);
+        console.log("SUCCESS");
         setValueImage(response.data.data);
       }
     } catch (error: any) {

@@ -197,15 +197,27 @@ function DetailData({ program }: DetailProps) {
             </div>
             <div>
               <p className="font-bold">Tanggal Pendaftaran</p>
-              <p className="font">
-                {moment(program.start_pendaftaran).format("LL")} - {moment(program.end_pendaftaran).format("LL")}
-              </p>
+              <div className="font">
+                {program.start_pendaftaran && program.end_pendaftaran ? (
+                  <div>
+                    {moment(program.start_pendaftaran).format("LL")} - {moment(program.end_pendaftaran).format("LL")}
+                  </div>
+                ) : (
+                  "-"
+                )}
+              </div>
             </div>
             <div>
               <p className="font-bold">Tanggal Program</p>
-              <p className="font">
-                {moment(program.start_program).format("LL")} - {moment(program.end_program).format("LL")}
-              </p>
+              <div className="font">
+                {program.start_program && program.end_program ? (
+                  <div>
+                    {moment(program.start_program).format("LL")} - {moment(program.end_program).format("LL")}
+                  </div>
+                ) : (
+                  "-"
+                )}
+              </div>
             </div>
           </div>
           <div>

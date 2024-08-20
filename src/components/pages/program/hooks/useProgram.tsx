@@ -60,7 +60,13 @@ function useProgram({ currentPage }: { currentPage: number }) {
       cell: ({ row }) => {
         return (
           <span className="whitespace-nowrap">
-            {moment(row.original.start_pendaftaran).format("LL")} - {moment(row.original.end_pendaftaran).format("LL")}
+            {row.original.start_pendaftaran && row.original.end_pendaftaran ? (
+              <div>
+                {moment(row.original.start_pendaftaran).format("LL")} - {moment(row.original.end_pendaftaran).format("LL")}
+              </div>
+            ) : (
+              "-"
+            )}
           </span>
         );
       },
@@ -71,7 +77,13 @@ function useProgram({ currentPage }: { currentPage: number }) {
       cell: ({ row }) => {
         return (
           <span className="whitespace-nowrap">
-            {moment(row.original.start_program).format("LL")} - {moment(row.original.end_program).format("LL")}
+            {row.original.start_program && row.original.end_program ? (
+              <div>
+                {moment(row.original.start_program).format("LL")} - {moment(row.original.end_program).format("LL")}
+              </div>
+            ) : (
+              "-"
+            )}
           </span>
         );
       },

@@ -31,10 +31,9 @@ function VisualMateri({ materi, activeMateri }: Props) {
   const searchParams = useSearchParams();
   const pathname = usePathname();
   const { push } = useRouter();
-
   return (
     <div className="w-full">
-      <RenderContent materi={materi} />
+      {materi ? <RenderContent materi={materi} /> : null}
       <div className="mt-5 pt-5 border-t-2">
         <div className="flex justify-between">
           <p className="font-bold text-3xl">{materi?.nama}</p>

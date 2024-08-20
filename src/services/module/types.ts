@@ -67,7 +67,7 @@ export type RequestBodyMateriDto = {
   module_id: number;
   nama: string;
   isi: string;
-  url: string;
-  ext: string;
+  url?: string | null;
+  ext?: string | null;
   waktu: string;
 };

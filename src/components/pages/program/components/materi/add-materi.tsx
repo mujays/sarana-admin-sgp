@@ -34,8 +34,8 @@ function AddMateri() {
         nama: values.nama,
         isi: values.isi,
         module_id: +moduleId,
-        ext: values.ext,
-        url: values.url,
+        ext: values.ext || null,
+        url: values.url || null,
         waktu: values.waktu,
       });
       if (res.success) {

@@ -132,7 +132,7 @@ function FormMateri({ isEdit }: Props) {
             />
           </div>
         )}
-        {form.watch("url") ? <ShowingMedia media={{ ext: form.watch("ext"), url: form.watch("url") }} /> : null}
+        {form.watch("url") ? <ShowingMedia media={{ ext: form.watch("ext")!, url: form.watch("url")! }} /> : null}
         <div className="space-y-2 my-2">
           {processingFile ? (
             <ProcessingUploadMedia

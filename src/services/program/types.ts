@@ -62,11 +62,11 @@ export type RequestBodyProgramDto = {
   tipe: string;
   url: string;
   deskripsi: string;
-  start_pendaftaran: string;
+  start_pendaftaran: string | null;
   status?: string;
-  end_pendaftaran: string;
-  start_program: string;
-  end_program: string;
+  end_pendaftaran: string | null;
+  start_program: string | null;
+  end_program: string | null;
   meta: {
     name: string;
     value: string;

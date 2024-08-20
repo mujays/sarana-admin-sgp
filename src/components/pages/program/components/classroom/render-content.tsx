@@ -15,9 +15,9 @@ type Props = {
 
 function RenderContent({ materi }: Props) {
   if (materi) {
-    if (["pdf"].includes(materi.ext.toLowerCase())) {
+    if (["pdf"].includes(materi?.ext?.toLowerCase())) {
       const baseUrl = "https://sekolahgurupemimpin.s3.ap-southeast-1.amazonaws.com";
-      const urlFile = materi.url.split(baseUrl);
+      const urlFile = materi?.url.split(baseUrl);
       let host;
       if (window.location.hostname === "localhost") {
         host = "http://localhost:3000/file";
@@ -36,7 +36,7 @@ function RenderContent({ materi }: Props) {
       );
     }
 
-    if (["mov", "mp4", "3gp", "avi", "webm", "mkv"].includes(materi.ext.toLowerCase())) {
+    if (["mov", "mp4", "3gp", "avi", "webm", "mkv"].includes(materi?.ext?.toLowerCase())) {
       return (
         <div
           onContextMenu={(e) => {
@@ -55,15 +55,15 @@ function RenderContent({ materi }: Props) {
             playing={false}
             width="100%"
             height="100%"
-            url={materi.url}
+            url={materi?.url}
           />
         </div>
       );
     }
-    if (["png", "jpg", "jpeg", "webp"].includes(materi.ext.toLowerCase())) {
+    if (["png", "jpg", "jpeg", "webp"].includes(materi?.ext?.toLowerCase())) {
       return (
         <div className="flex justify-center">
-          <Image height={300} alt="materi" src={materi.url} />
+          <Image height={300} alt="materi" src={materi?.url} />
         </div>
       );
     }

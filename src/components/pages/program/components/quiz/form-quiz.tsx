@@ -13,7 +13,7 @@ import { toast } from "sonner";
 import { useQueryClient } from "@tanstack/react-query";
 import { Loader2Icon } from "lucide-react";
 
-function FormQuiz() {
+function FormQuiz({ isEdit = false }: { isEdit?: boolean }) {
   const { moduleId, programId } = useParams();
   const router = useRouter();
   const queryClient = useQueryClient();
@@ -83,8 +83,8 @@ function FormQuiz() {
           />
         </div>
 
-        {form.watch("question").map((quest, i) => (
-          <FormQuestion question={quest as any} key={i} />
+        {form.watch("question")?.map((quest, i) => (
+          <FormQuestion isEdit={isEdit} question={quest as any} key={i} />
         ))}
 
         <Button
@@ -107,11 +107,13 @@ function FormQuiz() {
           Tambah Pertanyaan
         </Button>
 
-        <div className="flex justify-end">
-          <Button disabled={form.formState.isSubmitting} variant="default" size="sm" type="submit">
-            {form.formState.isSubmitting ? <Loader2Icon className="animate-spin" /> : "Tambah Kuis"}
-          </Button>
-        </div>
+        {!isEdit ? (
+          <div className="flex justify-end">
+            <Button disabled={form.formState.isSubmitting} variant="default" size="sm" type="submit">
+              {form.formState.isSubmitting ? <Loader2Icon className="animate-spin" /> : "Tambah Kuis"}
+            </Button>
+          </div>
+        ) : null}
       </form>
     </Form>
   );

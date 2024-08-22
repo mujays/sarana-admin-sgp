@@ -1,10 +1,16 @@
 import { ResponseMockupDto, ResponseMockupPaginateDto } from "@/types/mockup.type";
-import { QuizType, RequestBodyQuizDto, RequestParamsGetQuizDto } from "./types";
+import { AnswerType, QuizType, RequestBodyQuizDto, RequestParamsGetQuizDto } from "./types";
 import axiosConfigProgram from "@/configs/axios.program";
 
 const QuizService = {
   getAllQuiz: async (params: RequestParamsGetQuizDto) => {
     const response = await axiosConfigProgram.get<ResponseMockupPaginateDto<QuizType[]>>("/quiz", {
+      params,
+    });
+    return response.data;
+  },
+  getOne: async (id: number, params: { with: string }) => {
+    const response = await axiosConfigProgram.get<ResponseMockupDto<QuizType>>("/quiz/" + id, {
       params,
     });
     return response.data;
@@ -19,6 +25,14 @@ const QuizService = {
   },
   updateQuiz: async (id: number, payload: { name: string }) => {
     const response = await axiosConfigProgram.put<ResponseMockupDto<QuizType>>(`/quiz/${id}`, payload);
+    return response.data;
+  },
+  addAnswer: async (payload: { question_id: number; answers: string; is_true: boolean }) => {
+    const response = await axiosConfigProgram.post<ResponseMockupDto<AnswerType>>("/answer", payload);
+    return response.data;
+  },
+  updateAnswer: async (id: number, payload: { answers: string }) => {
+    const response = await axiosConfigProgram.put<ResponseMockupDto<AnswerType>>(`/answer/${id}`, payload);
     return response.data;
   },
 };

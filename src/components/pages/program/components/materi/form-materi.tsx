@@ -11,6 +11,7 @@ import { DockIcon, TrashIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import dynamic from "next/dynamic";
+import { InputTimestamp } from "@/components/shared/input-timestamp";
 const ReactPlayer = dynamic(() => import("react-player"), { ssr: false });
 
 type Props = {
@@ -20,7 +21,7 @@ type Props = {
 function FormMateri({ isEdit }: Props) {
   const form = useFormContext<z.infer<typeof materiSchema>>();
   const [processingFile, setProcessingFile] = useState<File | null>(null);
-
+  console.log(form.getValues());
   return (
     <Form {...form}>
       <form className="flex flex-col gap-3">
@@ -66,16 +67,16 @@ function FormMateri({ isEdit }: Props) {
             </FormItem>
           )}
         />
-        {/* <FormField
+        <FormField
           control={form.control}
           name="waktu"
           render={() => (
             <FormItem className="flex-1">
               <FormLabel>Estimasi Waktu Pembelajaran</FormLabel>
               <FormControl>
-                <InputTime
+                <InputTimestamp
                   value={form.watch("waktu")}
-                  onChange={(value) => {
+                  onChange={(value: any) => {
                     form.setValue("waktu", value);
                     form.clearErrors("waktu");
                   }}
@@ -84,7 +85,7 @@ function FormMateri({ isEdit }: Props) {
               <FormMessage />
             </FormItem>
           )}
-        /> */}
+        />
         {form.formState.errors.url?.message && <span className="text-red-500">{form.formState.errors.url?.message}</span>}
         {form.watch("url") ? (
           <div

@@ -4,7 +4,7 @@ import FormModule from "./components/module/form-module";
 function EditModule() {
   return (
     <BodyContent title="Edit Modul">
-      <FormModule />
+      <FormModule isEdit />
     </BodyContent>
   );
 }

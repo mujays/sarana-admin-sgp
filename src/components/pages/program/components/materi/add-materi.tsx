@@ -23,7 +23,7 @@ function AddMateri() {
       nama: "",
       isi: "",
       url: "",
-      waktu: "00:00",
+      waktu: "00:00:00",
       ext: "",
     },
   });

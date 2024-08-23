@@ -54,7 +54,18 @@ function EditQuiz() {
   useEffect(() => {
     if (quiz) {
       form.setValue("name", quiz.data.name);
-      form.setValue("question", quiz.data.question as any);
+      form.setValue(
+        "question",
+        quiz.data.question.map((q) => ({
+          ...q,
+          id: `${q.id}`,
+          answer: q.answer.map((a) => ({
+            ...a,
+            id: `${a.id}`,
+            is_true: !!a.is_true,
+          })),
+        })) as any
+      );
     }
   }, [quiz]);
 

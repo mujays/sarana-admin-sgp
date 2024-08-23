@@ -47,7 +47,7 @@ function EditMateri({ materiId, toggleDialog }: Props) {
       nama: "",
       isi: "",
       url: "",
-      waktu: "00:00",
+      waktu: "00:00:00",
       ext: "",
     },
   });
@@ -84,8 +84,12 @@ function EditMateri({ materiId, toggleDialog }: Props) {
     if (materi) {
       form.setValue("nama", materi.data.nama);
       form.setValue("isi", materi.data.isi);
-      form.setValue("url", materi.data.url);
-      form.setValue("ext", materi.data.ext);
+      if (materi.data.url) {
+        form.setValue("url", materi.data.url);
+      }
+      if (materi.data.ext) {
+        form.setValue("ext", materi.data.ext);
+      }
       form.setValue("waktu", materi.data.waktu);
     }
   }, [materi]);

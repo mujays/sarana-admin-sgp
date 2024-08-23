@@ -149,7 +149,7 @@ function FormAnswer({ answer, indexQue, indexAnswer, isEdit = false }: { answer:
         </>
       ) : null}
 
-      {isNewAnswer ? (
+      {isNewAnswer && !`${question.id}`.split("-").includes("EDITED") ? (
         <Button disabled={isLoading || !answer.answers} type="button" variant="violet" className="flex gap-2 items-center" size={"sm"} onClick={onSubmitAnswer}>
           <SaveIcon />
           {isLoading ? <Loader2Icon className="animate-spin" /> : "Simpan"}

@@ -51,7 +51,6 @@ function EditModule({ moduleId, toggleDialog }: Props) {
       alamat: "",
       date: null,
       link_zoom: "",
-      materi: [],
       sistem: "",
       start_time: "00:00",
       end_time: "00:00",
@@ -141,7 +140,7 @@ function EditModule({ moduleId, toggleDialog }: Props) {
             </div>
           </div>
         ) : (
-          <FormModule isEdit />
+          <FormModule isEdit={true} />
         )}
         <div className="flex justify-end items-center gap-3">
           <DialogClose asChild>

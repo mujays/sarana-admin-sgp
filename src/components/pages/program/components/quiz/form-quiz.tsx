@@ -92,11 +92,11 @@ function FormQuiz({ isEdit = false }: { isEdit?: boolean }) {
             form.setValue("question", [
               ...(form.watch("question") || []),
               {
-                id: generateRandomAlphaNumeric(6),
+                id: generateRandomAlphaNumeric(6) + "-EDITED",
                 questions: "",
                 answer: [
-                  { id: generateRandomAlphaNumeric(6), answers: "", is_true: false },
-                  { id: generateRandomAlphaNumeric(6), answers: "", is_true: false },
+                  { id: generateRandomAlphaNumeric(6) + "-EDITED", answers: "", is_true: false },
+                  { id: generateRandomAlphaNumeric(6) + "-EDITED", answers: "", is_true: false },
                 ],
               },
             ]);

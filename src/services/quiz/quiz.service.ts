@@ -1,5 +1,5 @@
 import { ResponseMockupDto, ResponseMockupPaginateDto } from "@/types/mockup.type";
-import { AnswerType, QuizType, RequestBodyQuizDto, RequestParamsGetQuizDto } from "./types";
+import { AnswerType, QuestionType, QuizType, RequestBodyQuizDto, RequestParamsGetQuizDto } from "./types";
 import axiosConfigProgram from "@/configs/axios.program";
 
 const QuizService = {
@@ -19,6 +19,10 @@ const QuizService = {
     const response = await axiosConfigProgram.post<ResponseMockupDto<QuizType>>("/quiz", payload);
     return response.data;
   },
+  addQuestion: async (payload: { quiz_id: number; questions: string; answer: AnswerType[] }) => {
+    const response = await axiosConfigProgram.post<ResponseMockupDto<QuestionType>>("/question", payload);
+    return response.data;
+  },
   deleteQuiz: async (id: number) => {
     const response = await axiosConfigProgram.delete<ResponseMockupDto<QuizType>>(`/quiz/${id}`);
     return response.data;
@@ -33,6 +37,10 @@ const QuizService = {
   },
   updateAnswer: async (id: number, payload: { answers: string }) => {
     const response = await axiosConfigProgram.put<ResponseMockupDto<AnswerType>>(`/answer/${id}`, payload);
+    return response.data;
+  },
+  updateQuestion: async (id: number, payload: { questions: string }) => {
+    const response = await axiosConfigProgram.put<ResponseMockupDto<QuestionType>>(`/question/${id}`, payload);
     return response.data;
   },
 };

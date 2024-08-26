@@ -109,17 +109,7 @@ function Sidebar() {
           <RxHamburgerMenu className="w-7 h-7" />
         </div>
         <div className="text-2xl font-bold h-24 flex flex-col justify-center items-center">{renderTile(pathname)}</div>
-        <div className="mx-4 rounded-md overflow-hidden mb-3 whitespace-nowrap">
-          <NavLink
-            isActive={false}
-            isPortal
-            menu={{
-              icon: <FaHouse size={24} />,
-              name: "Portal Home",
-              path: "/",
-            }}
-          />
-        </div>
+
         <div className="grow flex flex-col scrollbar-thumb-rounded-full scrollbar-thin scrollbar-track-rounded-full scrollbar-thumb-slate-700 scrollbar-track-slate-300 h-32 overflow-y-auto">
           <div className="grow flex flex-col gap-2">
             {getMenus(pathname).map((menu, i) => {
@@ -127,6 +117,17 @@ function Sidebar() {
             })}
           </div>
           <div className="py-10 sticky bg-background bottom-0 border-t">
+            <div className="mx-4 rounded-md overflow-hidden mb-3 whitespace-nowrap">
+              <NavLink
+                isActive={false}
+                isPortal
+                menu={{
+                  icon: <FaHouse size={24} />,
+                  name: "Portal Home",
+                  path: "/",
+                }}
+              />
+            </div>
             <div
               onClick={() => {
                 logout();

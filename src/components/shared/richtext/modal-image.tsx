@@ -40,7 +40,6 @@ function ModalImage({ children, editor }: ModalImageProps) {
         formData.append("upload", imageState);
         const response = await axiosConfigProgram.post<ResponseMockupDto<string>>("/upload", formData);
         const url = response.data.data;
-        console.log(response.data.data);
         editor.chain().focus().setImage({ src: url }).run();
         setOpenDialog(false);
       }

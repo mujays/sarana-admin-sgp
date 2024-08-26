@@ -183,6 +183,7 @@ function ClassPage() {
                           <p className="text-sm">{mat?.waktu || "-"}</p>
                         </div>
                       ))}
+                      {!mod.materi?.length ? <div className="flex justify-center my-5">Tidak ada materi</div> : null}
                     </AccordionContent>
                   </AccordionItem>
                 ))}

@@ -47,7 +47,7 @@ function VisualMateri({ materi, activeMateri }: Props) {
             </Button>
           </div>
         </div>
-        <p className="mt-3">{materi?.isi}</p>
+        <div className="mt-3" dangerouslySetInnerHTML={{ __html: materi?.isi as string }} />
       </div>
     </div>
   );

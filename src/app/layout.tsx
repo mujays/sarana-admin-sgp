@@ -13,7 +13,7 @@ export default function RootLayout({
       <body>
         <NextTopLoader />
         <QueryProvider>{children}</QueryProvider>
-        <Toaster richColors />
+        <Toaster richColors position="top-right" />
       </body>
     </html>
   );

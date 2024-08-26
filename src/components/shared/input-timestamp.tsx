@@ -24,7 +24,7 @@ const InputTimestamp = React.forwardRef<HTMLInputElement, InputProps>(({ onChang
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <Button variant="form" className="w-full justify-start text-left font-normal">
+        <Button variant="form" className="w-full bg-background justify-start text-left font-normal">
           <ClockIcon className="mr-2 h-4 w-4" />
           <span id="start-time">
             {hour}:{minute}:{second}

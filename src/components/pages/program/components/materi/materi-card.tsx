@@ -1,6 +1,6 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useParams, usePathname, useRouter, useSearchParams } from "next/navigation";
-import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/shared/dialog";
+import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/shared/dialog";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/shared/dropdown-menu";
 import { useState } from "react";
 import { Button } from "@/components/shared/button";
@@ -9,8 +9,8 @@ import errorResponse from "@/lib/error";
 import { Edit3Icon, EllipsisVerticalIcon, Loader2Icon, TrashIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { MateriType } from "@/services/module/types";
-import EditMateri from "./edit-materi";
 import ModuleService from "@/services/module/module.service";
+import Link from "next/link";
 
 type Props = {
   materi: MateriType;
@@ -39,8 +39,6 @@ function MateriCard({ materi }: Props) {
 
   const renderContent = (val: typeof typeAction) => {
     switch (val) {
-      case "edit":
-        return <EditMateri materiId={materi.id} toggleDialog={toggleDialog} />;
       case "delete":
         return (
           <>
@@ -103,17 +101,11 @@ function MateriCard({ materi }: Props) {
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            <DialogTrigger className="w-full">
-              <DropdownMenuItem
-                onClick={() => {
-                  setTypeAction("edit");
-                  setOpenDialog(true);
-                }}
-                className="flex items-center gap-2 cursor-pointer"
-              >
+            <DropdownMenuItem asChild>
+              <Link className="flex items-center gap-2" href={pathname + "/edit-materi/" + materi.id}>
                 <Edit3Icon className="w-4 h-4 text-foreground" /> Edit
-              </DropdownMenuItem>
-            </DialogTrigger>
+              </Link>
+            </DropdownMenuItem>
             <DropdownMenuItem
               onClick={() => {
                 setOpenDialog(true);

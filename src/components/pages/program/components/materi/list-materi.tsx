@@ -8,7 +8,6 @@ import { LuRefreshCw } from "react-icons/lu";
 import Paginate from "@/components/shared/paginate";
 import Link from "next/link";
 import MateriCard from "./materi-card";
-import AddMateri from "./add-materi";
 
 function ListMateri() {
   const { moduleId } = useParams();
@@ -40,17 +39,13 @@ function ListMateri() {
     push(`${pathname}?${params.toString()}`);
   };
 
-  const rightComp = () => (
-    <Button asChild>
-      <Link href={`/program/listmodule/add`}>Tambah Materi</Link>
-    </Button>
-  );
-
   return (
     <div className="py-3">
       <div className="flex justify-between items-center mb-3">
         <p className="font-bold">Total Materi : {materies?.meta.total}</p>
-        <AddMateri />
+        <Button asChild variant={"outline"}>
+          <Link href={`${pathname}/add-materi`}>Tambah Materi</Link>
+        </Button>
       </div>
       {isLoading ? (
         <div className="space-y-3">

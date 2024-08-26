@@ -23,30 +23,6 @@ import ListQuiz from "./components/quiz/list-quiz";
 type Props = {};
 
 function DetailModulePage({}: Props) {
-  if (typeof Promise.withResolvers === "undefined") {
-    if (typeof window !== "undefined") {
-      // @ts-expect-error This does not exist outside of polyfill which this is doing
-      window.Promise.withResolvers = function () {
-        let resolve, reject;
-        const promise = new Promise((res, rej) => {
-          resolve = res;
-          reject = rej;
-        });
-        return { promise, resolve, reject };
-      };
-    } else {
-      // @ts-expect-error This does not exist outside of polyfill which this is doing
-      global.Promise.withResolvers = function () {
-        let resolve, reject;
-        const promise = new Promise((res, rej) => {
-          resolve = res;
-          reject = rej;
-        });
-        return { promise, resolve, reject };
-      };
-    }
-  }
-
   const { moduleId, programId } = useParams();
 
   const {
@@ -180,7 +156,7 @@ function DetailData({ module }: DetailProps) {
           </Link>
         </div>
       )}
-      <div>{module.deskripsi}</div>
+      <div dangerouslySetInnerHTML={{ __html: module.deskripsi as string }} />
       <div>
         <div className="border-b flex mt-6">
           <div

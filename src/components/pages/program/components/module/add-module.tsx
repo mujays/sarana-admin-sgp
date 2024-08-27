@@ -29,7 +29,6 @@ function AddModule({}: Props) {
       alamat: "",
       date: null,
       link_zoom: "",
-      materi: [],
       sistem: "",
       start_time: "00:00",
       end_time: "00:00",
@@ -77,7 +76,7 @@ function AddModule({}: Props) {
           form.reset();
         }}
       >
-        <FormModule />
+        <FormModule isEdit={false} />
       </ModalAsync>
     </FormProvider>
   );

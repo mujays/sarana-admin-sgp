@@ -1,24 +1,76 @@
 import { Button } from "@/components/shared/button";
-import { Checkbox } from "@/components/shared/ui/checkbox";
-import { cn, generateRandomAlphaNumeric } from "@/lib/utils";
+import { generateRandomAlphaNumeric } from "@/lib/utils";
 import { quizSchema } from "@/schema/quiz.schema";
-import { QuestionType } from "@/services/quiz/types";
-import { TrashIcon, XIcon } from "lucide-react";
+import { AnswerType, QuestionType } from "@/services/quiz/types";
+import { Loader2Icon, PencilIcon, SaveIcon, TrashIcon } from "lucide-react";
 import { useFormContext } from "react-hook-form";
 import { z } from "zod";
+import FormAnswer from "./form-answer";
+import { useEffect, useRef, useState } from "react";
+import QuizService from "@/services/quiz/quiz.service";
+import { toast } from "sonner";
+import { useQueryClient } from "@tanstack/react-query";
+import errorResponse from "@/lib/error";
+import { useParams } from "next/navigation";
 
-function FormQuestion({ question }: { question: QuestionType }) {
+function validateAnswers(answers: AnswerType[]) {
+  let allFalse = true;
+
+  for (let answer of answers) {
+    // Jika ada answers yang string kosong, return false
+    if (answer.answers.trim() === "") {
+      return false;
+    }
+
+    // Cek apakah ada is_true yang bernilai 1
+    if (answer.is_true) {
+      allFalse = false;
+    }
+  }
+
+  // Jika semua is_true adalah 0, return false
+  if (allFalse) {
+    return false;
+  }
+
+  // Jika tidak ada yang salah, return true
+  return true;
+}
+
+function FormQuestion({ question, isEdit = false }: { question: QuestionType; isEdit?: boolean }) {
   const form = useFormContext<z.infer<typeof quizSchema>>();
 
-  const indexQue = form.getValues("question").findIndex((q) => q.id! === `${question.id}`);
+  const [isLoading, setIsLoading] = useState(false);
+  const [isEditable, setIsEditable] = useState(isEdit ? false : true);
+  const [initialQuestion, setInitialQuestion] = useState("");
+
+  const { quizId } = useParams();
+  const inputRef = useRef(null);
+
+  const indexQue = form.getValues("question").findIndex((q) => `${q.id!}` === `${question.id}`);
 
   const answers = form.watch(`question.${indexQue as number}.answer`);
+  const queryClient = useQueryClient();
+
+  useEffect(() => {
+    if (inputRef.current) {
+      (inputRef.current as any).focus();
+    }
+  }, [isEditable]);
+
+  useEffect(() => {
+    if (isEdit && question.questions) {
+      setInitialQuestion(question.questions);
+    }
+  }, [question]);
 
   return (
     <div className="bg-background rounded p-3 pl-10 space-y-3">
       <div>
         <div className="flex justify-between gap-3 items-center">
           <textarea
+            ref={inputRef}
+            disabled={!isEditable && !`${question.id}`.split("-").includes("EDITED")}
             value={form.watch(`question.${indexQue as number}.questions`)}
             onChange={(e) => {
               form.clearErrors(`question.${indexQue as number}.questions`);
@@ -29,6 +81,91 @@ function FormQuestion({ question }: { question: QuestionType }) {
             rows={2}
             className="resize-none w-full font-bold outline-none focus:border-b focus:border-b-blue-500"
           />
+
+          {`${question.id}`.split("-").includes("EDITED") && isEdit && (
+            <Button
+              disabled={!question.questions || !validateAnswers(question.answer)}
+              type="button"
+              variant="violet"
+              className="flex gap-2 items-center"
+              size={"sm"}
+              onClick={async () => {
+                try {
+                  setIsLoading(true);
+                  await form.trigger();
+                  const res = await QuizService.addQuestion({ questions: question.questions, answer: question.answer, quiz_id: +quizId });
+                  if (res.success) {
+                    toast.success("Pertanyaan berhasil ditambahkan!");
+                  }
+                  queryClient.invalidateQueries({ queryKey: ["quiz", +quizId] });
+                } catch (error: any) {
+                  errorResponse(error);
+                } finally {
+                  setIsLoading(false);
+                }
+              }}
+            >
+              <SaveIcon />
+              {isLoading ? <Loader2Icon className="animate-spin" /> : "Simpan"}
+            </Button>
+          )}
+
+          {isEdit && !`${question.id}`.split("-").includes("EDITED") ? (
+            <>
+              {isEditable ? (
+                <div className="flex gap-2">
+                  <Button
+                    disabled={isLoading || !question.questions}
+                    type="button"
+                    variant="violet"
+                    className="flex gap-2 items-center"
+                    size={"sm"}
+                    onClick={async () => {
+                      try {
+                        setIsLoading(true);
+                        await form.trigger();
+                        await QuizService.updateQuestion(question.id as number, { questions: question.questions });
+                        setIsEditable(false);
+                        setInitialQuestion(question.questions);
+                        queryClient.invalidateQueries({ queryKey: ["quiz", +quizId] });
+                      } catch (error: any) {
+                        errorResponse(error);
+                      } finally {
+                        setIsLoading(false);
+                      }
+                    }}
+                  >
+                    <SaveIcon />
+                    {isLoading ? <Loader2Icon className="animate-spin" /> : "Simpan"}
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="destructive"
+                    className="flex gap-2 items-center"
+                    size={"sm"}
+                    onClick={() => {
+                      setIsEditable(false);
+                      form.setValue(`question.${indexQue as number}.questions`, initialQuestion);
+                    }}
+                  >
+                    Batal
+                  </Button>
+                </div>
+              ) : (
+                <Button
+                  type="button"
+                  variant="ghost"
+                  className="flex gap-2 items-center"
+                  size={"sm"}
+                  onClick={() => {
+                    setIsEditable(true);
+                  }}
+                >
+                  <PencilIcon className="w-4 h-4" />
+                </Button>
+              )}
+            </>
+          ) : null}
 
           {form.watch("question").length > 1 && (
             <TrashIcon
@@ -44,55 +181,21 @@ function FormQuestion({ question }: { question: QuestionType }) {
       </div>
 
       <div className="space-y-3">
-        {answers.map((answer) => {
-          const indexAnswer = answers.findIndex((a) => a.id! === `${answer.id}`);
-          return (
-            <div
-              key={answer.id}
-              className={cn("bg-blue-50/70 p-2 rounded flex items-center gap-3", {
-                "border border-destructive":
-                  form.formState.errors.question &&
-                  form.formState.errors.question![indexQue as number]?.answer &&
-                  form.formState.errors.question![indexQue as number]?.answer![indexAnswer]?.answers?.message,
-              })}
-            >
-              <Checkbox
-                onCheckedChange={(val) => {
-                  form.clearErrors(`question.${indexQue as number}.answer.${indexAnswer}.is_true`);
-                  form.setValue(`question.${indexQue as number}.answer.${indexAnswer}.is_true`, val as boolean);
-                }}
-                checked={form.watch(`question.${indexQue as number}.answer.${indexAnswer}.is_true`)}
-              />
-              <input
-                value={form.watch(`question.${indexQue as number}.answer.${indexAnswer}.answers`)}
-                onChange={(e) => {
-                  form.clearErrors(`question.${indexQue as number}.answer.${indexAnswer}.answers`);
-                  const currentValue = e.target.value;
-                  form.setValue(`question.${indexQue as number}.answer.${indexAnswer}.answers`, currentValue);
-                }}
-                placeholder="Jawaban 1"
-                type="text"
-                className="w-full bg-transparent outline-none focus:border-b focus:border-b-blue-500"
-              />
-              {form.watch(`question.${indexQue as number}.answer`).length > 2 && (
-                <XIcon
-                  onClick={() => {
-                    const deletedAns = form.watch(`question.${indexQue as number}.answer`)?.filter((a) => a.id !== `${answer.id}`);
-                    form.setValue(`question.${indexQue as number}.answer`, deletedAns);
-                  }}
-                  className="cursor-pointer"
-                />
-              )}
-            </div>
-          );
+        {answers?.map((answer) => {
+          const indexAnswer = answers.findIndex((a) => `${a.id!}` === `${answer.id}`);
+
+          const answerValue = form.watch(`question.${indexQue as number}.answer.${indexAnswer}`);
+
+          return <FormAnswer isEdit={isEdit} key={answerValue.id} answer={answerValue as any} indexAnswer={indexAnswer} indexQue={indexQue} />;
         })}
         {form.formState.errors.question ? <span className="text-destructive py-1 block">{form.formState.errors.question![indexQue as number]?.answer?.message}</span> : null}
-        {form.watch(`question.${indexQue as number}.answer`).length < 5 && (
+
+        {form.watch(`question.${indexQue as number}.answer`)?.length < 5 ? (
           <Button
             onClick={() => {
               form.setValue(`question.${indexQue as number}.answer`, [
                 ...(form.watch(`question.${indexQue as number}.answer`) || []),
-                { id: generateRandomAlphaNumeric(6), answers: "", is_true: false },
+                { id: !isEdit ? generateRandomAlphaNumeric(6) : generateRandomAlphaNumeric(6) + "-EDITED", answers: "", is_true: false },
               ]);
             }}
             type="button"
@@ -100,7 +203,7 @@ function FormQuestion({ question }: { question: QuestionType }) {
           >
             Tambah Jawaban
           </Button>
-        )}
+        ) : null}
       </div>
     </div>
   );

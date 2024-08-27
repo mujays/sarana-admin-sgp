@@ -16,7 +16,6 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 import "moment/locale/id";
 import { InputTime } from "@/components/shared/input-time";
-import UploadMultiple from "@/components/shared/upload-multiple";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -26,9 +25,10 @@ import errorResponse from "@/lib/error";
 import { useEffect } from "react";
 import { Skeleton } from "@/components/shared/skeleton";
 import { LuRefreshCw } from "react-icons/lu";
+import RichText from "@/components/shared/richtext/text-editor";
 
 type Props = {
-  isEdit?: boolean;
+  isEdit: boolean;
 };
 
 function FormModule({ isEdit }: Props) {
@@ -62,7 +62,6 @@ function FormModule({ isEdit }: Props) {
       alamat: "",
       date: null,
       link_zoom: "",
-      materi: [],
       sistem: "",
       start_time: "00:00",
       end_time: "00:00",
@@ -81,7 +80,6 @@ function FormModule({ isEdit }: Props) {
           sistem: values.sistem as SystemModule,
           link_zoom: values.link_zoom,
           alamat: values.alamat,
-          materi: values.materi?.map((m) => ({ ext: m.ext, nama: m.name, url: m.url })),
         });
 
         if (res.success) {
@@ -98,7 +96,6 @@ function FormModule({ isEdit }: Props) {
           sistem: values.sistem as SystemModule,
           link_zoom: values.link_zoom,
           alamat: values.alamat,
-          materi: values.materi?.map((m) => ({ ext: m.ext, nama: m.name, url: m.url })),
         });
 
         if (res.success) {
@@ -120,14 +117,6 @@ function FormModule({ isEdit }: Props) {
       form.setValue("nama", module.data.nama);
       form.setValue("deskripsi", module.data.deskripsi);
       form.setValue("sistem", module.data.sistem);
-      form.setValue(
-        "materi",
-        module.data.materi?.map((m) => ({
-          ext: m.ext,
-          name: m.nama,
-          url: m.url,
-        }))
-      );
       module.data.alamat && form.setValue("alamat", module.data.alamat);
       module.data.link_zoom && form.setValue("link_zoom", module.data.link_zoom);
       form.setValue("date", new Date(module.data.start_date));
@@ -160,26 +149,28 @@ function FormModule({ isEdit }: Props) {
             </FormItem>
           )}
         />
-        <FormField
-          control={form.control}
-          name="deskripsi"
-          render={({ field }) => (
-            <FormItem className="w-full">
-              <FormLabel>Deskripsi</FormLabel>
-              <FormControl>
-                <Textarea
-                  placeholder="Tulis deskripsi..."
-                  {...field}
-                  onChange={(e) => {
-                    form.setValue("deskripsi", e.target.value);
-                    form.clearErrors("deskripsi");
-                  }}
-                />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
+        {form.watch("deskripsi") && isEdit && (
+          <div className="border rounded">
+            <RichText
+              onChange={(val) => {
+                form.setValue("deskripsi", val);
+              }}
+              value={form.getValues("deskripsi")}
+              error={!form.watch("deskripsi") ? form.formState.errors.deskripsi?.message : ""}
+            />
+          </div>
+        )}
+        {!isEdit ? (
+          <div className="border rounded">
+            <RichText
+              onChange={(val) => {
+                form.setValue("deskripsi", val);
+              }}
+              value={""}
+              error={!form.watch("deskripsi") ? form.formState.errors.deskripsi?.message : ""}
+            />
+          </div>
+        ) : null}
         {moduleId && form.watch("sistem") && (
           <FormField
             control={form.control}
@@ -359,26 +350,6 @@ function FormModule({ isEdit }: Props) {
             )}
           />
         </div>
-        <UploadMultiple
-          value={form.getValues("materi")?.map((v) => ({
-            ext: v.ext,
-            filename: v.name,
-            id: v.url,
-            url: v.url,
-          }))}
-          defaultLength={module?.data?.materi?.length || 0}
-          placeholder="Materi"
-          onChange={(val) => {
-            form.setValue(
-              "materi",
-              val.map((v) => ({
-                name: v.filename,
-                url: v.url,
-                ext: v.ext,
-              }))
-            );
-          }}
-        />
         <div className="flex justify-end items-center gap-3">
           <Button disabled={form.formState.isSubmitting} variant="default" size="sm" className="w-20" type="submit">
             {form.formState.isSubmitting ? <Loader2Icon className="animate-spin" /> : "Simpan"}

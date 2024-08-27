@@ -223,35 +223,35 @@ function ItemUploaded({ file, deleteFile, onChange }: ItemUploadedProps) {
 }
 
 const renderTypeFile = (typeFile: string) => {
-  if (["jpg", "jpeg", "png", "webp", "svg"].includes(typeFile.toLowerCase())) {
+  if (["jpg", "jpeg", "png", "webp", "svg"].includes(typeFile?.toLowerCase())) {
     return (
       <div className="w-full rounded-lg h-full flex items-center justify-center bg-orange-100">
         <FaRegFileImage className="text-orange-500 w-6 h-6" />
       </div>
     );
   }
-  if (["pdf"].includes(typeFile.toLowerCase())) {
+  if (["pdf"].includes(typeFile?.toLowerCase())) {
     return (
       <div className="w-full rounded-lg h-full flex items-center justify-center bg-red-100">
         <FaFilePdf className="text-red-500 w-6 h-6" />
       </div>
     );
   }
-  if (["docx"].includes(typeFile.toLowerCase())) {
+  if (["docx"].includes(typeFile?.toLowerCase())) {
     return (
       <div className="w-full rounded-lg h-full flex items-center justify-center bg-blue-100">
         <FaRegFileWord className="text-blue-500 w-6 h-6" />
       </div>
     );
   }
-  if (["xlsx", "csv"].includes(typeFile.toLowerCase())) {
+  if (["xlsx", "csv"].includes(typeFile?.toLowerCase())) {
     return (
       <div className="w-full rounded-lg h-full flex items-center justify-center bg-green-100">
         <FaRegFileExcel className="text-green-500 w-6 h-6" />
       </div>
     );
   }
-  if (["zip", "rar"].includes(typeFile.toLowerCase())) {
+  if (["zip", "rar"].includes(typeFile?.toLowerCase())) {
     return (
       <div className="w-full rounded-lg h-full flex items-center justify-center bg-violet-100">
         <FaRegFileZipper className="text-violet-500 w-6 h-6" />

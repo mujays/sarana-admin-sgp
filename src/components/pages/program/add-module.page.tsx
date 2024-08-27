@@ -4,7 +4,7 @@ import FormModule from "./components/module/form-module";
 function AddModule() {
   return (
     <BodyContent title="Tambah Modul">
-      <FormModule />
+      <FormModule isEdit={false} />
     </BodyContent>
   );
 }

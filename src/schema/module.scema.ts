@@ -14,14 +14,6 @@ export const moduleSchema = z
       .refine((val) => val, "tanggal harus di isi"),
     link_zoom: z.string().optional(),
     alamat: z.string().optional(),
-    materi: z
-      .object({
-        name: z.string(),
-        url: z.string(),
-        ext: z.string(),
-      })
-      .array()
-      .optional(),
   })
   .superRefine((value, ctx) => {
     if (value.sistem === SystemModule.OFFLINE && !value.alamat) {

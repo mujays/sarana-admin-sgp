@@ -175,7 +175,7 @@ function ClassPage() {
                             onSelectMateri(mat.id.toString());
                           }}
                           key={mat.id}
-                          className={cn("space-y-1 py-3 cursor-pointer hover:bg-blue-100 px-5 hover:text-black", {
+                          className={cn("space-y-1 py-3 cursor-pointer hover:bg-blue-100 transition-colors px-5 hover:text-black", {
                             "bg-blue-500 text-background": mat.id === +materiId!,
                           })}
                         >
@@ -183,6 +183,7 @@ function ClassPage() {
                           <p className="text-sm">{mat?.waktu || "-"}</p>
                         </div>
                       ))}
+                      {!mod.materi?.length ? <div className="flex justify-center my-5">Tidak ada materi</div> : null}
                     </AccordionContent>
                   </AccordionItem>
                 ))}

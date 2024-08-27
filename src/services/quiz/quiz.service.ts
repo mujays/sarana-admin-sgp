@@ -1,5 +1,5 @@
 import { ResponseMockupDto, ResponseMockupPaginateDto } from "@/types/mockup.type";
-import { QuizType, RequestBodyQuizDto, RequestParamsGetQuizDto } from "./types";
+import { AnswerType, QuestionType, QuizType, RequestBodyQuizDto, RequestParamsGetQuizDto } from "./types";
 import axiosConfigProgram from "@/configs/axios.program";
 
 const QuizService = {
@@ -9,8 +9,18 @@ const QuizService = {
     });
     return response.data;
   },
+  getOne: async (id: number, params: { with: string }) => {
+    const response = await axiosConfigProgram.get<ResponseMockupDto<QuizType>>("/quiz/" + id, {
+      params,
+    });
+    return response.data;
+  },
   addQuiz: async (payload: RequestBodyQuizDto) => {
     const response = await axiosConfigProgram.post<ResponseMockupDto<QuizType>>("/quiz", payload);
+    return response.data;
+  },
+  addQuestion: async (payload: { quiz_id: number; questions: string; answer: AnswerType[] }) => {
+    const response = await axiosConfigProgram.post<ResponseMockupDto<QuestionType>>("/question", payload);
     return response.data;
   },
   deleteQuiz: async (id: number) => {
@@ -19,6 +29,18 @@ const QuizService = {
   },
   updateQuiz: async (id: number, payload: { name: string }) => {
     const response = await axiosConfigProgram.put<ResponseMockupDto<QuizType>>(`/quiz/${id}`, payload);
+    return response.data;
+  },
+  addAnswer: async (payload: { question_id: number; answers: string; is_true: boolean }) => {
+    const response = await axiosConfigProgram.post<ResponseMockupDto<AnswerType>>("/answer", payload);
+    return response.data;
+  },
+  updateAnswer: async (id: number, payload: { answers: string }) => {
+    const response = await axiosConfigProgram.put<ResponseMockupDto<AnswerType>>(`/answer/${id}`, payload);
+    return response.data;
+  },
+  updateQuestion: async (id: number, payload: { questions: string }) => {
+    const response = await axiosConfigProgram.put<ResponseMockupDto<QuestionType>>(`/question/${id}`, payload);
     return response.data;
   },
 };

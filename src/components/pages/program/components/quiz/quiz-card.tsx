@@ -1,15 +1,16 @@
 import { useQueryClient } from "@tanstack/react-query";
-import { useParams, useSearchParams } from "next/navigation";
-import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/shared/dialog";
+import { useParams, usePathname, useSearchParams } from "next/navigation";
+import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/shared/dialog";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/shared/dropdown-menu";
 import { useState } from "react";
 import { Button } from "@/components/shared/button";
 import errorResponse from "@/lib/error";
-import { EllipsisVerticalIcon, Loader2Icon, TrashIcon } from "lucide-react";
+import { Edit3Icon, EllipsisVerticalIcon, Loader2Icon, TrashIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { QuizType } from "@/services/quiz/types";
 import QuizService from "@/services/quiz/quiz.service";
 import { toast } from "sonner";
+import Link from "next/link";
 
 type Props = {
   quiz: QuizType;
@@ -30,14 +31,14 @@ function QuizCard({ quiz }: Props) {
     }
   };
 
+  const pathname = usePathname();
+
   const toggleDialog = () => {
     setOpenDialog(!isOpenDialog);
   };
 
   const renderContent = (val: typeof typeAction) => {
     switch (val) {
-      case "edit":
-        return <div>Ed</div>;
       case "delete":
         return (
           <>
@@ -100,17 +101,13 @@ function QuizCard({ quiz }: Props) {
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            {/* <DialogTrigger className="w-full">
-              <DropdownMenuItem
-                onClick={() => {
-                  setTypeAction("edit");
-                  setOpenDialog(true);
-                }}
-                className="flex items-center gap-2 cursor-pointer"
-              >
-                <Edit3Icon className="w-4 h-4 text-foreground" /> Edit
+            <DialogTrigger className="w-full">
+              <DropdownMenuItem asChild>
+                <Link className="flex items-center gap-2 cursor-pointer" href={`${pathname}/${quiz.id}/edit-quiz`}>
+                  <Edit3Icon className="w-4 h-4 text-foreground" /> Edit
+                </Link>
               </DropdownMenuItem>
-            </DialogTrigger> */}
+            </DialogTrigger>
             <DropdownMenuItem
               onClick={() => {
                 setOpenDialog(true);

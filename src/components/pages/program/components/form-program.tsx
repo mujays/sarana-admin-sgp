@@ -313,7 +313,7 @@ function FormProgram() {
                   name="end_pendaftaran"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="block md:inline">Tanggal Pendaftaran</FormLabel>
+                      <FormLabel className="block md:inline">Tanggal Pendaftarann</FormLabel>
                       <Popover>
                         <PopoverTrigger asChild>
                           <FormControl>
@@ -338,7 +338,7 @@ function FormProgram() {
                                 form.clearErrors("end_pendaftaran");
                               }
                             }}
-                            disabled={(date: Date) => date < new Date() || date < new Date("1900-01-01")}
+                            disabled={(date: Date) => date <= new Date() || date <= new Date("1900-01-01")}
                           />
                         </PopoverContent>
                       </Popover>

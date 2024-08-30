@@ -18,7 +18,7 @@ function ShowingMedia({ media }: Props) {
     const urlFile = media.url.split(baseUrl);
     let host;
     if (window.location.hostname === "localhost") {
-      host = "http://localhost:3000/file";
+      host = window.location.origin + "/file";
     } else {
       host = baseUrl;
     }

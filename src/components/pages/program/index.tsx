@@ -17,7 +17,7 @@ const Chart = dynamic(() => import("react-apexcharts"), {
 });
 
 function ProgramPage() {
-  const { data: programTotal } = useQuery({
+  const { data: programTotal, isLoading: programLoading } = useQuery({
     queryKey: ["programTotal"],
     queryFn: async () => {
       return await ProgramService.getTotal({});
@@ -116,7 +116,7 @@ function ProgramPage() {
     <BodyContent title="Program Dashboard">
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 xl:grid-cols-4 gap-5 mb-5">
         <div className="bg-background space-y-2 shadow flex flex-col justify-center items-center h-48">
-          <p className="font-medium text-[3rem]">{programTotal?.data.total || <FaSpinner className="animate-spin" />}</p>
+          <p className="font-medium text-[3rem]">{!programLoading ? programTotal?.data.total : <FaSpinner className="animate-spin" />}</p>
           <p className="font-medium text-lg">Total Program</p>
         </div>
       </div>

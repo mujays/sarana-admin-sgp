@@ -16,13 +16,13 @@ const Chart = dynamic(() => import("react-apexcharts"), {
 });
 
 function Core() {
-  const { data: roles } = useQuery({
+  const { data: roles, isLoading: rolesLoading } = useQuery({
     queryKey: ["rolesTotal"],
     queryFn: async () => {
       return await RoleService.getTotal();
     },
   });
-  const { data: users } = useQuery({
+  const { data: users, isLoading: usersLoading } = useQuery({
     queryKey: ["usersTotal"],
     queryFn: async () => {
       return await UserService.getTotalUser({
@@ -31,7 +31,7 @@ function Core() {
     },
   });
 
-  const { data: teachers } = useQuery({
+  const { data: teachers, isLoading: teachersLoading } = useQuery({
     queryKey: ["teachersTotal"],
     queryFn: async () => {
       return await UserService.getTotalTeacher({
@@ -39,7 +39,7 @@ function Core() {
       });
     },
   });
-  const { data: students } = useQuery({
+  const { data: students, isLoading: studentsLoading } = useQuery({
     queryKey: ["studentsTotal"],
     queryFn: async () => {
       return await UserService.getTotalStudent({
@@ -96,7 +96,7 @@ function Core() {
     },
   });
 
-  const { data: countStudentChart } = useQuery({
+  const { data: countStudentChart, isLoading: countStudentChartLoading } = useQuery({
     queryKey: ["countStudentChart"],
     queryFn: async () => {
       return await UserService.getChartStudent({
@@ -106,7 +106,7 @@ function Core() {
     },
   });
 
-  const { data: countActiveTeacherChart } = useQuery({
+  const { data: countActiveTeacherChart, isLoading: countActiveTeacherChartLoading } = useQuery({
     queryKey: ["countActiveTeacherChart"],
     queryFn: async () => {
       return await UserService.getChartTeacher({
@@ -117,7 +117,7 @@ function Core() {
     },
   });
 
-  const { data: countActiveStudentChart } = useQuery({
+  const { data: countActiveStudentChart, isLoading: countActiveStudentChartLoading } = useQuery({
     queryKey: ["countActiveStudentChart"],
     queryFn: async () => {
       return await UserService.getChartStudent({
@@ -128,7 +128,7 @@ function Core() {
     },
   });
 
-  const { data: countInactiveTeacherChart } = useQuery({
+  const { data: countInactiveTeacherChart, isLoading: countInactiveTeacherChartLoading } = useQuery({
     queryKey: ["countInactiveTeacherChart"],
     queryFn: async () => {
       return await UserService.getChartTeacher({
@@ -139,7 +139,7 @@ function Core() {
     },
   });
 
-  const { data: countInactiveStudentChart } = useQuery({
+  const { data: countInactiveStudentChart, isLoading: countInactiveStudentChartLoading } = useQuery({
     queryKey: ["countInactiveStudentChart"],
     queryFn: async () => {
       return await UserService.getChartStudent({
@@ -390,19 +390,19 @@ function Core() {
     <BodyContent title="Core Apps Dashboard">
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 xl:grid-cols-4 gap-5 mb-5">
         <div className="bg-background space-y-2 shadow flex flex-col justify-center items-center h-48">
-          <p className="font-medium text-[3rem]">{users?.data.total || <FaSpinner className="animate-spin" />}</p>
+          <p className="font-medium text-[3rem]">{!usersLoading ? users?.data.total : <FaSpinner className="animate-spin" />}</p>
           <p className="font-medium text-lg">Total User</p>
         </div>
         <div className="bg-background space-y-2 shadow flex flex-col justify-center items-center h-48">
-          <p className="font-medium text-[3rem]">{roles?.data.total || <FaSpinner className="animate-spin" />}</p>
+          <p className="font-medium text-[3rem]">{!rolesLoading ? roles?.data.total : <FaSpinner className="animate-spin" />}</p>
           <p className="font-medium text-lg">Total Role</p>
         </div>
         <div className="bg-background space-y-2 shadow flex flex-col justify-center items-center h-48">
-          <p className="font-medium text-[3rem]">{teachers?.data.total || <FaSpinner className="animate-spin" />}</p>
+          <p className="font-medium text-[3rem]">{!teachersLoading ? teachers?.data.total : <FaSpinner className="animate-spin" />}</p>
           <p className="font-medium text-lg">Total Guru</p>
         </div>
         <div className="bg-background space-y-2 shadow flex flex-col justify-center items-center h-48">
-          <p className="font-medium text-[3rem]">{students?.data.total || <FaSpinner className="animate-spin" />}</p>
+          <p className="font-medium text-[3rem]">{!studentsLoading ? students?.data.total : <FaSpinner className="animate-spin" />}</p>
           <p className="font-medium text-lg">Total Murid</p>
         </div>
       </div>

@@ -12,6 +12,7 @@ import { toast } from "sonner";
 import { useQueryClient } from "@tanstack/react-query";
 import errorResponse from "@/lib/error";
 import { useParams } from "next/navigation";
+import ModalConfirmAsync from "@/components/shared/modal-confirm-async";
 
 function validateAnswers(answers: AnswerType[]) {
   let allFalse = true;
@@ -51,6 +52,8 @@ function FormQuestion({ question, isEdit = false }: { question: QuestionType; is
 
   const answers = form.watch(`question.${indexQue as number}.answer`);
   const queryClient = useQueryClient();
+
+  const isNewQuestion = `${question.id}`.split("-").includes("EDITED");
 
   useEffect(() => {
     if (inputRef.current) {
@@ -167,7 +170,7 @@ function FormQuestion({ question, isEdit = false }: { question: QuestionType; is
             </>
           ) : null}
 
-          {form.watch("question").length > 1 && (
+          {isNewQuestion && form.watch("question").length > 1 && (
             <TrashIcon
               onClick={() => {
                 const deletedQue = form.watch("question")?.filter((q) => q.id !== `${question.id}`);
@@ -175,6 +178,18 @@ function FormQuestion({ question, isEdit = false }: { question: QuestionType; is
               }}
               className="text-destructive cursor-pointer flex-shrink-0"
             />
+          )}
+          {!isNewQuestion && form.watch("question").length > 1 && (
+            <ModalConfirmAsync
+              title="Hapus"
+              description="Pertanyaan yang dihapus akan hilang permanen, apakah yakin?"
+              onConfirm={async () => {
+                await QuizService.deleteQuestion(question.id);
+                queryClient.invalidateQueries({ queryKey: ["quiz", +quizId] });
+              }}
+            >
+              <TrashIcon className="text-destructive cursor-pointer flex-shrink-0" />
+            </ModalConfirmAsync>
           )}
         </div>
         {form.formState.errors.question ? <span className="text-destructive py-1 block">{form.formState.errors.question![indexQue as number]?.questions?.message}</span> : null}

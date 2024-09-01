@@ -1,4 +1,5 @@
 import { Button } from "@/components/shared/button";
+import ModalConfirmAsync from "@/components/shared/modal-confirm-async";
 import { Checkbox } from "@/components/shared/ui/checkbox";
 import errorResponse from "@/lib/error";
 import { cn } from "@/lib/utils";
@@ -156,7 +157,7 @@ function FormAnswer({ answer, indexQue, indexAnswer, isEdit = false }: { answer:
         </Button>
       ) : null}
 
-      {form.watch(`question.${indexQue as number}.answer`).length > 2 && (
+      {isNewAnswer && form.watch(`question.${indexQue as number}.answer`).length > 2 && (
         <Button
           type="button"
           variant="ghost"
@@ -169,6 +170,18 @@ function FormAnswer({ answer, indexQue, indexAnswer, isEdit = false }: { answer:
         >
           <XIcon className="cursor-pointer" />
         </Button>
+      )}
+      {!isNewAnswer && form.watch(`question.${indexQue as number}.answer`).length > 2 && (
+        <ModalConfirmAsync
+          title="Hapus"
+          description="Jawaban yang dihapus akan hilang permanen, apakah yakin?"
+          onConfirm={async () => {
+            await QuizService.deleteAnswer(answer.id as number);
+            queryClient.invalidateQueries({ queryKey: ["quiz", +quizId] });
+          }}
+        >
+          <XIcon className="cursor-pointer" />
+        </ModalConfirmAsync>
       )}
     </div>
   );

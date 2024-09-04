@@ -20,6 +20,7 @@ function AddQuiz() {
             { id: generateRandomAlphaNumeric(6), answers: "", is_true: false },
             { id: generateRandomAlphaNumeric(6), answers: "", is_true: false },
           ],
+          isEssay: false,
         },
       ],
     },

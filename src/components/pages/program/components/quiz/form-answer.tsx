@@ -107,7 +107,7 @@ function FormAnswer({ answer, indexQue, indexAnswer, isEdit = false }: { answer:
           const currentValue = e.target.value;
           form.setValue(`question.${indexQue as number}.answer.${indexAnswer}.answers`, currentValue);
         }}
-        placeholder="Jawaban 1"
+        placeholder="Tulis Jawaban"
         type="text"
         className="w-full bg-transparent outline-none focus:border-b focus:border-b-blue-500"
       />

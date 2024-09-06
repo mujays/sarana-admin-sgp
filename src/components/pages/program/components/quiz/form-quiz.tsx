@@ -84,30 +84,32 @@ function FormQuiz({ isEdit = false }: { isEdit?: boolean }) {
               </FormItem>
             )}
           />
-          <Button
-            type="button"
-            variant="violet"
-            className="flex gap-2 items-center mt-2"
-            size={"sm"}
-            onClick={async () => {
-              try {
-                setIsLoading(true);
-                await form.trigger();
-                const res = await QuizService.updateQuiz(+quizId, { name: form.watch("name") });
-                if (res.success) {
-                  toast.success("Judul berhasil diubah!");
+          {isEdit && (
+            <Button
+              type="button"
+              variant="violet"
+              className="flex gap-2 items-center mt-2"
+              size={"sm"}
+              onClick={async () => {
+                try {
+                  setIsLoading(true);
+                  await form.trigger();
+                  const res = await QuizService.updateQuiz(+quizId, { name: form.watch("name") });
+                  if (res.success) {
+                    toast.success("Judul berhasil diubah!");
+                  }
+                  queryClient.invalidateQueries({ queryKey: ["quiz", +quizId] });
+                } catch (error: any) {
+                  errorResponse(error);
+                } finally {
+                  setIsLoading(false);
                 }
-                queryClient.invalidateQueries({ queryKey: ["quiz", +quizId] });
-              } catch (error: any) {
-                errorResponse(error);
-              } finally {
-                setIsLoading(false);
-              }
-            }}
-          >
-            <SaveIcon />
-            {isLoading ? <Loader2Icon className="animate-spin" /> : "Simpan Judul"}
-          </Button>
+              }}
+            >
+              <SaveIcon />
+              {isLoading ? <Loader2Icon className="animate-spin" /> : "Simpan Judul"}
+            </Button>
+          )}
         </div>
 
         {form.watch("question")?.map((quest, i) => (

@@ -7,8 +7,8 @@ import { z } from "zod";
 import { generateRandomAlphaNumeric } from "@/lib/utils";
 import FormQuiz from "./form-quiz";
 import { useEffect } from "react";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useParams, useSearchParams } from "next/navigation";
+import { useQuery } from "@tanstack/react-query";
+import { useParams } from "next/navigation";
 import QuizService from "@/services/quiz/quiz.service";
 import { LuRefreshCw } from "react-icons/lu";
 import { Button } from "@/components/shared/button";
@@ -27,15 +27,13 @@ function EditQuiz() {
             { id: generateRandomAlphaNumeric(6), answers: "", is_true: false },
             { id: generateRandomAlphaNumeric(6), answers: "", is_true: false },
           ],
+          isEssay: false,
         },
       ],
     },
   });
 
-  const queryClient = useQueryClient();
-  const searchParams = useSearchParams();
-  const page = searchParams.get("page") ?? "1";
-  const { moduleId, quizId } = useParams();
+  const { quizId } = useParams();
 
   const {
     data: quiz,
@@ -64,6 +62,7 @@ function EditQuiz() {
             id: `${a.id}`,
             is_true: !!a.is_true,
           })),
+          isEssay: q.answer[0].answers === "Other",
         })) as any
       );
     }

@@ -11,15 +11,18 @@ import QuizService from "@/services/quiz/quiz.service";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import { useQueryClient } from "@tanstack/react-query";
-import { Loader2Icon } from "lucide-react";
+import { Loader2Icon, SaveIcon } from "lucide-react";
+import { useState } from "react";
 
 function FormQuiz({ isEdit = false }: { isEdit?: boolean }) {
-  const { moduleId, programId } = useParams();
+  const { moduleId, programId, quizId } = useParams();
   const router = useRouter();
   const queryClient = useQueryClient();
   const searchParams = useSearchParams();
   const page = searchParams.get("page") ?? "1";
   const form = useFormContext<z.infer<typeof quizSchema>>();
+
+  const [isLoading, setIsLoading] = useState(false);
 
   async function onSubmit(values: z.infer<typeof quizSchema>) {
     try {
@@ -81,6 +84,32 @@ function FormQuiz({ isEdit = false }: { isEdit?: boolean }) {
               </FormItem>
             )}
           />
+          {isEdit && (
+            <Button
+              type="button"
+              variant="violet"
+              className="flex gap-2 items-center mt-2"
+              size={"sm"}
+              onClick={async () => {
+                try {
+                  setIsLoading(true);
+                  await form.trigger();
+                  const res = await QuizService.updateQuiz(+quizId, { name: form.watch("name") });
+                  if (res.success) {
+                    toast.success("Judul berhasil diubah!");
+                  }
+                  queryClient.invalidateQueries({ queryKey: ["quiz", +quizId] });
+                } catch (error: any) {
+                  errorResponse(error);
+                } finally {
+                  setIsLoading(false);
+                }
+              }}
+            >
+              <SaveIcon />
+              {isLoading ? <Loader2Icon className="animate-spin" /> : "Simpan Judul"}
+            </Button>
+          )}
         </div>
 
         {form.watch("question")?.map((quest, i) => (
@@ -98,9 +127,11 @@ function FormQuiz({ isEdit = false }: { isEdit?: boolean }) {
                   { id: generateRandomAlphaNumeric(6) + "-EDITED", answers: "", is_true: false },
                   { id: generateRandomAlphaNumeric(6) + "-EDITED", answers: "", is_true: false },
                 ],
+                isEssay: false,
               },
             ]);
           }}
+          disabled={!!form.watch("question").find((q) => q.id?.includes("EDITED"))}
           type="button"
           className="w-full bg-transparent border border-blue-500 border-dashed hover:bg-blue-500 text-blue-500 hover:text-background"
         >

@@ -4,6 +4,7 @@ export const programSchema = z
   .object({
     title: z.string().min(1, "nama program harus diisi"),
     price: z.number(),
+    price_po: z.number(),
     capacity: z.number().optional(),
     start_pendaftaran: z.date().optional(),
     end_pendaftaran: z.date().optional(),
@@ -16,6 +17,16 @@ export const programSchema = z
     goal: z.string().array().min(1, "isi goal setidaknya 1"),
   })
   .superRefine((value, ctx) => {
+    if (value.tipe === "Tematik") {
+      if (!value.start_program) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["start_program"],
+          message: "tanggal program harus diisi",
+        });
+      }
+    }
+
     if (value.tipe === "Lengkap") {
       if (!value.end_pendaftaran && !value.start_pendaftaran) {
         ctx.addIssue({

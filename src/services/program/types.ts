@@ -8,6 +8,7 @@ export type ProgramType = {
   tipe: string;
   status: string;
   harga: number;
+  harga_po: number;
   url: string;
   capacity: null | number;
   deskripsi: string;
@@ -58,6 +59,7 @@ export type RequestParamsGetProgramDetailDto = {
 export type RequestBodyProgramDto = {
   title: string;
   harga: number;
+  harga_po: number;
   capacity?: number | null;
   tipe: string;
   url: string;

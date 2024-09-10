@@ -65,6 +65,9 @@ function FormProgram() {
     },
   });
 
+  console.log(form.formState.errors);
+  console.log(form.watch("tipe"));
+
   useEffect(() => {
     if (programId && program) {
       form.setValue("title", program.data.title);
@@ -87,6 +90,7 @@ function FormProgram() {
       form.setValue("tipe", program.data.tipe);
       form.setValue("status", program.data.status);
       form.setValue("price", program.data.harga);
+      form.setValue("price_po", program.data.harga_po);
       form.setValue("url", program.data.url);
       form.setValue(
         "goal",
@@ -105,6 +109,7 @@ function FormProgram() {
           deskripsi: values.deskripsi,
           url: values.url,
           harga: values.price < 10000 ? 0 : values.price,
+          harga_po: values.price_po,
           start_program: values.start_program ? moment(values.start_program).format("YYYY-MM-DD") : null,
           end_program: values.end_program ? moment(values.end_program).format("YYYY-MM-DD") : null,
           start_pendaftaran: values.start_pendaftaran ? moment(values.start_pendaftaran).format("YYYY-MM-DD") : null,
@@ -133,6 +138,7 @@ function FormProgram() {
           deskripsi: values.deskripsi,
           url: values.url,
           harga: values.price < 10000 ? 0 : values.price,
+          harga_po: values.price_po,
           start_program: values.start_program ? moment(values.start_program).format("YYYY-MM-DD") : null,
           end_program: values.end_program ? moment(values.end_program).format("YYYY-MM-DD") : null,
           start_pendaftaran: values.start_pendaftaran ? moment(values.start_pendaftaran).format("YYYY-MM-DD") : null,
@@ -313,7 +319,7 @@ function FormProgram() {
                   name="end_pendaftaran"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="block md:inline">Tanggal Pendaftarann</FormLabel>
+                      <FormLabel className="block md:inline">Tanggal Pendaftaran</FormLabel>
                       <Popover>
                         <PopoverTrigger asChild>
                           <FormControl>
@@ -382,6 +388,40 @@ function FormProgram() {
               </>
             ) : null}
 
+            {form.watch("tipe") === "Tematik" && (
+              <FormField
+                control={form.control}
+                name="start_program"
+                render={({ field }) => (
+                  <FormItem className="w-full ">
+                    <FormLabel className="block md:inline">Tanggal Mulai</FormLabel>
+                    <Popover>
+                      <PopoverTrigger asChild>
+                        <FormControl>
+                          <Button variant={"form"} className={cn("w-full pl-3 text-left font-normal", !field.value && "text-muted-foreground")}>
+                            {field.value ? moment(form.watch("start_program")).format("LL") : <span>Pilih Tanggal</span>}
+                            <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                          </Button>
+                        </FormControl>
+                      </PopoverTrigger>
+                      <PopoverContent className="w-auto p-0" align="start">
+                        <Calendar
+                          mode="single"
+                          selected={field.value}
+                          onSelect={(date) => {
+                            form.setValue("start_program", date);
+                          }}
+                          disabled={(date: Date) => date <= new Date() || date <= new Date("1900-01-01")}
+                          initialFocus
+                        />
+                      </PopoverContent>
+                    </Popover>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            )}
+
             <FormField
               control={form.control}
               name="price"
@@ -413,6 +453,39 @@ function FormProgram() {
                   </FormControl>
                   <FormMessage />
                   <FormDescription>Jika kursus gratis masukkan angka dibawah Rp. 10.000</FormDescription>
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="price_po"
+              render={({ field }) => (
+                <FormItem className="w-full">
+                  <FormLabel>Harga Pre Order</FormLabel>
+                  <FormControl>
+                    <Input
+                      autoComplete="off"
+                      placeholder="Rp."
+                      {...field}
+                      value={field.value?.toString() || ""}
+                      onChange={(e) => {
+                        const inputValue = e.target.value;
+                        if (inputValue === "") {
+                          form.setValue("price_po", 0);
+                          return;
+                        }
+                        if (inputValue.startsWith("0")) {
+                          form.setValue("price_po", +inputValue);
+                          return;
+                        }
+                        if (/^[0-9]*$/.test(inputValue) && !inputValue.startsWith("0")) {
+                          form.setValue("price_po", +inputValue);
+                          form.clearErrors("price_po");
+                        }
+                      }}
+                    />
+                  </FormControl>
+                  <FormMessage />
                 </FormItem>
               )}
             />

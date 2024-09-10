@@ -48,6 +48,13 @@ function useProgram({ currentPage }: { currentPage: number }) {
       },
     },
     {
+      accessorKey: "price",
+      header: "Harga Pre Order",
+      cell: ({ row }) => {
+        return <span className="whitespace-nowrap">{formatCurrency(row.original.harga_po)}</span>;
+      },
+    },
+    {
       accessorKey: "state",
       header: "Status",
       cell: ({ row }) => {
@@ -77,13 +84,12 @@ function useProgram({ currentPage }: { currentPage: number }) {
       cell: ({ row }) => {
         return (
           <span className="whitespace-nowrap">
-            {row.original.start_program && row.original.end_program ? (
+            {row.original.start_program && row.original.end_program && (
               <div>
                 {moment(row.original.start_program).format("LL")} - {moment(row.original.end_program).format("LL")}
               </div>
-            ) : (
-              "-"
             )}
+            {row.original.start_program && !row.original.end_program && <div>{moment(row.original.start_program).format("LL")}</div>}
           </span>
         );
       },

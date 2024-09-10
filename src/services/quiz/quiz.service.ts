@@ -39,8 +39,16 @@ const QuizService = {
     const response = await axiosConfigProgram.put<ResponseMockupDto<AnswerType>>(`/answer/${id}`, payload);
     return response.data;
   },
+  deleteAnswer: async (id: number) => {
+    const response = await axiosConfigProgram.delete<ResponseMockupDto<AnswerType>>(`/answer/${id}`);
+    return response.data;
+  },
   updateQuestion: async (id: number, payload: { questions: string }) => {
     const response = await axiosConfigProgram.put<ResponseMockupDto<QuestionType>>(`/question/${id}`, payload);
+    return response.data;
+  },
+  deleteQuestion: async (id: number) => {
+    const response = await axiosConfigProgram.delete<ResponseMockupDto<QuestionType>>(`/question/${id}`);
     return response.data;
   },
 };

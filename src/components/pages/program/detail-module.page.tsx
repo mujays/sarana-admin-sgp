@@ -166,6 +166,7 @@ function DetailData({ module }: DetailProps) {
             onClick={() => {
               const params = new URLSearchParams(searchParams);
               params.set("tab", "materi");
+              params.delete("page");
               push(`${pathname}?${params.toString()}`);
             }}
           >
@@ -178,6 +179,7 @@ function DetailData({ module }: DetailProps) {
             onClick={() => {
               const params = new URLSearchParams(searchParams);
               params.set("tab", "tugas");
+              params.delete("page");
               push(`${pathname}?${params.toString()}`);
             }}
           >
@@ -190,6 +192,7 @@ function DetailData({ module }: DetailProps) {
             onClick={() => {
               const params = new URLSearchParams(searchParams);
               params.set("tab", "kuis");
+              params.delete("page");
               push(`${pathname}?${params.toString()}`);
             }}
           >

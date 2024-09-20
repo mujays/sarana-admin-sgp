@@ -1,11 +1,11 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useParams, usePathname, useSearchParams } from "next/navigation";
-import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/shared/dialog";
+import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/shared/dialog";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/shared/dropdown-menu";
 import { useState } from "react";
 import { Button } from "@/components/shared/button";
 import errorResponse from "@/lib/error";
-import { Edit3Icon, EllipsisVerticalIcon, Loader2Icon, TrashIcon } from "lucide-react";
+import { Edit3Icon, EllipsisVerticalIcon, Loader2Icon, TrashIcon, FileKey } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { QuizType } from "@/services/quiz/types";
 import QuizService from "@/services/quiz/quiz.service";
@@ -101,13 +101,16 @@ function QuizCard({ quiz }: Props) {
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            <DialogTrigger className="w-full">
-              <DropdownMenuItem asChild>
-                <Link className="flex items-center gap-2 cursor-pointer" href={`${pathname}/${quiz.id}/edit-quiz`}>
-                  <Edit3Icon className="w-4 h-4 text-foreground" /> Edit
-                </Link>
-              </DropdownMenuItem>
-            </DialogTrigger>
+            <DropdownMenuItem asChild>
+              <Link className="flex items-center gap-2 cursor-pointer" href={`${pathname}/${quiz.id}/edit-quiz`}>
+                <Edit3Icon className="w-4 h-4 text-foreground" /> Edit
+              </Link>
+            </DropdownMenuItem>
+            <DropdownMenuItem asChild>
+              <Link className="flex items-center gap-2 cursor-pointer" href={`${pathname}/${quiz.id}/jawaban-kuis`}>
+                <FileKey className="w-4 h-4 text-foreground" /> Hasil Jawaban
+              </Link>
+            </DropdownMenuItem>
             <DropdownMenuItem
               onClick={() => {
                 setOpenDialog(true);

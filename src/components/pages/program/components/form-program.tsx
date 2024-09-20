@@ -65,9 +65,6 @@ function FormProgram() {
     },
   });
 
-  console.log(form.formState.errors);
-  console.log(form.watch("tipe"));
-
   useEffect(() => {
     if (programId && program) {
       form.setValue("title", program.data.title);

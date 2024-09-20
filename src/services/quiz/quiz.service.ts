@@ -1,5 +1,5 @@
 import { ResponseMockupDto, ResponseMockupPaginateDto } from "@/types/mockup.type";
-import { AnswerType, QuestionType, QuizType, RequestBodyQuizDto, RequestParamsGetQuizDto } from "./types";
+import { AnswerType, FillQuizType, QuestionType, QuizType, RequestBodyQuizDto, RequestParamsGetQuizDto } from "./types";
 import axiosConfigProgram from "@/configs/axios.program";
 
 const QuizService = {
@@ -11,6 +11,12 @@ const QuizService = {
   },
   getOne: async (id: number, params: { with: string }) => {
     const response = await axiosConfigProgram.get<ResponseMockupDto<QuizType>>("/quiz/" + id, {
+      params,
+    });
+    return response.data;
+  },
+  getFill: async (params: { quiz: number; with: string; page: number; page_size: number }) => {
+    const response = await axiosConfigProgram.get<ResponseMockupPaginateDto<FillQuizType[]>>("/fill-quiz", {
       params,
     });
     return response.data;

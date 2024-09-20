@@ -1,3 +1,5 @@
+import { UserType } from "../user/types";
+
 export type QuizType = {
   id: number;
   module_id: number;
@@ -40,4 +42,15 @@ export type RequestParamsGetQuizDto = {
   count?: string;
   page: number;
   page_size: number;
+};
+
+export type FillQuizType = {
+  id: number;
+  member_id: number;
+  quiz_id: number;
+  start_at: Date;
+  end_at: Date;
+  right_answer: number;
+  wrong_answer: number;
+  member: UserType;
 };

@@ -171,7 +171,10 @@ function DetailData({ program }: DetailProps) {
                     <SelectItem disabled={program.status !== StatusProgram.DRAFT} value={StatusProgram.DRAFT}>
                       {StatusProgram.DRAFT}
                     </SelectItem>
-                    <SelectItem disabled={[StatusProgram.COMPLETED, StatusProgram.ON_GOING].includes(program.status as StatusProgram)} value={StatusProgram.OPEN_REGISTRATION}>
+                    <SelectItem
+                      disabled={[StatusProgram.COMPLETED, StatusProgram.ON_GOING, StatusProgram.CLOSED].includes(program.status as StatusProgram)}
+                      value={StatusProgram.OPEN_REGISTRATION}
+                    >
                       {StatusProgram.OPEN_REGISTRATION}
                     </SelectItem>
                     {program.tipe === "Lengkap" && (
@@ -182,11 +185,18 @@ function DetailData({ program }: DetailProps) {
                         <SelectItem disabled={program.status === StatusProgram.DRAFT} value={StatusProgram.ON_GOING}>
                           {StatusProgram.ON_GOING}
                         </SelectItem>
+                        <SelectItem disabled={program.status !== StatusProgram.ON_GOING} value={StatusProgram.COMPLETED}>
+                          {StatusProgram.COMPLETED}
+                        </SelectItem>
                       </>
                     )}
-                    <SelectItem disabled={program.status !== StatusProgram.ON_GOING && program.tipe === "Lengkap"} value={StatusProgram.COMPLETED}>
-                      {StatusProgram.COMPLETED}
-                    </SelectItem>
+                    {program.tipe === "Tematik" && (
+                      <>
+                        <SelectItem disabled={program.status === StatusProgram.DRAFT} value={StatusProgram.CLOSED}>
+                          {StatusProgram.CLOSED}
+                        </SelectItem>
+                      </>
+                    )}
                   </SelectContent>
                 </Select>
               )}

@@ -4,6 +4,7 @@ export enum StatusProgram {
   CLOSE_REGISTRATION = "Closed Registration",
   ON_GOING = "On Going",
   COMPLETED = "Completed",
+  CLOSED = "Closed",
 }
 
 export enum StatusModule {

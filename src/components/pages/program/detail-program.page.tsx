@@ -142,50 +142,60 @@ function DetailData({ program }: DetailProps) {
           </div>
         </div>
         <div className="basis-8/12 space-y-4">
-          <div className="flex justify-end">
-            {loading ? (
-              <LoaderIcon className="animate-spin" />
-            ) : (
-              <Select
-                disabled={!program.is_publish}
-                onValueChange={async (val) => {
-                  try {
-                    setLoading(true);
-                    await ProgramService.updateAny(program.id, {
-                      status: val,
-                    });
-                    queryClient.invalidateQueries({ queryKey: ["program", program.id] });
-                  } catch (error: any) {
-                    errorResponse(error);
-                  } finally {
-                    setLoading(false);
-                  }
-                }}
-                value={program.status}
-              >
-                <SelectTrigger className="w-[280px]">
-                  <SelectValue placeholder="Pilih Status" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem disabled={program.status !== StatusProgram.DRAFT} value={StatusProgram.DRAFT}>
-                    {StatusProgram.DRAFT}
-                  </SelectItem>
-                  <SelectItem disabled={[StatusProgram.COMPLETED, StatusProgram.ON_GOING].includes(program.status as StatusProgram)} value={StatusProgram.OPEN_REGISTRATION}>
-                    {StatusProgram.OPEN_REGISTRATION}
-                  </SelectItem>
-                  <SelectItem disabled={[StatusProgram.COMPLETED, StatusProgram.ON_GOING].includes(program.status as StatusProgram)} value={StatusProgram.CLOSE_REGISTRATION}>
-                    {StatusProgram.CLOSE_REGISTRATION}
-                  </SelectItem>
-                  <SelectItem disabled={program.status === StatusProgram.DRAFT} value={StatusProgram.ON_GOING}>
-                    {StatusProgram.ON_GOING}
-                  </SelectItem>
-                  <SelectItem disabled={program.status !== StatusProgram.ON_GOING} value={StatusProgram.COMPLETED}>
-                    {StatusProgram.COMPLETED}
-                  </SelectItem>
-                </SelectContent>
-              </Select>
-            )}
-          </div>
+          {program.status !== StatusProgram.COMPLETED ? (
+            <div className="flex justify-end">
+              {loading ? (
+                <LoaderIcon className="animate-spin" />
+              ) : (
+                <Select
+                  disabled={!program.is_publish}
+                  onValueChange={async (val) => {
+                    try {
+                      setLoading(true);
+                      await ProgramService.updateAny(program.id, {
+                        status: val,
+                      });
+                      queryClient.invalidateQueries({ queryKey: ["program", program.id] });
+                    } catch (error: any) {
+                      errorResponse(error);
+                    } finally {
+                      setLoading(false);
+                    }
+                  }}
+                  value={program.status}
+                >
+                  <SelectTrigger className="w-[280px]">
+                    <SelectValue placeholder="Pilih Status" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem disabled={program.status !== StatusProgram.DRAFT} value={StatusProgram.DRAFT}>
+                      {StatusProgram.DRAFT}
+                    </SelectItem>
+                    <SelectItem disabled={[StatusProgram.COMPLETED, StatusProgram.ON_GOING].includes(program.status as StatusProgram)} value={StatusProgram.OPEN_REGISTRATION}>
+                      {StatusProgram.OPEN_REGISTRATION}
+                    </SelectItem>
+                    {program.tipe === "Lengkap" && (
+                      <>
+                        <SelectItem disabled={[StatusProgram.COMPLETED, StatusProgram.ON_GOING].includes(program.status as StatusProgram)} value={StatusProgram.CLOSE_REGISTRATION}>
+                          {StatusProgram.CLOSE_REGISTRATION}
+                        </SelectItem>
+                        <SelectItem disabled={program.status === StatusProgram.DRAFT} value={StatusProgram.ON_GOING}>
+                          {StatusProgram.ON_GOING}
+                        </SelectItem>
+                      </>
+                    )}
+                    <SelectItem disabled={program.status !== StatusProgram.ON_GOING && program.tipe === "Lengkap"} value={StatusProgram.COMPLETED}>
+                      {StatusProgram.COMPLETED}
+                    </SelectItem>
+                  </SelectContent>
+                </Select>
+              )}
+            </div>
+          ) : (
+            <div className="flex justify-end">
+              <div className="flex gap-1 bg-green-100 text-green-500 rounded-full py-1 px-3">Program Selesai</div>
+            </div>
+          )}
           <div className="flex flex-wrap gap-x-10 gap-y-4">
             <div>
               <p className="font-bold">Nama Program</p>

@@ -1,5 +1,3 @@
-import "core-js/full/promise/with-resolvers";
-
 import Topbar from "@/components/pages/program/components/topbar";
 
 export default function DetailProgramLayout({

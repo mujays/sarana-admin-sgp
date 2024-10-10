@@ -34,6 +34,7 @@ export type RequestParamsGetModuleDto = {
   page_size: number;
   with?: string;
   program?: number;
+  addons?: boolean;
 };
 
 export type RequestParamsGetModuleDetailDto = {

@@ -3,11 +3,11 @@ import { Avatar, AvatarImage } from "@/components/shared/avatar";
 import CardLink from "@/components/shared/card-link";
 import BodyContent from "@/components/shared/layout/body-content";
 import useAuth from "@/hooks/useAuth";
-import { loginKeuangan, loginProgram } from "@/lib/auth";
+import { loginCRM, loginKeuangan, loginProgram } from "@/lib/auth";
 import errorResponse from "@/lib/error";
 import AuthService from "@/services/auth/auth.service";
 import { RoleType } from "@/services/role/types";
-import { HandCoinsIcon, NotebookPenIcon, UsersIcon } from "lucide-react";
+import { HandCoinsIcon, NotebookPenIcon, UsersIcon, WorkflowIcon } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
@@ -87,6 +87,26 @@ export default function Portal() {
           title="Anda akan masuk ke Keuangan App"
           icon={<HandCoinsIcon className="w-10 h-10" />}
           text="Keuangan"
+        />
+        <CardLink
+          isConfirm
+          onConfirm={async () => {
+            try {
+              const response = await AuthService.loginCRM({
+                email: user?.email,
+              });
+              if (response.success) {
+                toast.success("Login Berhasil");
+                await loginCRM(response.data);
+                window.location.href = "/crm";
+              }
+            } catch (error: any) {
+              errorResponse(error);
+            }
+          }}
+          title="Anda akan masuk ke CRM App"
+          icon={<WorkflowIcon className="w-10 h-10" />}
+          text="CRM"
         />
       </div>
     </BodyContent>

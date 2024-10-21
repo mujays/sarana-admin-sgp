@@ -91,5 +91,14 @@ export const getMenus = (pathName: string): MenuType[] => {
       },
     ];
   }
+  if (pathName.startsWith(PATHNAME_APP.CRM)) {
+    return [
+      {
+        path: "/crm",
+        name: "Dashboard",
+        icon: <FaHome size={24} />,
+      },
+    ];
+  }
   return [];
 };

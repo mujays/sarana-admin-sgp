@@ -22,7 +22,7 @@ export function DeleteListCoupon({ couponId }: { couponId: number[] }) {
       if (res.success) {
         toast.success("Kupon Berhasil Dihapus");
       }
-      queryClient.invalidateQueries({ queryKey: ["COUPONS_LIST", page] });
+      queryClient.invalidateQueries({ queryKey: ["COUPONS_LIST", page, +couponId] });
     } catch (error: any) {
       errorResponse(error);
     } finally {

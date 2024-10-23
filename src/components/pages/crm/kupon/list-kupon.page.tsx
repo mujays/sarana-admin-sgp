@@ -32,7 +32,7 @@ function ListCouponPage() {
     isFetching,
     refetch,
   } = useQuery({
-    queryKey: ["COUPONS_LIST", page, limit],
+    queryKey: ["COUPONS_LIST", page, limit, +couponId],
     queryFn: async () => {
       return await CouponService.getAllList({
         page: parseInt(page),

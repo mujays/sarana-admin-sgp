@@ -26,3 +26,15 @@ export enum TypeAttachment {
   INDIVIDU = "Individualis",
   GROUP = "Kelompok",
 }
+
+export enum StatusCoupon {
+  PERCENT = "Percent",
+  NOMINAL = "Nominal",
+  CASHBACK = "Cashback",
+}
+
+export enum TypeCoupon {
+  PROGRAM = "Program",
+  ADDONS = "Addons",
+  TOPUP = "Topup",
+}

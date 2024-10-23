@@ -1,10 +1,10 @@
-import { getSessionProgram, logoutProgram } from "@/lib/auth";
+import { getSessionCRM, logoutProgram } from "@/lib/auth";
 import axios, { AxiosError } from "axios";
 
 const API_VERSION = "/api/v1";
 
 const axiosConfigProgram = axios.create({
-  baseURL: "/api/program" + API_VERSION,
+  baseURL: "/api/crm" + API_VERSION,
   headers: {
     Accept: "application/json",
   },
@@ -12,7 +12,7 @@ const axiosConfigProgram = axios.create({
 
 axiosConfigProgram.interceptors.request.use(
   async function (config) {
-    const session = await getSessionProgram();
+    const session = await getSessionCRM();
     if (session?.data?.token) {
       config.headers.Authorization = "Bearer " + session?.data?.token;
     }

@@ -61,6 +61,23 @@
   word-break: break-all;
 }
 
+.ant-form-item {
+  margin-bottom: 8px !important;
+}
+
+.ant-form-item-required {
+  flex-direction: row-reverse;
+  align-items: center;
+}
+
+.ant-form-item-required::after {
+  margin-inline-end: -4px !important;
+}
+
+.ant-form-item-required::before {
+  margin-inline-start: 4px;
+}
+
 /* TEXT EDITOR */
 
 .tiptap {

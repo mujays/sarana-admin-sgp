@@ -1,4 +1,4 @@
-import { FaUserGear, FaUsersGear } from "react-icons/fa6";
+import { FaTicket, FaUserGear, FaUsersGear } from "react-icons/fa6";
 import { MdStickyNote2 } from "react-icons/md";
 import { FaHome, FaUserCircle, FaUserFriends } from "react-icons/fa";
 import { PATHNAME_APP } from "./route";
@@ -97,6 +97,11 @@ export const getMenus = (pathName: string): MenuType[] => {
         path: "/crm",
         name: "Dashboard",
         icon: <FaHome size={24} />,
+      },
+      {
+        path: "/crm/kupon",
+        name: "Kupon",
+        icon: <FaTicket size={24} />,
       },
     ];
   }

@@ -1,11 +1,14 @@
 "use client";
 
 import BodyContent from "@/components/shared/layout/body-content";
+import { getSessionKeuangan } from "@/lib/auth";
 import { formatCurrency } from "@/lib/utils";
 import TransactionService from "@/services/transaction/transaction.service";
 import { useQuery } from "@tanstack/react-query";
 import { ApexOptions } from "apexcharts";
+import axios from "axios";
 import dynamic from "next/dynamic";
+import { useEffect } from "react";
 import { FaSpinner } from "react-icons/fa6";
 const Chart = dynamic(() => import("react-apexcharts"), {
   ssr: false,
@@ -57,6 +60,26 @@ function DashboardKeuangan() {
       return await TransactionService.getChartCountTransaction();
     },
   });
+
+  const getTrx = async () => {
+    const session = await getSessionKeuangan();
+    const res = await axios.get("/api/finance/api/v1/transaction", {
+      headers: {
+        Authorization: "Bearer " + session?.data?.token,
+      },
+      params: {
+        page: 1,
+        page_size: 2,
+        trans: ["program"],
+      },
+    });
+
+    console.log({ res });
+  };
+
+  useEffect(() => {
+    getTrx();
+  }, []);
 
   const chartTransaction = {
     series: [

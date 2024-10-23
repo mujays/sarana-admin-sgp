@@ -9,9 +9,11 @@ import { useParams, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
 
-type Props = {};
+type Props = {
+  limit: number;
+};
 
-export function GenerateCoupon({}: Props) {
+export function GenerateCoupon({ limit }: Props) {
   const searchParams = useSearchParams();
   const page = searchParams.get("page") ?? "1";
 
@@ -33,7 +35,7 @@ export function GenerateCoupon({}: Props) {
         toast.success("Kupon berhasil digenerate!");
         form.resetFields();
       }
-      queryClient.invalidateQueries({ queryKey: ["COUPONS_LIST", page, +couponId] });
+      queryClient.invalidateQueries({ queryKey: ["COUPONS_LIST", page, limit, +couponId] });
     } catch (error: any) {
       errorResponse(error);
       throw new Error("Terjadi kesalahan");

@@ -86,10 +86,12 @@ function ListCouponPage() {
             ]}
             onChange={(val) => {
               setLimit(val);
+              const params = new URLSearchParams(searchParams);
+              params.delete("page");
             }}
           />
         </div>
-        <GenerateCoupon />
+        <GenerateCoupon limit={limit} />
       </div>
       <div className="pt-5">
         {isLoading ? (
@@ -118,7 +120,7 @@ function ListCouponPage() {
             <DataTable refetch={refetch} isError={isError} isFetching={isFetching} isLoading={isLoading} columns={tableHeader} data={coupons?.data} />
             {coupons?.data && (
               <div className="mt-5 flex justify-between">
-                {selectedIds.length ? <DeleteListCoupon couponId={selectedIds} /> : null}
+                {selectedIds.length ? <DeleteListCoupon limit={limit} couponId={selectedIds} /> : null}
                 <Paginate
                   currentPage={parseInt(page)}
                   handlePageChange={handlePageChange}

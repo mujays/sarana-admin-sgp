@@ -8,7 +8,7 @@ import { toast } from "sonner";
 import { useSearchParams } from "next/navigation";
 import { TrashIcon } from "lucide-react";
 
-export function DeleteListCoupon({ couponId }: { couponId: number[] }) {
+export function DeleteListCoupon({ couponId, limit }: { couponId: number[]; limit: number }) {
   const queryClient = useQueryClient();
   const modal = useDisclosure();
   const searchParams = useSearchParams();
@@ -22,7 +22,7 @@ export function DeleteListCoupon({ couponId }: { couponId: number[] }) {
       if (res.success) {
         toast.success("Kupon Berhasil Dihapus");
       }
-      queryClient.invalidateQueries({ queryKey: ["COUPONS_LIST", page, +couponId] });
+      queryClient.invalidateQueries({ queryKey: ["COUPONS_LIST", page, limit, +couponId] });
     } catch (error: any) {
       errorResponse(error);
     } finally {

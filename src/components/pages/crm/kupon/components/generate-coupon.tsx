@@ -35,7 +35,7 @@ export function GenerateCoupon({ limit }: Props) {
         toast.success("Kupon berhasil digenerate!");
         form.resetFields();
       }
-      queryClient.invalidateQueries({ queryKey: ["COUPONS_LIST", page, limit, +couponId] });
+      queryClient.resetQueries();
     } catch (error: any) {
       errorResponse(error);
       throw new Error("Terjadi kesalahan");

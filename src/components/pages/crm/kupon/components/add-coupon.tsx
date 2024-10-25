@@ -32,8 +32,8 @@ export function AddCoupon({}: Props) {
         is_only_one: !!val.is_only_one,
         max_use: val.max_use,
         nominal: val.status === StatusCoupon.PERCENT ? val.nominal / 100 : val.nominal,
-        status: val.status,
-        tipe: val.tipe,
+        status: val.status.toLowerCase(),
+        tipe: val.tipe.toLowerCase(),
       });
       if (res.success) {
         toast.success("Kupon berhasil ditambahkan!");

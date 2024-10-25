@@ -3,7 +3,7 @@ import { ColumnDef } from "@tanstack/react-table";
 import "moment/locale/id";
 import { CouponListType } from "@/services/coupon/type";
 import moment from "moment";
-import { Checkbox } from "antd";
+import { Checkbox, Tag } from "antd";
 
 function useListCouponList({
   currentPage,
@@ -40,14 +40,6 @@ function useListCouponList({
         );
       },
     },
-    // {
-    //   accessorKey: "no",
-    //   header: "No",
-    //   cell: (props) => {
-    //     const row = props.row.index + 1;
-    //     return row + currentPage;
-    //   },
-    // },
 
     {
       accessorKey: "code",
@@ -61,6 +53,13 @@ function useListCouponList({
       header: "Kedaluwarsa",
       cell: ({ row }) => {
         return <span className="whitespace-nowrap capitalize">{moment(row.original.expired_at).format("LL")}</span>;
+      },
+    },
+    {
+      accessorKey: "used_at",
+      header: "Available",
+      cell: ({ row }) => {
+        return !row.original.used_at ? <Tag color="green">Tersedia</Tag> : <Tag color="red">Terpakai</Tag>;
       },
     },
   ];

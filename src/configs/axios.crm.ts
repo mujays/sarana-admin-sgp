@@ -1,4 +1,4 @@
-import { getSessionKeuangan, logoutKeuangan } from "@/lib/auth";
+import { getSessionCRM, logoutKeuangan } from "@/lib/auth";
 import axios, { AxiosError } from "axios";
 
 const API_VERSION = "/api/v1";
@@ -12,7 +12,7 @@ const axiosConfigCrm = axios.create({
 
 axiosConfigCrm.interceptors.request.use(
   async function (config) {
-    const session = await getSessionKeuangan();
+    const session = await getSessionCRM();
     if (session?.data?.token) {
       config.headers.Authorization = "Bearer " + session?.data?.token;
     }

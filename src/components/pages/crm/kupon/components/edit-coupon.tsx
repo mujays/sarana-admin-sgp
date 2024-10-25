@@ -34,8 +34,6 @@ export function EditCoupon({ couponId }: { couponId: number }) {
     },
   });
 
-  console.log(coupon);
-
   useEffect(() => {
     if (coupon) {
       form.setFieldValue("nama", coupon.data.nama);
@@ -59,8 +57,8 @@ export function EditCoupon({ couponId }: { couponId: number }) {
         is_only_one: !!val.is_only_one,
         max_use: val.max_use,
         nominal: val.status === StatusCoupon.PERCENT ? val.nominal / 100 : val.nominal,
-        status: val.status,
-        tipe: val.tipe,
+        status: val.status.toLowerCase(),
+        tipe: val.tipe.toLowerCase(),
       });
       if (res.success) {
         toast.success("Kupon berhasil diupdate!");
@@ -94,7 +92,7 @@ export function EditCoupon({ couponId }: { couponId: number }) {
           },
         }}
         confirmLoading={loading}
-        title={<Typography.Title level={4}>Kupon Baru</Typography.Title>}
+        title={<Typography.Title level={4}>Edit Kupon</Typography.Title>}
       >
         <Form form={form} requiredMark layout="vertical" onFinish={handleSubmit}>
           <Form.Item label="Nama" name="nama" rules={[{ required: true, message: "Nama harus diisi" }]}>

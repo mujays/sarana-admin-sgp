@@ -28,13 +28,13 @@ export enum TypeAttachment {
 }
 
 export enum StatusCoupon {
-  PERCENT = "Percent",
-  NOMINAL = "Nominal",
-  CASHBACK = "Cashback",
+  PERCENT = "percent",
+  NOMINAL = "nominal",
+  CASHBACK = "cashback",
 }
 
 export enum TypeCoupon {
-  PROGRAM = "Program",
-  ADDONS = "Addons",
-  TOPUP = "Topup",
+  PROGRAM = "program",
+  ADDONS = "addons",
+  TOPUP = "topup",
 }

@@ -1,6 +1,6 @@
 import { ResponseMockupDto, ResponseMockupPaginateDto } from "@/types/mockup.type";
-import axiosConfigCrm from "@/configs/axios.program";
 import { CouponListType, CouponType, RequestBodyCouponsDto, RequestParamsGetCouponsDto } from "./type";
+import axiosConfigCrm from "@/configs/axios.crm";
 
 const CouponService = {
   getAll: async (params: RequestParamsGetCouponsDto) => {
@@ -39,6 +39,15 @@ const CouponService = {
   },
   add: async (payload: RequestBodyCouponsDto) => {
     const response = await axiosConfigCrm.post<ResponseMockupDto<CouponType>>("/kupon", payload);
+    return response.data;
+  },
+  togglePublish: async (
+    id: number,
+    payload: {
+      is_public: boolean;
+    }
+  ) => {
+    const response = await axiosConfigCrm.put<ResponseMockupDto<CouponType>>(`/kupon/${id}`, payload);
     return response.data;
   },
   generate: async (couponId: number, payload: { quantity: number; expired_at: string }) => {

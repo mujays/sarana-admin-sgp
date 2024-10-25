@@ -8,10 +8,21 @@ import { DeleteCoupon } from "../components/delete-coupon";
 import { EditCoupon } from "../components/edit-coupon";
 import { TicketIcon } from "lucide-react";
 import { Button } from "antd";
-import { useRouter } from "next/navigation";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
+import ModalConfirmAsync from "@/components/shared/modal-confirm-async";
+import CouponService from "@/services/coupon/coupon.service";
+import { toast } from "sonner";
+import { useQueryClient } from "@tanstack/react-query";
+import errorResponse from "@/lib/error";
+import CheckPublish from "@/components/shared/check-publish";
 
 function useListCoupon({ currentPage }: { currentPage: number }) {
   const router = useRouter();
+  const queryClient = useQueryClient();
+  const searchParams = useSearchParams();
+  const { couponId } = useParams();
+  const page = searchParams.get("page") ?? "1";
+
   const tableHeader: ColumnDef<CouponType>[] = [
     {
       accessorKey: "no",
@@ -51,6 +62,35 @@ function useListCoupon({ currentPage }: { currentPage: number }) {
           <span className="whitespace-nowrap capitalize">
             {row.original.status.toUpperCase() === StatusCoupon.NOMINAL.toUpperCase() ? formatCurrency(row.original.nominal) : `${row.original.nominal * 100}%`}
           </span>
+        );
+      },
+    },
+    {
+      accessorKey: "publish",
+      header: "Publish",
+      cell: ({ row }) => {
+        return (
+          <ModalConfirmAsync
+            title="Publish"
+            description={`Kupon akan di ${row.original.is_public ? "unpublish" : "publish"}, apakah yakin?`}
+            onConfirm={async () => {
+              try {
+                const res = await CouponService.togglePublish(row.original.id, {
+                  is_public: !row.original.is_public,
+                });
+                if (res.success) {
+                  toast.success(`Berhasil di ${row.original.is_public ? "unpublish" : "publish"}`);
+                  await queryClient.refetchQueries();
+                }
+              } catch (error: any) {
+                errorResponse(error);
+              }
+            }}
+          >
+            <span className="cursor-pointer">
+              <CheckPublish value={row.original.is_public} />
+            </span>
+          </ModalConfirmAsync>
         );
       },
     },

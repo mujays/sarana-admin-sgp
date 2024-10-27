@@ -4,8 +4,12 @@ import "moment/locale/id";
 import { formatCurrency } from "@/lib/utils";
 import moment from "moment";
 import { TransactionType } from "@/services/transaction/types";
+import { useSearchParams } from "next/navigation";
 
 function useTransaction({ currentPage }: { currentPage: number }) {
+  const searchParams = useSearchParams();
+  const type = searchParams.get("type") ?? "program";
+
   const tableHeader: ColumnDef<TransactionType>[] = [
     {
       accessorKey: "no",
@@ -30,10 +34,10 @@ function useTransaction({ currentPage }: { currentPage: number }) {
       },
     },
     {
-      accessorKey: "program",
-      header: "Program",
+      accessorKey: type === "program" ? "program" : "addons",
+      header: type === "program" ? "Program" : "Addons",
       cell: ({ row }) => {
-        return <span className="whitespace-nowrap capitalize">{row.original.program?.title}</span>;
+        return <span className="whitespace-nowrap capitalize">{type === "program" ? row.original.program?.title : row.original.addons?.nama}</span>;
       },
     },
     {
@@ -69,7 +73,7 @@ function useTransaction({ currentPage }: { currentPage: number }) {
       accessorKey: "date",
       header: "Tanggal",
       cell: ({ row }) => {
-        return <span className="whitespace-nowrap">{row.original.payment_at ? moment(row.original.payment_at).format("LL") : "-"}</span>;
+        return <span className="whitespace-nowrap">{row.original.created_at ? moment(row.original.created_at).format("LL") : "-"}</span>;
       },
     },
   ];

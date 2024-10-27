@@ -15,12 +15,15 @@ import { DateRange } from "react-day-picker";
 import { useState } from "react";
 import moment from "moment";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/shared/select";
+import { Tabs } from "antd";
 
 function TransactionPage() {
   const searchParams = useSearchParams();
   const page = searchParams.get("page") ?? "1";
-  const pathname = usePathname();
   const { push } = useRouter();
+
+  const type = searchParams.get("type") ?? "program";
+  const pathname = usePathname();
 
   const [date, setDate] = useState<DateRange | undefined>();
   const [status, setStatus] = useState<string>("");
@@ -32,15 +35,16 @@ function TransactionPage() {
     isFetching,
     refetch,
   } = useQuery({
-    queryKey: ["transactions", page, date?.from, date?.to, status],
+    queryKey: ["transactions", page, date?.from, date?.to, status, type],
     queryFn: async () => {
       return await TransactionService.getAll({
         page: parseInt(page),
         page_size: 10,
-        with: "program,member",
+        with: type === "program" ? "program,member" : "addons,member",
         ...(date?.from && { from: moment(date?.from).format("YYYY-MM-DD") }),
         ...(date?.from && { to: moment(date?.to).format("YYYY-MM-DD") }),
         ...(status && { status }),
+        trans: type,
       });
     },
   });
@@ -56,6 +60,25 @@ function TransactionPage() {
   return (
     <BodyContent title="Transaksi">
       <div>
+        <Tabs
+          activeKey={type}
+          onChange={(key) => {
+            const params = new URLSearchParams(searchParams);
+            params.set("type", key);
+            params.delete("page");
+            push(`${pathname}?${params.toString()}`);
+          }}
+          items={[
+            {
+              label: "Program",
+              key: "program",
+            },
+            {
+              label: "Add Ons",
+              key: "addOns",
+            },
+          ]}
+        />
         <div className="bg-background p-2 rounded-lg mb-3 flex gap-3">
           <Popover>
             <PopoverTrigger asChild>

@@ -7,7 +7,7 @@ import { formatCurrency } from "@/lib/utils";
 import { DeleteCoupon } from "../components/delete-coupon";
 import { EditCoupon } from "../components/edit-coupon";
 import { TicketIcon } from "lucide-react";
-import { Button } from "antd";
+import { Button, Tag } from "antd";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import ModalConfirmAsync from "@/components/shared/modal-confirm-async";
 import CouponService from "@/services/coupon/coupon.service";
@@ -63,6 +63,20 @@ function useListCoupon({ currentPage }: { currentPage: number }) {
             {row.original.status.toUpperCase() === StatusCoupon.NOMINAL.toUpperCase() ? formatCurrency(row.original.nominal) : `${row.original.nominal * 100}%`}
           </span>
         );
+      },
+    },
+    {
+      accessorKey: "tipe",
+      header: "Tipe",
+      cell: ({ row }) => {
+        return <span className="whitespace-nowrap capitalize">{row.original.tipe}</span>;
+      },
+    },
+    {
+      accessorKey: "is_first",
+      header: "Untuk Pengguna Baru",
+      cell: ({ row }) => {
+        return <span className="whitespace-nowrap capitalize">{row.original.is_for_first ? <Tag color="green">Ya</Tag> : <Tag color="red">Tidak</Tag>}</span>;
       },
     },
     {

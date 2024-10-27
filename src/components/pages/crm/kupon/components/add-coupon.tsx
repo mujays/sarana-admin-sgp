@@ -110,6 +110,12 @@ export function AddCoupon({}: Props) {
                   value: TypeCoupon.TOPUP,
                 },
               ]}
+              optionRender={(opt) => {
+                return <div className="capitalize">{opt.label}</div>;
+              }}
+              labelRender={(opt) => {
+                return <div className="capitalize">{opt.label}</div>;
+              }}
             />
           </Form.Item>
 

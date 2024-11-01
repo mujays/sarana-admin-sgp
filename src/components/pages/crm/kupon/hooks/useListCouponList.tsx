@@ -62,6 +62,13 @@ function useListCouponList({
         return !row.original.used_at ? <Tag color="green">Tersedia</Tag> : <Tag color="red">Terpakai</Tag>;
       },
     },
+    {
+      accessorKey: "member",
+      header: "Member",
+      cell: ({ row }) => {
+        return <span className="whitespace-nowrap capitalize">{row.original.member?.name || "-"}</span>;
+      },
+    },
   ];
 
   return {

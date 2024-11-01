@@ -36,6 +36,16 @@ const TransactionService = {
     });
     return response.data;
   },
+  getCountAddOns: async () => {
+    const response = await axiosConfigFinance.get<ResponseMockupPaginateDto<{ total: number }>>(`/transaction`, {
+      params: {
+        status: "berhasil",
+        total_only: true,
+        trans: "addOns",
+      },
+    });
+    return response.data;
+  },
   getChartPayment: async ({ trans }: { trans: string }) => {
     const response = await axiosConfigFinance.get<ResponseMockupPaginateDto<{ month: string[]; value: number[] }>>(`/transaction`, {
       params: {

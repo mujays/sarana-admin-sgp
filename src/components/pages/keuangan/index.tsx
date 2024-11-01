@@ -53,6 +53,13 @@ function DashboardKeuangan() {
     },
   });
 
+  const { data: totalAddOns } = useQuery({
+    queryKey: ["totalAddOns", type],
+    queryFn: async () => {
+      return await TransactionService.getCountAddOns();
+    },
+  });
+
   const { data: chartPayment } = useQuery({
     queryKey: ["chartPayment", type],
     queryFn: async () => {
@@ -231,14 +238,26 @@ function DashboardKeuangan() {
           <p className="font-medium text-[2rem]">{totalTransaction?.data ? formatCurrency(totalTransaction.data.total) : <FaSpinner className="animate-spin" />}</p>
           <p className="font-medium text-sm text-gray-400">Pemasukan Bersih</p>
         </div>
-        <div className="bg-background space-y-2 shadow flex flex-col p-3">
-          <p className="font-medium text-[2rem]">{totalTematik?.data ? totalTematik.data.total : <FaSpinner className="animate-spin" />}</p>
-          <p className="font-medium text-gray-400 text-sm whitespace-nowrap">Pembelian Program Tematik</p>
-        </div>
-        <div className="bg-background space-y-2 shadow flex flex-col p-3">
-          <p className="font-medium text-[2rem]">{totalLengkap?.data ? totalLengkap.data.total : <FaSpinner className="animate-spin" />}</p>
-          <p className="font-medium text-gray-400 text-sm whitespace-nowrap">Pembelian Program Lengkap</p>
-        </div>
+        {type === "program" && (
+          <>
+            <div className="bg-background space-y-2 shadow flex flex-col p-3">
+              <p className="font-medium text-[2rem]">{totalTematik?.data ? totalTematik.data.total : <FaSpinner className="animate-spin" />}</p>
+              <p className="font-medium text-gray-400 text-sm whitespace-nowrap">Pembelian Program Tematik</p>
+            </div>
+            <div className="bg-background space-y-2 shadow flex flex-col p-3">
+              <p className="font-medium text-[2rem]">{totalLengkap?.data ? totalLengkap.data.total : <FaSpinner className="animate-spin" />}</p>
+              <p className="font-medium text-gray-400 text-sm whitespace-nowrap">Pembelian Program Lengkap</p>
+            </div>
+          </>
+        )}
+        {type === "addOns" && (
+          <>
+            <div className="bg-background space-y-2 shadow flex flex-col p-3">
+              <p className="font-medium text-[2rem]">{totalAddOns?.data ? totalAddOns.data.total : <FaSpinner className="animate-spin" />}</p>
+              <p className="font-medium text-gray-400 text-sm whitespace-nowrap">Total Pembelian Add Ons</p>
+            </div>
+          </>
+        )}
       </div>
       <div className="flex flex-col gap-3 mb-4">
         <div className="bg-background p-2 rounded shadow flex-1">

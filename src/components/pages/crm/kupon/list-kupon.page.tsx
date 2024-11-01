@@ -38,6 +38,7 @@ function ListCouponPage() {
         page: parseInt(page),
         page_size: limit,
         kupon: +couponId,
+        with: "member",
       });
     },
   });

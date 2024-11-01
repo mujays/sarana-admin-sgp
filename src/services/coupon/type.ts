@@ -1,3 +1,5 @@
+import { UserType } from "../user/types";
+
 export type CouponType = {
   id: number;
   nama: string;
@@ -22,6 +24,7 @@ export type CouponListType = {
   transactionable_id: string;
   expired_at: string;
   used_at: string;
+  member?: UserType;
   created_at: Date;
   updated_at: Date;
 };

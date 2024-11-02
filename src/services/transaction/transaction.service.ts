@@ -15,12 +15,13 @@ const TransactionService = {
     });
     return response.data;
   },
-  getCountNetPayment: async () => {
+  getCountNetPayment: async ({ trans }: { trans: string }) => {
     const response = await axiosConfigFinance.get<ResponseMockupPaginateDto<{ total: number }>>(`/transaction`, {
       params: {
         status: "berhasil",
         sum_only: true,
         sum: "net_payment",
+        trans,
       },
     });
     return response.data;
@@ -35,24 +36,36 @@ const TransactionService = {
     });
     return response.data;
   },
-  getChartPayment: async () => {
+  getCountAddOns: async () => {
+    const response = await axiosConfigFinance.get<ResponseMockupPaginateDto<{ total: number }>>(`/transaction`, {
+      params: {
+        status: "berhasil",
+        total_only: true,
+        trans: "addOns",
+      },
+    });
+    return response.data;
+  },
+  getChartPayment: async ({ trans }: { trans: string }) => {
     const response = await axiosConfigFinance.get<ResponseMockupPaginateDto<{ month: string[]; value: number[] }>>(`/transaction`, {
       params: {
         status: "berhasil",
         sum: "net_payment",
         chart_sum: true,
         year: new Date().getFullYear(),
+        trans,
       },
     });
     return response.data;
   },
-  getChartCountTransaction: async () => {
+  getChartCountTransaction: async ({ trans }: { trans: string }) => {
     const response = await axiosConfigFinance.get<ResponseMockupPaginateDto<{ month: string[]; value: number[] }>>(`/transaction`, {
       params: {
         status: "berhasil",
         sum: "net_payment",
         chart_count: true,
         year: new Date().getFullYear(),
+        trans,
       },
     });
     return response.data;

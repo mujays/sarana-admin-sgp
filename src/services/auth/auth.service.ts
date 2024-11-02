@@ -4,6 +4,7 @@ import { ResponseMockupDto } from "@/types/mockup.type";
 import { UserType } from "../user/types";
 import axiosConfigProgram from "@/configs/axios.program";
 import axiosConfigFinance from "@/configs/axios.keuangan";
+import axiosConfigCrm from "@/configs/axios.crm";
 
 const AuthService = {
   me: async (params: { with?: string }) => {
@@ -22,6 +23,10 @@ const AuthService = {
   },
   loginFinance: async (payload: any) => {
     const response = await axiosConfigFinance.post<ResponseMockupDto<LoginResponseDto>>("/login", payload);
+    return response.data;
+  },
+  loginCRM: async (payload: any) => {
+    const response = await axiosConfigCrm.post<ResponseMockupDto<LoginResponseDto>>("/login", payload);
     return response.data;
   },
 };

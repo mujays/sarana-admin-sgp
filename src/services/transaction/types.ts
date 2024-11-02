@@ -1,3 +1,4 @@
+import { AddOnsType } from "../addons/type.";
 import { ProgramType } from "../program/types";
 import { UserType } from "../user/types";
 
@@ -16,6 +17,7 @@ export type TransactionType = {
   created_at: Date;
   updated_at: Date;
   program?: ProgramType;
+  addons?: AddOnsType;
   member?: UserType;
 };
 
@@ -63,6 +65,7 @@ export type RequestParamsGetTransactionDto = {
   from?: string;
   to?: string;
   status?: string;
+  trans?: string;
 };
 export type RequestParamsGetTransactionDetailDto = {
   with?: string;

@@ -46,7 +46,7 @@ function useAddOns({ currentPage }: { currentPage: number }) {
         return (
           <ModalConfirmAsync
             title="Publish"
-            description={`Program akan di ${row.original.is_publish ? "unpublish" : "publish"}, apakah yakin?`}
+            description={`Add Ons akan di ${row.original.is_publish ? "unpublish" : "publish"}, apakah yakin?`}
             onConfirm={async () => {
               try {
                 const res = await AddOnsService.togglePublish(row.original.id, {

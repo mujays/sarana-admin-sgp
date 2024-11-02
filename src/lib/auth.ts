@@ -102,3 +102,32 @@ export async function updateSessionKeuangan() {
   const parsed = await decrypt(session);
   login(parsed);
 }
+
+// CRM AUTH
+export async function loginCRM(data: any) {
+  const session = await encrypt({
+    data,
+  });
+
+  Cookies.set("session_crm", session, {
+    expires: process.env.NODE_ENV === "development" ? 7 : 1,
+  });
+}
+
+export async function logoutCRM() {
+  Cookies.remove("session_crm");
+}
+
+export async function getSessionCRM() {
+  const session = Cookies.get("session_crm");
+  if (!session) return null;
+  return await decrypt(session);
+}
+
+export async function updateSessionCRM() {
+  const session = Cookies.get("session_crm");
+  if (!session) return;
+
+  const parsed = await decrypt(session);
+  login(parsed);
+}

@@ -1,11 +1,12 @@
 "use client";
-
 import BodyContent from "@/components/shared/layout/body-content";
 import { formatCurrency } from "@/lib/utils";
 import TransactionService from "@/services/transaction/transaction.service";
 import { useQuery } from "@tanstack/react-query";
+import { Tabs } from "antd";
 import { ApexOptions } from "apexcharts";
 import dynamic from "next/dynamic";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { FaSpinner } from "react-icons/fa6";
 const Chart = dynamic(() => import("react-apexcharts"), {
   ssr: false,
@@ -17,6 +18,11 @@ const Chart = dynamic(() => import("react-apexcharts"), {
 });
 
 function DashboardKeuangan() {
+  const searchParams = useSearchParams();
+  const type = searchParams.get("type") ?? "program";
+  const pathname = usePathname();
+  const { push } = useRouter();
+
   const { data: client } = useQuery({
     queryKey: ["clientProfile"],
     queryFn: async () => {
@@ -25,36 +31,45 @@ function DashboardKeuangan() {
   });
 
   const { data: totalTransaction } = useQuery({
-    queryKey: ["totalTransaction"],
+    queryKey: ["totalTransaction", type],
     queryFn: async () => {
-      return await TransactionService.getCountNetPayment();
+      return await TransactionService.getCountNetPayment({
+        trans: type,
+      });
     },
   });
 
   const { data: totalTematik } = useQuery({
-    queryKey: ["totalTematik"],
+    queryKey: ["totalTematik", type],
     queryFn: async () => {
       return await TransactionService.getCountTransaction("Tematik");
     },
   });
 
   const { data: totalLengkap } = useQuery({
-    queryKey: ["totalLengkap"],
+    queryKey: ["totalLengkap", type],
     queryFn: async () => {
       return await TransactionService.getCountTransaction("Lengkap");
     },
   });
 
-  const { data: chartPayment } = useQuery({
-    queryKey: ["chartPayment"],
+  const { data: totalAddOns } = useQuery({
+    queryKey: ["totalAddOns", type],
     queryFn: async () => {
-      return await TransactionService.getChartPayment();
+      return await TransactionService.getCountAddOns();
+    },
+  });
+
+  const { data: chartPayment } = useQuery({
+    queryKey: ["chartPayment", type],
+    queryFn: async () => {
+      return await TransactionService.getChartPayment({ trans: type });
     },
   });
   const { data: chartTransactionCount } = useQuery({
-    queryKey: ["chartTransactionCount"],
+    queryKey: ["chartTransactionCount", type],
     queryFn: async () => {
-      return await TransactionService.getChartCountTransaction();
+      return await TransactionService.getChartCountTransaction({ trans: type });
     },
   });
 
@@ -199,19 +214,50 @@ function DashboardKeuangan() {
 
   return (
     <BodyContent title={client?.data.nama || "..."}>
+      <Tabs
+        activeKey={type}
+        onChange={(key) => {
+          const params = new URLSearchParams(searchParams);
+          params.set("type", key);
+          params.delete("page");
+          push(`${pathname}?${params.toString()}`);
+        }}
+        items={[
+          {
+            label: "Program",
+            key: "program",
+          },
+          {
+            label: "Add Ons",
+            key: "addOns",
+          },
+        ]}
+      />
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 xl:grid-cols-4 gap-5 mb-5">
         <div className="bg-background space-y-2 shadow flex flex-col p-3">
           <p className="font-medium text-[2rem]">{totalTransaction?.data ? formatCurrency(totalTransaction.data.total) : <FaSpinner className="animate-spin" />}</p>
           <p className="font-medium text-sm text-gray-400">Pemasukan Bersih</p>
         </div>
-        <div className="bg-background space-y-2 shadow flex flex-col p-3">
-          <p className="font-medium text-[2rem]">{totalTematik?.data ? totalTematik.data.total : <FaSpinner className="animate-spin" />}</p>
-          <p className="font-medium text-gray-400 text-sm whitespace-nowrap">Pembelian Program Tematik</p>
-        </div>
-        <div className="bg-background space-y-2 shadow flex flex-col p-3">
-          <p className="font-medium text-[2rem]">{totalLengkap?.data ? totalLengkap.data.total : <FaSpinner className="animate-spin" />}</p>
-          <p className="font-medium text-gray-400 text-sm whitespace-nowrap">Pembelian Program Lengkap</p>
-        </div>
+        {type === "program" && (
+          <>
+            <div className="bg-background space-y-2 shadow flex flex-col p-3">
+              <p className="font-medium text-[2rem]">{totalTematik?.data ? totalTematik.data.total : <FaSpinner className="animate-spin" />}</p>
+              <p className="font-medium text-gray-400 text-sm whitespace-nowrap">Pembelian Program Tematik</p>
+            </div>
+            <div className="bg-background space-y-2 shadow flex flex-col p-3">
+              <p className="font-medium text-[2rem]">{totalLengkap?.data ? totalLengkap.data.total : <FaSpinner className="animate-spin" />}</p>
+              <p className="font-medium text-gray-400 text-sm whitespace-nowrap">Pembelian Program Lengkap</p>
+            </div>
+          </>
+        )}
+        {type === "addOns" && (
+          <>
+            <div className="bg-background space-y-2 shadow flex flex-col p-3">
+              <p className="font-medium text-[2rem]">{totalAddOns?.data ? totalAddOns.data.total : <FaSpinner className="animate-spin" />}</p>
+              <p className="font-medium text-gray-400 text-sm whitespace-nowrap">Total Pembelian Add Ons</p>
+            </div>
+          </>
+        )}
       </div>
       <div className="flex flex-col gap-3 mb-4">
         <div className="bg-background p-2 rounded shadow flex-1">

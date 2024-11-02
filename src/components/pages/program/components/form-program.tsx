@@ -1,6 +1,5 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 "use client";
-
 import { Button } from "@/components/shared/button";
 import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/shared/form";
 import { Input } from "@/components/shared/input";
@@ -8,7 +7,6 @@ import MultipleInput from "@/components/shared/multiple-input";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/shared/popover";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/shared/select";
 import { Skeleton } from "@/components/shared/skeleton";
-import { Textarea } from "@/components/shared/textarea";
 import { Calendar } from "@/components/shared/ui/calendar";
 import UploadPhoto from "@/components/shared/upload-photo";
 import errorResponse from "@/lib/error";
@@ -27,6 +25,7 @@ import { LuRefreshCw } from "react-icons/lu";
 import { toast } from "sonner";
 import { z } from "zod";
 import "moment/locale/id";
+import RichText from "@/components/shared/richtext/text-editor";
 
 function FormProgram() {
   const queryClient = useQueryClient();
@@ -189,7 +188,32 @@ function FormProgram() {
             </FormItem>
           )}
         />
-        <FormField
+
+        {form.watch("deskripsi") && programId && (
+          <div className="border rounded">
+            <RichText
+              onChange={(val) => {
+                form.setValue("deskripsi", val);
+              }}
+              value={form.getValues("deskripsi")}
+              error={!form.watch("deskripsi") ? form.formState.errors.deskripsi?.message : ""}
+            />
+          </div>
+        )}
+
+        {!programId ? (
+          <div className="border rounded">
+            <RichText
+              onChange={(val) => {
+                form.setValue("deskripsi", val);
+              }}
+              value={""}
+              error={!form.watch("deskripsi") ? form.formState.errors.deskripsi?.message : ""}
+            />
+          </div>
+        ) : null}
+
+        {/* <FormField
           control={form.control}
           name="deskripsi"
           render={({ field }) => (
@@ -210,7 +234,7 @@ function FormProgram() {
               <FormMessage />
             </FormItem>
           )}
-        />
+        /> */}
         {programId && form.watch("tipe") && (
           <FormField
             control={form.control}

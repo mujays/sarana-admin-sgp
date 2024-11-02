@@ -30,6 +30,7 @@ function ListModule() {
         page: +page,
         page_size: 5,
         program: +programId,
+        addons: false,
       });
     },
   });

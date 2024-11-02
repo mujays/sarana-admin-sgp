@@ -1,5 +1,6 @@
 import { StatusModule, SystemModule } from "@/configs/enums";
 import { ProgramType } from "../program/types";
+import { AddOnsType } from "../addons/type.";
 
 export type ModuleType = {
   id: number;
@@ -16,6 +17,7 @@ export type ModuleType = {
   updated_at: Date;
   program?: ProgramType;
   materi?: MateriType[];
+  addons?: AddOnsType;
 };
 
 export type MateriType = {

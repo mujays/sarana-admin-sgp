@@ -8,7 +8,7 @@ import { AddOnsType } from "@/services/addons/type.";
 import ModuleService from "@/services/module/module.service";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Input, Select } from "antd";
+import { Input, Select, Tag } from "antd";
 import { Loader2Icon } from "lucide-react";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
@@ -42,13 +42,15 @@ function FormAddOns({ addOns }: Props) {
         page: +page,
         page_size: 10,
         program: +programId,
-        addons: true,
+        addons: false,
+        with: "addons",
       });
     },
     select(data) {
       return data.data.map((mod) => ({
         label: mod.nama,
         value: mod.id,
+        addOns: mod.addons,
       }));
     },
   });
@@ -158,13 +160,13 @@ function FormAddOns({ addOns }: Props) {
               <FormControl>
                 <Select
                   className="w-full"
+                  placeholder="Pilih Status"
                   value={form.watch("status")}
                   options={[
                     { label: "Draft", value: "Draft" },
                     { label: "Aktif", value: "Aktif" },
                     { label: "Inactive", value: "Inactive" },
                   ]}
-                  placeholder="Pilih Status"
                   showSearch
                   optionFilterProp="label"
                   onChange={(val) => {
@@ -191,6 +193,13 @@ function FormAddOns({ addOns }: Props) {
                   options={module}
                   placeholder="Pilih Modul"
                   showSearch
+                  optionRender={(opt) => {
+                    return (
+                      <div>
+                        {opt.label} {opt?.data?.addOns?.nama ? <Tag color="green">{opt.data.addOns?.nama}</Tag> : null}
+                      </div>
+                    );
+                  }}
                   value={form.watch("module")}
                   optionFilterProp="label"
                   onChange={(val) => {

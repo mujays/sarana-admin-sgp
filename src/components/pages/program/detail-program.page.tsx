@@ -242,7 +242,7 @@ function DetailData({ program }: DetailProps) {
           </div>
           <div>
             <p className="font-bold">Deskripsi</p>
-            <p>{program.deskripsi}</p>
+            <div dangerouslySetInnerHTML={{ __html: program.deskripsi as string }} />
           </div>
           <div>
             <p className="font-bold">Goals</p>

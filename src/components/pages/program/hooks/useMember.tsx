@@ -23,7 +23,11 @@ function useMember({ currentPage }: { currentPage: number }) {
       accessorKey: "name",
       header: "Nama",
       cell: ({ row }) => {
-        return <span className="whitespace-nowrap capitalize">{row.original.name}</span>;
+        return (
+          <span className="whitespace-nowrap capitalize">
+            {row.original.name}
+          </span>
+        );
       },
     },
     {
@@ -34,10 +38,21 @@ function useMember({ currentPage }: { currentPage: number }) {
       },
     },
     {
+      accessorKey: "noHp",
+      header: "Nomor HP",
+      cell: ({ row }) => {
+        return <span className="whitespace-nowrap">{row.original.phone}</span>;
+      },
+    },
+    {
       accessorKey: "state",
       header: "Status",
       cell: ({ row }) => {
-        return <CheckComponents value={row.original.status.toLocaleLowerCase() === "aktif"} />;
+        return (
+          <CheckComponents
+            value={row.original.status.toLocaleLowerCase() === "aktif"}
+          />
+        );
       },
     },
     {
@@ -46,7 +61,10 @@ function useMember({ currentPage }: { currentPage: number }) {
       cell: ({ row }) => {
         return (
           <Button asChild size="sm" variant="violet">
-            <Link href={`/program/list/${programId}/members/${row.original.id}`} className="cursor-pointer text-white p-2 rounded-lg">
+            <Link
+              href={`/program/list/${programId}/members/${row.original.id}`}
+              className="cursor-pointer text-white p-2 rounded-lg"
+            >
               <FaEye className="w-5 h-5" />
             </Link>
           </Button>

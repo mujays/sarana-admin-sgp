@@ -35,7 +35,10 @@ function RolesPage() {
     },
   });
 
-  const { roleHeader } = useRoles({ currentPage: (((roles?.meta.current_page as number) - 1) * PAGE_SIZE) as number });
+  const { roleHeader } = useRoles({
+    currentPage: (((roles?.meta.current_page as number) - 1) *
+      PAGE_SIZE) as number,
+  });
 
   const handlePageChange = (page: number) => {
     const params = new URLSearchParams(searchParams);
@@ -77,10 +80,24 @@ function RolesPage() {
           </div>
         ) : (
           <>
-            <DataTable refetch={refetch} isError={isError} isFetching={isFetching} isLoading={isLoading} columns={roleHeader} data={roles?.data} />
+            <DataTable
+              refetch={refetch}
+              isError={isError}
+              isFetching={isFetching}
+              isLoading={isLoading}
+              columns={roleHeader}
+              data={roles?.data}
+            />
             {roles?.data && (
               <div className="mt-5">
-                <Paginate currentPage={parseInt(page)} handlePageChange={handlePageChange} totalPages={Math.ceil(roles!.meta.total / roles!.meta!.per_page || 0)} visiblePage={3} />
+                <Paginate
+                  currentPage={parseInt(page)}
+                  handlePageChange={handlePageChange}
+                  totalPages={Math.ceil(
+                    roles!.meta.total / roles!.meta!.per_page || 0
+                  )}
+                  visiblePage={3}
+                />
               </div>
             )}
           </>

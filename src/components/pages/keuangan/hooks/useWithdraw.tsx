@@ -23,35 +23,57 @@ function useWithdraw({ currentPage }: { currentPage: number }) {
       accessorKey: "status",
       header: "Status",
       cell: ({ row }) => {
-        return <span className="whitespace-nowrap capitalize">{row.original.status}</span>;
+        return (
+          <span className="whitespace-nowrap capitalize">
+            {row.original.status}
+          </span>
+        );
       },
     },
     {
       accessorKey: "name",
       header: "Nama",
       cell: ({ row }) => {
-        return <span className="whitespace-nowrap capitalize">{row.original.by}</span>;
+        return (
+          <span className="whitespace-nowrap capitalize">
+            {row.original.by}
+          </span>
+        );
       },
     },
     {
       accessorKey: "price",
       header: "Harga",
       cell: ({ row }) => {
-        return <span className="whitespace-nowrap">{formatCurrency(row.original.jumlah)}</span>;
+        return (
+          <span className="whitespace-nowrap">
+            {formatCurrency(row.original.jumlah)}
+          </span>
+        );
       },
     },
     {
       accessorKey: "trf",
       header: "Waktu Transfer",
       cell: ({ row }) => {
-        return <span className="whitespace-nowrap">{moment(row.original.transfer_at).format("LLLL")}</span>;
+        return (
+          <span className="whitespace-nowrap">
+            {row.original.transfer_at
+              ? moment(row.original.transfer_at).format("LLLL")
+              : "-"}
+          </span>
+        );
       },
     },
     {
       accessorKey: "fee",
       header: "Biaya Penarikan",
       cell: ({ row }) => {
-        return <span className="whitespace-nowrap">{formatCurrency(row.original.biaya_penarikan)}</span>;
+        return (
+          <span className="whitespace-nowrap">
+            {formatCurrency(row.original.biaya_penarikan)}
+          </span>
+        );
       },
     },
     {

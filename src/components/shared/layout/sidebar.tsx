@@ -86,14 +86,21 @@ function Sidebar() {
         },
       };
 
-  if (getLastPath(pathname) === "classroom") return null;
+  if (
+    getLastPath(pathname) === "classroom" ||
+    getLastPath(pathname) === "add-template"
+  )
+    return null;
 
   return (
     <>
       <nav
-        className={cn("transition-all duration-500 opacity-0 bg-black/30 fixed inset-0 invisible z-10 top-0", {
-          "visible opacity-100": open && isTabletMid,
-        })}
+        className={cn(
+          "transition-all duration-500 opacity-0 bg-black/30 fixed inset-0 invisible z-10 top-0",
+          {
+            "visible opacity-100": open && isTabletMid,
+          }
+        )}
         onClick={() => setOpen(false)}
       />
       <motion.nav
@@ -103,20 +110,35 @@ function Sidebar() {
         className="text-gray bg-background shadow-xl z-[60] max-w-[18rem] w-[18rem] min-w-[18rem] md:sticky md:top-0 fixed h-screen flex flex-col"
       >
         <div
-          className={cn("absolute cursor-pointer opacity-100 visible -right-[300px] top-3 transition-all duration-1000", {
-            "opacity-0 duration-0 invisible -right-0": open,
-            invisible: !isTabletMid,
-          })}
+          className={cn(
+            "absolute cursor-pointer opacity-100 visible -right-[300px] top-3 transition-all duration-1000",
+            {
+              "opacity-0 duration-0 invisible -right-0": open,
+              invisible: !isTabletMid,
+            }
+          )}
           onClick={() => setOpen(!open)}
         >
           <RxHamburgerMenu className="w-7 h-7" />
         </div>
-        <div className="text-2xl font-bold h-24 flex flex-col justify-center items-center">{renderTile(pathname)}</div>
+        <div className="text-2xl font-bold h-24 flex flex-col justify-center items-center">
+          {renderTile(pathname)}
+        </div>
 
         <div className="grow flex flex-col scrollbar-thumb-rounded-full scrollbar-thin scrollbar-track-rounded-full scrollbar-thumb-slate-700 scrollbar-track-slate-300 h-32 overflow-y-auto">
           <div className="grow flex flex-col gap-2">
             {getMenus(pathname).map((menu, i) => {
-              return <NavLink key={menu.path} menu={menu} isActive={i == 0 ? pathname === menu.path : pathname.startsWith(menu.path)} />;
+              return (
+                <NavLink
+                  key={menu.path}
+                  menu={menu}
+                  isActive={
+                    i == 0
+                      ? pathname === menu.path
+                      : pathname.startsWith(menu.path)
+                  }
+                />
+              );
             })}
           </div>
           <div className="py-10 sticky bg-background bottom-0 border-t">
@@ -149,7 +171,17 @@ function Sidebar() {
   );
 }
 
-const NavLink = ({ menu, isActive, isPortal = false, isChild = false }: { menu: MenuType; isActive: boolean; isPortal?: boolean; isChild?: boolean }) => {
+const NavLink = ({
+  menu,
+  isActive,
+  isPortal = false,
+  isChild = false,
+}: {
+  menu: MenuType;
+  isActive: boolean;
+  isPortal?: boolean;
+  isChild?: boolean;
+}) => {
   const [subMenuOpen, setSubMenuOpen] = useState(false);
   const pathname = usePathname();
 
@@ -157,9 +189,12 @@ const NavLink = ({ menu, isActive, isPortal = false, isChild = false }: { menu: 
     <>
       <Link
         href={menu.children ? "" : menu.path}
-        className={cn("relative text-text flex justify-between pl-8 pr-4 items-center gap-4 py-4 hover:bg-primary hover:text-primary-foreground transition-colors", {
-          "bg-primary text-primary-foreground": isPortal,
-        })}
+        className={cn(
+          "relative text-text flex justify-between pl-8 pr-4 items-center gap-4 py-4 hover:bg-primary hover:text-primary-foreground transition-colors",
+          {
+            "bg-primary text-primary-foreground": isPortal,
+          }
+        )}
         key={menu.path}
         onClick={() => {
           if (menu.children) {
@@ -179,7 +214,9 @@ const NavLink = ({ menu, isActive, isPortal = false, isChild = false }: { menu: 
             })}
           />
         )}
-        {isActive && <div className="absolute rounded-r-sm left-0 top-0 bottom-0 w-1 bg-primary" />}
+        {isActive && (
+          <div className="absolute rounded-r-sm left-0 top-0 bottom-0 w-1 bg-primary" />
+        )}
       </Link>
       {menu.children && (
         <motion.div
@@ -195,7 +232,16 @@ const NavLink = ({ menu, isActive, isPortal = false, isChild = false }: { menu: 
           className={cn("transition-all overflow-hidden ml-6 border-l-2 h-0")}
         >
           {menu.children.map((child, i) => (
-            <NavLink key={child.path} menu={child} isActive={i === 0 ? pathname === child.path : pathname.startsWith(child.path)} isChild />
+            <NavLink
+              key={child.path}
+              menu={child}
+              isActive={
+                i === 0
+                  ? pathname === child.path
+                  : pathname.startsWith(child.path)
+              }
+              isChild
+            />
           ))}
         </motion.div>
       )}

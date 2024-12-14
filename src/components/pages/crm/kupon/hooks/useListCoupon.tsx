@@ -8,7 +8,7 @@ import { DeleteCoupon } from "../components/delete-coupon";
 import { EditCoupon } from "../components/edit-coupon";
 import { TicketIcon } from "lucide-react";
 import { Button, Tag } from "antd";
-import { useParams, useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import ModalConfirmAsync from "@/components/shared/modal-confirm-async";
 import CouponService from "@/services/coupon/coupon.service";
 import { toast } from "sonner";
@@ -19,9 +19,6 @@ import CheckPublish from "@/components/shared/check-publish";
 function useListCoupon({ currentPage }: { currentPage: number }) {
   const router = useRouter();
   const queryClient = useQueryClient();
-  const searchParams = useSearchParams();
-  const { couponId } = useParams();
-  const page = searchParams.get("page") ?? "1";
 
   const tableHeader: ColumnDef<CouponType>[] = [
     {
@@ -37,21 +34,33 @@ function useListCoupon({ currentPage }: { currentPage: number }) {
       accessorKey: "nama",
       header: "Nama",
       cell: ({ row }) => {
-        return <span className="whitespace-nowrap capitalize">{row.original.nama}</span>;
+        return (
+          <span className="whitespace-nowrap capitalize">
+            {row.original.nama}
+          </span>
+        );
       },
     },
     {
       accessorKey: "max_use",
       header: "Batas Pemakaian",
       cell: ({ row }) => {
-        return <span className="whitespace-nowrap capitalize">{row.original.max_use}</span>;
+        return (
+          <span className="whitespace-nowrap capitalize">
+            {row.original.max_use}
+          </span>
+        );
       },
     },
     {
       accessorKey: "status",
       header: "Status",
       cell: ({ row }) => {
-        return <span className="whitespace-nowrap capitalize">{row.original.status}</span>;
+        return (
+          <span className="whitespace-nowrap capitalize">
+            {row.original.status}
+          </span>
+        );
       },
     },
     {
@@ -60,7 +69,10 @@ function useListCoupon({ currentPage }: { currentPage: number }) {
       cell: ({ row }) => {
         return (
           <span className="whitespace-nowrap capitalize">
-            {row.original.status.toUpperCase() === StatusCoupon.NOMINAL.toUpperCase() ? formatCurrency(row.original.nominal) : `${row.original.nominal * 100}%`}
+            {row.original.status.toUpperCase() ===
+            StatusCoupon.NOMINAL.toUpperCase()
+              ? formatCurrency(row.original.nominal)
+              : `${row.original.nominal * 100}%`}
           </span>
         );
       },
@@ -69,14 +81,26 @@ function useListCoupon({ currentPage }: { currentPage: number }) {
       accessorKey: "tipe",
       header: "Tipe",
       cell: ({ row }) => {
-        return <span className="whitespace-nowrap capitalize">{row.original.tipe}</span>;
+        return (
+          <span className="whitespace-nowrap capitalize">
+            {row.original.tipe}
+          </span>
+        );
       },
     },
     {
       accessorKey: "is_first",
       header: "Untuk Pengguna Baru",
       cell: ({ row }) => {
-        return <span className="whitespace-nowrap capitalize">{row.original.is_for_first ? <Tag color="green">Ya</Tag> : <Tag color="red">Tidak</Tag>}</span>;
+        return (
+          <span className="whitespace-nowrap capitalize">
+            {row.original.is_for_first ? (
+              <Tag color="green">Ya</Tag>
+            ) : (
+              <Tag color="red">Tidak</Tag>
+            )}
+          </span>
+        );
       },
     },
     {
@@ -86,14 +110,20 @@ function useListCoupon({ currentPage }: { currentPage: number }) {
         return (
           <ModalConfirmAsync
             title="Publish"
-            description={`Kupon akan di ${row.original.is_public ? "unpublish" : "publish"}, apakah yakin?`}
+            description={`Kupon akan di ${
+              row.original.is_public ? "unpublish" : "publish"
+            }, apakah yakin?`}
             onConfirm={async () => {
               try {
                 const res = await CouponService.togglePublish(row.original.id, {
                   is_public: !row.original.is_public,
                 });
                 if (res.success) {
-                  toast.success(`Berhasil di ${row.original.is_public ? "unpublish" : "publish"}`);
+                  toast.success(
+                    `Berhasil di ${
+                      row.original.is_public ? "unpublish" : "publish"
+                    }`
+                  );
                   await queryClient.refetchQueries();
                 }
               } catch (error: any) {
@@ -117,7 +147,9 @@ function useListCoupon({ currentPage }: { currentPage: number }) {
               className="w-full px-3 text-blue-500"
               icon={<TicketIcon className="w-4 h-4 text-blue-500" />}
               type="text"
-              onClick={() => router.push(`/crm/kupon/${row.original.id}/list-kupon`)}
+              onClick={() =>
+                router.push(`/crm/kupon/${row.original.id}/list-kupon`)
+              }
             ></Button>
             <EditCoupon couponId={row.original.id} />
             <DeleteCoupon couponId={row.original.id} />

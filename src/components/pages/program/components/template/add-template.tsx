@@ -11,6 +11,7 @@ import CertificateBuilder from "./certificate-builder";
 function AddTemplate() {
   const [image, setImage] = useState("");
   const [loading, setLoading] = useState(false);
+
   const uploadProcess = async (e: ChangeEvent<HTMLInputElement>) => {
     try {
       setLoading(true);
@@ -35,6 +36,7 @@ function AddTemplate() {
       setLoading(false);
     }
   };
+
   return loading ? (
     <div className="py-20 flex justify-center">
       <Loader2Icon className="animate-spin w-20 h-20 text-blue-500" />

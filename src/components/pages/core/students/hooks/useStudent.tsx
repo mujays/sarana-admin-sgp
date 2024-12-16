@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { useQueryClient } from "@tanstack/react-query";
 import errorResponse from "@/lib/error";
 import CheckComponents from "@/components/shared/check-component";
+import { Button } from "antd";
 
 function useStudent({ currentPage }: { currentPage: number }) {
   const queryClient = useQueryClient();
@@ -39,21 +40,33 @@ function useStudent({ currentPage }: { currentPage: number }) {
         return (
           <ModalConfirmAsync
             title="Publish"
-            description={`Guru akan di ${row.original.status.toLowerCase() === "aktif" ? "nonaktifkan" : "aktifkan"}, apakah yakin?`}
+            description={`Guru akan di ${
+              row.original.status.toLowerCase() === "aktif"
+                ? "nonaktifkan"
+                : "aktifkan"
+            }, apakah yakin?`}
             onConfirm={async () => {
               try {
                 if (row.original.status.toLocaleLowerCase() === "nonaktif") {
-                  const res = await UserService.updateStatusMember(row.original.id, "aktif");
+                  const res = await UserService.updateStatusMember(
+                    row.original.id,
+                    "aktif"
+                  );
                   if (res.success) {
                     toast.success(`Berhasil di aktifkan`);
                   }
                 } else {
-                  const res = await UserService.updateStatusMember(row.original.id, "nonaktif");
+                  const res = await UserService.updateStatusMember(
+                    row.original.id,
+                    "nonaktif"
+                  );
                   if (res.success) {
                     toast.success(`Berhasil di nonaktifkan`);
                   }
                 }
-                await queryClient.invalidateQueries({ queryKey: ["member", row.original.id] });
+                await queryClient.invalidateQueries({
+                  queryKey: ["member", row.original.id],
+                });
                 await queryClient.invalidateQueries({ queryKey: ["members"] });
               } catch (error: any) {
                 errorResponse(error);
@@ -61,17 +74,40 @@ function useStudent({ currentPage }: { currentPage: number }) {
             }}
           >
             <div className="cursor-pointer">
-              <CheckComponents value={row.original.status.toLocaleLowerCase() === "aktif"} />
+              <CheckComponents
+                value={row.original.status.toLocaleLowerCase() === "aktif"}
+              />
             </div>
           </ModalConfirmAsync>
         );
       },
     },
     {
-      accessorKey: "account",
-      header: "Akun Google",
+      accessorKey: "reset",
+      header: "Reset Password",
       cell: ({ row }) => {
-        return <span className="whitespace-nowrap">{row.original.google_id || "-"}</span>;
+        return (
+          <ModalConfirmAsync
+            title="Reset Password"
+            description={`Password akan direset, apakah yakin?`}
+            onConfirm={async () => {
+              try {
+                const res = await UserService.resetPassword(row.original.id);
+                if (res.success) {
+                  toast.success(`Password berhasil di reset`);
+                }
+                await queryClient.invalidateQueries({
+                  queryKey: ["member", row.original.id],
+                });
+                await queryClient.invalidateQueries({ queryKey: ["members"] });
+              } catch (error: any) {
+                errorResponse(error);
+              }
+            }}
+          >
+            <Button type="primary">Reset</Button>
+          </ModalConfirmAsync>
+        );
       },
     },
   ];

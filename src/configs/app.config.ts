@@ -52,4 +52,8 @@ export const TOPBAR_PROGRAM = [
     path: "/assignment",
     name: "Tugas",
   },
+  {
+    path: "/template-sertifikat",
+    name: "Template Sertifikat",
+  },
 ];

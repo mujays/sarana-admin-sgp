@@ -2,7 +2,12 @@ import { FaTicket, FaUserGear, FaUsersGear } from "react-icons/fa6";
 import { MdStickyNote2 } from "react-icons/md";
 import { FaHome, FaUserCircle, FaUserFriends } from "react-icons/fa";
 import { PATHNAME_APP } from "./route";
-import { BanknoteIcon, HandCoinsIcon, SettingsIcon } from "lucide-react";
+import {
+  BanknoteIcon,
+  HandCoinsIcon,
+  MedalIcon,
+  SettingsIcon,
+} from "lucide-react";
 
 export type MenuType = {
   path: string;
@@ -64,6 +69,11 @@ export const getMenus = (pathName: string): MenuType[] => {
         path: "/program/list",
         name: "Program",
         icon: <MdStickyNote2 size={24} />,
+      },
+      {
+        path: "/program/sertifikat",
+        name: "Sertifikat",
+        icon: <MedalIcon size={24} />,
       },
     ];
   }

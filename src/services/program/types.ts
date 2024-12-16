@@ -1,3 +1,4 @@
+import { TemplateCertificateType } from "../certificate/type";
 import { ModuleType } from "../module/types";
 import { TeacherType, UserType } from "../user/types";
 
@@ -23,6 +24,7 @@ export type ProgramType = {
   guru_count?: number;
   member_count?: number;
   guru?: TeacherType[];
+  template_active?: TemplateCertificateType;
   meta: {
     id: number;
     name: string;

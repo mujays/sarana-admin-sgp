@@ -4,13 +4,29 @@ import {
 } from "@/types/mockup.type";
 
 import axiosConfigProgram from "@/configs/axios.program";
-import { RequestBodyTemplateDto, TemplateCertificateType } from "./type";
+import {
+  CertificateType,
+  RequestBodyTemplateDto,
+  TemplateCertificateType,
+} from "./type";
 
 const CertificateService = {
   getAllTemplate: async (params: any) => {
     const response = await axiosConfigProgram.get<
       ResponseMockupPaginateDto<TemplateCertificateType[]>
     >("/template-sertifikat", { params });
+    return response.data;
+  },
+  getCertificate: async (params: any) => {
+    const response = await axiosConfigProgram.get<
+      ResponseMockupPaginateDto<CertificateType[]>
+    >("/sertifikat", { params });
+    return response.data;
+  },
+  updateCertificate: async (id: number, payload: any) => {
+    const response = await axiosConfigProgram.put<
+      ResponseMockupPaginateDto<CertificateType>
+    >(`/sertifikat/${id}`, payload);
     return response.data;
   },
   addTemplate: async (payload: RequestBodyTemplateDto) => {

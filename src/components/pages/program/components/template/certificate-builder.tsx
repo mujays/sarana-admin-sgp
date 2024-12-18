@@ -25,6 +25,7 @@ type TextElement = {
   fontSize: number;
   isBold: boolean;
   isItalic: boolean;
+  isCentered: boolean;
   color: string;
   fontFamily: string;
   isUnderline: boolean;
@@ -64,6 +65,7 @@ function CertificateBuilder({ imageUrl }: Props) {
         color: "#000000",
         isUnderline: false,
         fontFamily: "Arial",
+        isCentered: false,
       },
     ]);
   };
@@ -90,18 +92,29 @@ function CertificateBuilder({ imageUrl }: Props) {
             element.isItalic ? "italic" : ""
           } ${element.fontSize}px ${element.fontFamily}`;
           context.fillStyle = element.color;
+          const textWidth = context.measureText(element.text).width;
 
-          // Draw text
-          context.fillText(element.text, element.x, element.y);
+          const centeredX = canvas.width / 2 - textWidth / 2;
+
+          context.fillText(
+            element.text,
+            element.isCentered ? centeredX : element.x,
+            element.y
+          );
 
           // Draw underline if needed
           if (element.isUnderline) {
             context.strokeStyle = element.color;
             context.lineWidth = 2;
-            const textWidth = context.measureText(element.text).width;
             context.beginPath();
-            context.moveTo(element.x, element.y + 2);
-            context.lineTo(element.x + textWidth, element.y + 2);
+            context.moveTo(
+              element.isCentered ? centeredX : element.x,
+              element.y + 2
+            );
+            context.lineTo(
+              (element.isCentered ? centeredX : element.x) + textWidth,
+              element.y + 2
+            );
             context.stroke();
           }
         });
@@ -131,7 +144,7 @@ function CertificateBuilder({ imageUrl }: Props) {
   };
 
   const handleSubmit = async (val: any) => {
-    addTextElement(val);
+    addTextElement(val || "");
     form.resetFields();
   };
 
@@ -295,6 +308,23 @@ function CertificateBuilder({ imageUrl }: Props) {
                     >
                       <UnderlineIcon className={`w-4 h-4`} />
                     </div>
+                    <Button
+                      type={text.isCentered ? "primary" : "default"}
+                      onClick={() => {
+                        const newValue = textElements.map((textEl) => {
+                          if (selectedText === textEl.id) {
+                            return {
+                              ...textEl,
+                              isCentered: !textEl.isCentered,
+                            };
+                          }
+                          return textEl;
+                        });
+                        setTextElements(newValue);
+                      }}
+                    >
+                      Center
+                    </Button>
 
                     <Select
                       value={currentText?.fontFamily}
@@ -338,7 +368,7 @@ function CertificateBuilder({ imageUrl }: Props) {
                           if (selectedText === textEl.id) {
                             return {
                               ...textEl,
-                              text: textEl.text + "[NAMA_PROGRAM]",
+                              text: textEl?.text || "" + "[NAMA_PROGRAM]",
                             };
                           }
                           return textEl;
@@ -357,7 +387,7 @@ function CertificateBuilder({ imageUrl }: Props) {
                           if (selectedText === textEl.id) {
                             return {
                               ...textEl,
-                              text: textEl.text + "[NAMA_PESERTA]",
+                              text: textEl?.text || "" + "[NAMA_PESERTA]",
                             };
                           }
                           return textEl;
@@ -376,7 +406,7 @@ function CertificateBuilder({ imageUrl }: Props) {
                           if (selectedText === textEl.id) {
                             return {
                               ...textEl,
-                              text: textEl.text + "[NOMOR_SERTIFIKAT]",
+                              text: textEl?.text || "" + "[NOMOR_SERTIFIKAT]",
                             };
                           }
                           return textEl;
@@ -412,6 +442,7 @@ function CertificateBuilder({ imageUrl }: Props) {
                       Posisi Horizontal
                     </label>
                     <input
+                      disabled={text.isCentered}
                       type="range"
                       id={`nameX-${text.id}`}
                       min="0"

@@ -41,6 +41,12 @@ const CertificateService = {
     >(`/template-sertifikat/${id}`, payload);
     return response.data;
   },
+  getOneTemplate: async (id: number) => {
+    const response = await axiosConfigProgram.get<
+      ResponseMockupDto<TemplateCertificateType>
+    >(`/template-sertifikat/${id}`);
+    return response.data;
+  },
   delete: async (id: number) => {
     const response = await axiosConfigProgram.delete<
       ResponseMockupDto<TemplateCertificateType>

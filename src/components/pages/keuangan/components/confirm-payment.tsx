@@ -12,7 +12,7 @@ export function ConfirmPayment({
   status,
 }: {
   transactionId: number;
-  status: "berhasil" | "rejected";
+  status: "berhasil" | "gagal";
 }) {
   const queryClient = useQueryClient();
   const modal = useDisclosure();

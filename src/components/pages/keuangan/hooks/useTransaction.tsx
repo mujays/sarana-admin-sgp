@@ -146,7 +146,7 @@ function useTransaction({ currentPage }: { currentPage: number }) {
         return row.original.payment_method === "transfer_manual" ? (
           <div className="flex gap-2">
             <ConfirmPayment status="berhasil" transactionId={row.original.id} />
-            <ConfirmPayment status="rejected" transactionId={row.original.id} />
+            <ConfirmPayment status="gagal" transactionId={row.original.id} />
           </div>
         ) : (
           "-"

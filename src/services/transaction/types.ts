@@ -12,6 +12,7 @@ export type TransactionType = {
   buyer_payment: number;
   transaction_fee: number;
   net_payment: number;
+  bukti_transfer: null | string;
   payment_at: Date;
   payment_method: string;
   created_at: Date;

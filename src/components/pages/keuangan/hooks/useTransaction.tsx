@@ -143,7 +143,8 @@ function useTransaction({ currentPage }: { currentPage: number }) {
       accessorKey: "action",
       header: "Konfirmasi",
       cell: ({ row }) => {
-        return row.original.payment_method === "transfer_manual" ? (
+        return row.original.payment_method === "transfer_manual" &&
+          row.original.status === "pending" ? (
           <div className="flex gap-2">
             <ConfirmPayment status="berhasil" transactionId={row.original.id} />
             <ConfirmPayment status="gagal" transactionId={row.original.id} />

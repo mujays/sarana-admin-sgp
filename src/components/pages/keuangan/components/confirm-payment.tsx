@@ -18,7 +18,7 @@ export function ConfirmPayment({
   const modal = useDisclosure();
   const [isLoading, setIsLoading] = React.useState(false);
 
-  async function handleDelete() {
+  async function handleConfirm() {
     try {
       setIsLoading(true);
       const res = await TransactionService.updateStatus(transactionId, {
@@ -64,7 +64,7 @@ export function ConfirmPayment({
           loading: isLoading,
         }}
         confirmLoading={isLoading}
-        onOk={handleDelete}
+        onOk={handleConfirm}
       >
         <Typography.Text>
           Apakah yakin ingin {status === "berhasil" ? "konfirmasi" : "menolak"}{" "}

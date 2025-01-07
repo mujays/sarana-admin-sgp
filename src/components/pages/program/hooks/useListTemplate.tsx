@@ -4,10 +4,14 @@ import "moment/locale/id";
 import { DeleteTemplate } from "../components/template/delete-template";
 import { TemplateCertificateType } from "@/services/certificate/type";
 import Image from "next/image";
-import { Badge, Tag } from "antd";
+import { Badge, Button, Tag } from "antd";
 import { ToggleTemplateStatus } from "../components/template/toggle-status";
+import { usePathname, useRouter } from "next/navigation";
+import { PencilIcon } from "lucide-react";
 
 function useListTemplate({ currentPage }: { currentPage: number }) {
+  const router = useRouter();
+  const pathname = usePathname();
   const tableHeader: ColumnDef<TemplateCertificateType>[] = [
     {
       accessorKey: "no",
@@ -73,6 +77,12 @@ function useListTemplate({ currentPage }: { currentPage: number }) {
               templateId={row.original.id}
             />
             <DeleteTemplate templateId={row.original.id} />
+            <Button
+              className="w-full px-3 text-yellow-500"
+              icon={<PencilIcon className="w-4 h-4 text-yellow-500" />}
+              type="text"
+              onClick={() => router.push(pathname + "/" + row.original.id)}
+            ></Button>
           </div>
         );
       },

@@ -1,6 +1,7 @@
 import errorResponse from "@/lib/error";
 import { cn, generateRandomAlphaNumeric } from "@/lib/utils";
 import CertificateService from "@/services/certificate/certificate.service";
+import { TemplateCertificateType } from "@/services/certificate/type";
 import { Button, Form, Input, Select, Switch } from "antd";
 import { AxiosError } from "axios";
 import {
@@ -33,9 +34,10 @@ type TextElement = {
 
 type Props = {
   imageUrl: string;
+  template?: TemplateCertificateType | null;
 };
 
-function CertificateBuilder({ imageUrl }: Props) {
+function CertificateBuilder({ imageUrl, template }: Props) {
   const [generatedImage, setGeneratedImage] = useState("");
   const [selectedText, setSelectedText] = useState("");
   const [loading, setLoading] = useState(false);
@@ -151,20 +153,37 @@ function CertificateBuilder({ imageUrl }: Props) {
   const submitTemplate = async () => {
     try {
       setLoading(true);
-      await CertificateService.addTemplate({
-        content: JSON.stringify(textElements),
-        program_id: +programId,
-        is_barcode: withQR,
-        cover: imageUrl,
-        position_barcode: withQR
-          ? JSON.stringify({
-              x: qrPositionX,
-              y: qrPositionY,
-            })
-          : null,
-      });
+      if (!template) {
+        await CertificateService.addTemplate({
+          content: JSON.stringify(textElements),
+          program_id: +programId,
+          is_barcode: withQR,
+          cover: imageUrl,
+          position_barcode: withQR
+            ? JSON.stringify({
+                x: qrPositionX,
+                y: qrPositionY,
+              })
+            : null,
+        });
 
-      toast.success("Template Berhasil Dibuat!");
+        toast.success("Template Berhasil Dibuat!");
+      } else {
+        await CertificateService.updateTemplate(template.id, {
+          content: JSON.stringify(textElements),
+          program_id: +programId,
+          is_barcode: withQR,
+          cover: imageUrl,
+          position_barcode: withQR
+            ? JSON.stringify({
+                x: qrPositionX,
+                y: qrPositionY,
+              })
+            : null,
+        });
+
+        toast.success("Template Berhasil Diubah!");
+      }
       router.replace(`/program/list/${programId}/template-sertifikat`);
     } catch (error) {
       errorResponse(error as AxiosError);
@@ -176,6 +195,15 @@ function CertificateBuilder({ imageUrl }: Props) {
   useEffect(() => {
     generateCertificate();
   }, [textElements, imageUrl, withQR, qrPositionX, qrPositionY]);
+
+  useEffect(() => {
+    if (template) {
+      setTextElements(JSON.parse(template.content));
+      setWithQR(Boolean(template.is_barcode));
+      setQrPositionX(JSON.parse(template?.position_barcode || "").x);
+      setQrPositionY(JSON.parse(template?.position_barcode || "").y);
+    }
+  }, [template]);
 
   return (
     <div className="w-[90%] mb-3 space-y-3 md:w-[80%] p-4 bg-white mx-auto mt-10 rounded-lg border">
@@ -556,7 +584,7 @@ function CertificateBuilder({ imageUrl }: Props) {
           type="primary"
           className="w-full"
         >
-          Buat Template
+          Save Template
         </Button>
       </div>
     </div>

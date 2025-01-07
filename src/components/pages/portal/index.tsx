@@ -7,7 +7,12 @@ import { loginCRM, loginKeuangan, loginProgram } from "@/lib/auth";
 import errorResponse from "@/lib/error";
 import AuthService from "@/services/auth/auth.service";
 import { RoleType } from "@/services/role/types";
-import { HandCoinsIcon, NotebookPenIcon, UsersIcon, WorkflowIcon } from "lucide-react";
+import {
+  HandCoinsIcon,
+  NotebookPenIcon,
+  UsersIcon,
+  WorkflowIcon,
+} from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
@@ -28,7 +33,10 @@ export default function Portal() {
           </div>
           <div className="flex gap-3">
             {(user?.roles as RoleType[])?.map((role) => (
-              <div key={role.id} className="bg-green-200 text-green-600 px-2 py-1 rounded-lg text-sm">
+              <div
+                key={role.id}
+                className="bg-green-200 text-green-600 px-2 py-1 rounded-lg text-sm"
+              >
                 {role.nama}
               </div>
             ))}
@@ -71,6 +79,7 @@ export default function Portal() {
         <CardLink
           isConfirm
           onConfirm={async () => {
+            console.log({ user });
             try {
               const response = await AuthService.loginFinance({
                 email: user?.email,
@@ -81,6 +90,7 @@ export default function Portal() {
                 window.location.href = "/keuangan";
               }
             } catch (error: any) {
+              console.log(error);
               errorResponse(error);
             }
           }}

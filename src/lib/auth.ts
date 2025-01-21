@@ -5,7 +5,10 @@ const secretKey = process.env.NEXT_PUBLIC_AUTH_SECRET;
 const key = new TextEncoder().encode(secretKey);
 
 export async function encrypt(payload: any) {
-  return await new SignJWT(payload).setProtectedHeader({ alg: "HS256" }).setIssuedAt().sign(key);
+  return await new SignJWT(payload)
+    .setProtectedHeader({ alg: "HS256" })
+    .setIssuedAt()
+    .sign(key);
 }
 
 export async function decrypt(input: string): Promise<any> {
@@ -126,6 +129,35 @@ export async function getSessionCRM() {
 
 export async function updateSessionCRM() {
   const session = Cookies.get("session_crm");
+  if (!session) return;
+
+  const parsed = await decrypt(session);
+  login(parsed);
+}
+
+// CRM AUTH
+export async function loginCMS(data: any) {
+  const session = await encrypt({
+    data,
+  });
+
+  Cookies.set("session_cms", session, {
+    expires: process.env.NODE_ENV === "development" ? 7 : 1,
+  });
+}
+
+export async function logoutCMS() {
+  Cookies.remove("session_crm");
+}
+
+export async function getSessionCMS() {
+  const session = Cookies.get("session_cms");
+  if (!session) return null;
+  return await decrypt(session);
+}
+
+export async function updateSessionCMS() {
+  const session = Cookies.get("session_cms");
   if (!session) return;
 
   const parsed = await decrypt(session);

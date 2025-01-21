@@ -35,6 +35,10 @@ const nextConfig = {
         source: "/api/crm/:path*",
         destination: `${process.env.NEXT_PUBLIC_API_BASE_URL_CRM}/:path*`,
       },
+      {
+        source: "/api/cms/:path*",
+        destination: `${process.env.NEXT_PUBLIC_API_BASE_URL_CMS}/:path*`,
+      },
     ];
   },
 };

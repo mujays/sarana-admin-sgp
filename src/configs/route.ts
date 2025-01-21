@@ -3,5 +3,6 @@ export const PATHNAME_APP = {
   PROGRAM: "/program",
   FINANCE: "/keuangan",
   CRM: "/crm",
+  CMS: "/cms",
   PORTAL: "/",
 };

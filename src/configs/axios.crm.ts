@@ -1,4 +1,4 @@
-import { getSessionCRM, logoutKeuangan } from "@/lib/auth";
+import { getSessionCRM, logoutCRM } from "@/lib/auth";
 import axios, { AxiosError } from "axios";
 
 const API_VERSION = "/api/v1";
@@ -32,7 +32,7 @@ axiosConfigCrm.interceptors.response.use(
       if (error.response.status === 401) {
         // * Unauthorized
         try {
-          logoutKeuangan();
+          logoutCRM();
           window.location.href = "/";
         } catch (_error) {
           return Promise.reject(_error);

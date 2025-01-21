@@ -1,6 +1,11 @@
 import { FaTicket, FaUserGear, FaUsersGear } from "react-icons/fa6";
 import { MdStickyNote2 } from "react-icons/md";
-import { FaHome, FaUserCircle, FaUserFriends } from "react-icons/fa";
+import {
+  FaHome,
+  FaRegNewspaper,
+  FaUserCircle,
+  FaUserFriends,
+} from "react-icons/fa";
 import { PATHNAME_APP } from "./route";
 import {
   BanknoteIcon,
@@ -113,6 +118,35 @@ export const getMenus = (pathName: string): MenuType[] => {
         name: "Kupon",
         icon: <FaTicket size={24} />,
       },
+    ];
+  }
+  if (pathName.startsWith(PATHNAME_APP.CMS)) {
+    return [
+      {
+        path: "/cms",
+        name: "CMS Dashboarde",
+        icon: <FaHome size={24} />,
+      },
+      {
+        path: "/cms/artikel",
+        name: "Artikel",
+        icon: <FaRegNewspaper size={24} />,
+      },
+      // {
+      //   path: "/cms/project",
+      //   name: "Project",
+      //   icon: <FaTasks size={24} />,
+      // },
+      // {
+      //   path: "/cms/banner",
+      //   name: "Banner",
+      //   icon: <FaImages size={24} />,
+      // },
+      // {
+      //   path: "/cms/social-media",
+      //   name: "Social Media",
+      //   icon: <FaHashtag size={24} />,
+      // },
     ];
   }
   return [];

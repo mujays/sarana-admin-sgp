@@ -46,7 +46,7 @@ function CmsHome() {
       return await ArticleService.getChart();
     },
   });
-  const { data: articles } = useQuery({
+  const { data: articles, isLoading: articleLoading } = useQuery({
     queryKey: ["articlesTotal"],
     queryFn: async () => {
       return await ArticleService.getTotal();
@@ -135,7 +135,11 @@ function CmsHome() {
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5 mb-5">
         <div className="bg-background shadow flex flex-col justify-center items-center h-48">
           <p className="font-medium text-[3rem]">
-            {articles?.data.total || <FaSpinner className="animate-spin" />}
+            {!articleLoading ? (
+              articles?.data.total
+            ) : (
+              <FaSpinner className="animate-spin" />
+            )}
           </p>
           <p className="font-medium text-lg">Total Artikel</p>
         </div>

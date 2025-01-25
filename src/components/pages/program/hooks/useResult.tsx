@@ -43,8 +43,11 @@ function useResult({ currentPage }: { currentPage: number }) {
       accessorKey: "action",
       header: "Aksi",
       cell: ({ row }) => {
+        if (!row.original.end_at) {
+          return null;
+        }
         return (
-          <Button asChild>
+          <Button asChild variant="violet">
             <Link href={`${pathname}/${row.original.id}`}>Lihat Hasil</Link>
           </Button>
         );

@@ -4,6 +4,7 @@ import BodyContent from "@/components/shared/layout/body-content";
 import { cn } from "@/lib/utils";
 import QuizService from "@/services/quiz/quiz.service";
 import { useQuery } from "@tanstack/react-query";
+import { Loader2Icon } from "lucide-react";
 import { useParams } from "next/navigation";
 
 function DetailResultQuiz() {
@@ -18,6 +19,14 @@ function DetailResultQuiz() {
       );
     },
   });
+
+  if (isLoading) {
+    return (
+      <div className="flex justify-center py-10">
+        <Loader2Icon className="w-10 animate-spin" />
+      </div>
+    );
+  }
 
   return (
     <BodyContent title="Hasil Jawaban">

@@ -53,7 +53,7 @@ function ResultQuiz() {
   };
 
   return (
-    <BodyContent title="Hasil Jawaban">
+    <BodyContent title="Daftar Siswa yang telah mengisi kuis">
       <div className="pt-5">
         {isLoading ? (
           <LoadingTable />

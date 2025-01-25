@@ -2,8 +2,12 @@ import { ColumnDef } from "@tanstack/react-table";
 import { dateUTC } from "@/lib/utils";
 import { FillQuizType } from "@/services/quiz/types";
 import "moment/locale/id";
+import { Button } from "@/components/shared/button";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 function useResult({ currentPage }: { currentPage: number }) {
+  const pathname = usePathname();
   const tableHeader: ColumnDef<FillQuizType>[] = [
     {
       accessorKey: "no",
@@ -17,14 +21,33 @@ function useResult({ currentPage }: { currentPage: number }) {
       accessorKey: "memberName",
       header: "Nama Siswa",
       cell: ({ row }) => {
-        return <span className="whitespace-nowrap">{row.original.member?.name}</span>;
+        return (
+          <span className="whitespace-nowrap">{row.original.member?.name}</span>
+        );
       },
     },
     {
       accessorKey: "time",
       header: "Waktu Selesai",
       cell: ({ row }) => {
-        return <span className="whitespace-nowrap">{row.original.end_at ? dateUTC(row.original.end_at).format("LLLL") : "-"}</span>;
+        return (
+          <span className="whitespace-nowrap">
+            {row.original.end_at
+              ? dateUTC(row.original.end_at).format("LLLL")
+              : "-"}
+          </span>
+        );
+      },
+    },
+    {
+      accessorKey: "action",
+      header: "Aksi",
+      cell: ({ row }) => {
+        return (
+          <Button asChild>
+            <Link href={`${pathname}/${row.original.id}`}>Lihat Hasil</Link>
+          </Button>
+        );
       },
     },
   ];

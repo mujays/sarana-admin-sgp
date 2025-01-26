@@ -53,4 +53,12 @@ export type FillQuizType = {
   right_answer: number;
   wrong_answer: number;
   member: UserType;
+  answer_quiz: {
+    id: number;
+    fill_quiz_id: number;
+    question_id: number;
+    answer_id: number;
+    answer: null | string;
+    question: QuestionType;
+  }[];
 };

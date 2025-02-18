@@ -41,21 +41,33 @@ function useTeacher({ currentPage }: { currentPage: number }) {
         return (
           <ModalConfirmAsync
             title="Publish"
-            description={`Guru akan di ${row.original.status.toLowerCase() === "aktif" ? "nonaktifkan" : "aktifkan"}, apakah yakin?`}
+            description={`Fasilitator akan di ${
+              row.original.status.toLowerCase() === "aktif"
+                ? "nonaktifkan"
+                : "aktifkan"
+            }, apakah yakin?`}
             onConfirm={async () => {
               try {
                 if (row.original.status.toLocaleLowerCase() === "nonaktif") {
-                  const res = await UserService.updateStatusTeacher(row.original.id, "aktif");
+                  const res = await UserService.updateStatusTeacher(
+                    row.original.id,
+                    "aktif"
+                  );
                   if (res.success) {
                     toast.success(`Berhasil di aktifkan`);
                   }
                 } else {
-                  const res = await UserService.updateStatusTeacher(row.original.id, "nonaktif");
+                  const res = await UserService.updateStatusTeacher(
+                    row.original.id,
+                    "nonaktif"
+                  );
                   if (res.success) {
                     toast.success(`Berhasil di nonaktifkan`);
                   }
                 }
-                await queryClient.invalidateQueries({ queryKey: ["teacher", row.original.id] });
+                await queryClient.invalidateQueries({
+                  queryKey: ["teacher", row.original.id],
+                });
                 await queryClient.invalidateQueries({ queryKey: ["teachers"] });
               } catch (error: any) {
                 errorResponse(error);
@@ -63,7 +75,9 @@ function useTeacher({ currentPage }: { currentPage: number }) {
             }}
           >
             <div className="cursor-pointer">
-              <CheckComponents value={row.original.status.toLocaleLowerCase() === "aktif"} />
+              <CheckComponents
+                value={row.original.status.toLocaleLowerCase() === "aktif"}
+              />
             </div>
           </ModalConfirmAsync>
         );

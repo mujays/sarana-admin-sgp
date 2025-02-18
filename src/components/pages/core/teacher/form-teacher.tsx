@@ -1,7 +1,14 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 "use client";
 import { Button } from "@/components/shared/button";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/shared/form";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/shared/form";
 import { Input } from "@/components/shared/input";
 import { InputPassword } from "@/components/shared/input-password";
 import BodyContent from "@/components/shared/layout/body-content";
@@ -62,22 +69,32 @@ function FormTeacher() {
   async function onSubmit(values: z.infer<typeof teacherSchema>) {
     try {
       if (!teacherId) {
-        const response = await UserService.createTeacher({ ...values, status: "aktif" });
+        const response = await UserService.createTeacher({
+          ...values,
+          status: "aktif",
+        });
         if (response.success) {
-          toast.success("Guru Berhasil Ditambahkan");
+          toast.success("Fasilitator Berhasil Ditambahkan");
           form.reset();
           router.push("/core/teachers");
         }
-        await queryClient.invalidateQueries({ queryKey: ["teacher", teacherId] });
+        await queryClient.invalidateQueries({
+          queryKey: ["teacher", teacherId],
+        });
         await queryClient.invalidateQueries({ queryKey: ["teachers"] });
       } else {
-        const response = await UserService.updateTeacher(parseInt(teacherId as string), values);
+        const response = await UserService.updateTeacher(
+          parseInt(teacherId as string),
+          values
+        );
         if (response.success) {
-          toast.success("Guru Berhasil Diupdate");
+          toast.success("Fasilitator Berhasil Diupdate");
           form.reset();
           router.push("/core/teachers");
         }
-        await queryClient.invalidateQueries({ queryKey: ["teacher", teacherId] });
+        await queryClient.invalidateQueries({
+          queryKey: ["teacher", teacherId],
+        });
         await queryClient.invalidateQueries({ queryKey: ["teachers"] });
       }
     } catch (error: any) {
@@ -87,7 +104,10 @@ function FormTeacher() {
 
   const renderForm = () => (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="bg-background p-5 rounded-lg border flex flex-col items-center gap-3">
+      <form
+        onSubmit={form.handleSubmit(onSubmit)}
+        className="bg-background p-5 rounded-lg border flex flex-col items-center gap-3"
+      >
         <div className="grid gap-3 grid-cols-1 lg:grid-cols-2 w-full">
           <FormField
             control={form.control}
@@ -170,7 +190,11 @@ function FormTeacher() {
         </div>
         <div className={cn("py-4")}>
           <Button disabled={form.formState.isSubmitting} type="submit">
-            {form.formState.isSubmitting ? "Loading" : teacherId ? "Simpan Guru" : "Tambah Guru"}
+            {form.formState.isSubmitting
+              ? "Loading"
+              : teacherId
+              ? "Simpan Fasilitator"
+              : "Tambah Fasilitator"}
           </Button>
         </div>
       </form>
@@ -178,7 +202,7 @@ function FormTeacher() {
   );
 
   return (
-    <BodyContent title={teacherId ? "Edit Guru" : "Tambah Guru"}>
+    <BodyContent title={teacherId ? "Edit Fasilitator" : "Tambah Fasilitator"}>
       {!teacherId ? (
         renderForm()
       ) : isLoadingUser ? (
@@ -211,7 +235,7 @@ function FormTeacher() {
       ) : !user?.data ? (
         <div className="flex justify-center">
           <div className="text-center space-y-2">
-            <p>Guru Tidak Ditemukan</p>
+            <p>Fasilitator Tidak Ditemukan</p>
           </div>
         </div>
       ) : (

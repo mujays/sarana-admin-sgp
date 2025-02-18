@@ -1,17 +1,34 @@
 "use client";
 import { Avatar, AvatarImage } from "@/components/shared/avatar";
 import { Button } from "@/components/shared/button";
-import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/shared/command";
+import {
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from "@/components/shared/command";
 import BodyContent from "@/components/shared/layout/body-content";
 import ModalConfirmAsync from "@/components/shared/modal-confirm-async";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/shared/popover";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/shared/popover";
 import { Skeleton } from "@/components/shared/skeleton";
 import errorResponse from "@/lib/error";
 import { cn } from "@/lib/utils";
 import ProgramService from "@/services/program/program.service";
 import UserService from "@/services/user/user.service";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { CheckIcon, ChevronDownIcon, Loader2Icon, PlusIcon, TrashIcon } from "lucide-react";
+import {
+  CheckIcon,
+  ChevronDownIcon,
+  Loader2Icon,
+  PlusIcon,
+  TrashIcon,
+} from "lucide-react";
 import { useParams } from "next/navigation";
 import * as React from "react";
 import { LuRefreshCw } from "react-icons/lu";
@@ -61,7 +78,7 @@ function TeacherProgramPage() {
           guru: [+value, ...idTeachers],
         });
         if (res.success) {
-          toast.success("Guru berhasil dimasukkan!");
+          toast.success("Fasilitator berhasil dimasukkan!");
           setValue("");
         }
         queryClient.invalidateQueries({ queryKey: ["program", +programId] });
@@ -74,7 +91,7 @@ function TeacherProgramPage() {
   };
 
   return (
-    <BodyContent title={`Guru Program ${program?.data.title || ""}`}>
+    <BodyContent title={`Fasilitator Program ${program?.data.title || ""}`}>
       <div className="flex flex-col lg:flex-row gap-3">
         <div className="basis-8/12 order-2 lg:order-1">
           {isLoading ? (
@@ -102,24 +119,31 @@ function TeacherProgramPage() {
           ) : !program?.data ? (
             <div className="flex justify-center">
               <div className="text-center space-y-2">
-                <p>Guru Tidak Ditemukan</p>
+                <p>Fasilitator Tidak Ditemukan</p>
               </div>
             </div>
           ) : program.data.guru?.length === 0 ? (
             <div className="bg-background rounded-lg p-4 flex justify-center">
               <div className="text-center space-y-2">
-                <p>Guru belum ada, harap masukkan terlebih dahulu!</p>
+                <p>Fasilitator belum ada, harap masukkan terlebih dahulu!</p>
               </div>
             </div>
           ) : (
             <div className="bg-background rounded-lg p-4 space-y-2">
-              <p className="font-bold">Total Guru : {program.data.guru_count}</p>
+              <p className="font-bold">
+                Total Fasilitator : {program.data.guru_count}
+              </p>
               <div className="space-y-2">
                 {program.data.guru?.map((teach) => (
-                  <div key={teach.id} className="border rounded-lg px-2 py-2 flex justify-between items-center transition-colors">
+                  <div
+                    key={teach.id}
+                    className="border rounded-lg px-2 py-2 flex justify-between items-center transition-colors"
+                  >
                     <div className="flex gap-2">
                       <Avatar>
-                        <AvatarImage src={teach.avatar || "/images/avatar.png"} />
+                        <AvatarImage
+                          src={teach.avatar || "/images/avatar.png"}
+                        />
                       </Avatar>
                       <div className="text-sm">
                         <p className="font-bold">{teach.name}</p>
@@ -127,27 +151,38 @@ function TeacherProgramPage() {
                       </div>
                     </div>
                     <ModalConfirmAsync
-                      title="Hapus Guru"
-                      description="Guru akan di hapus dari program ini, apakah yakin?"
+                      title="Hapus Fasilitator"
+                      description="Fasilitator akan di hapus dari program ini, apakah yakin?"
                       onConfirm={async () => {
                         try {
                           if (program?.data) {
-                            const idTeachers = program.data.guru!.map((g) => g.id).filter((gId) => gId !== teach.id);
-                            const res = await ProgramService.updateAny(program.data.id, {
-                              guru: idTeachers,
-                            });
+                            const idTeachers = program.data
+                              .guru!.map((g) => g.id)
+                              .filter((gId) => gId !== teach.id);
+                            const res = await ProgramService.updateAny(
+                              program.data.id,
+                              {
+                                guru: idTeachers,
+                              }
+                            );
                             if (res.success) {
-                              toast.success("Guru berhasil dihapus!");
+                              toast.success("Fasilitator berhasil dihapus!");
                               setValue("");
                             }
-                            queryClient.invalidateQueries({ queryKey: ["program", +programId] });
+                            queryClient.invalidateQueries({
+                              queryKey: ["program", +programId],
+                            });
                           }
                         } catch (error: any) {
                           errorResponse(error);
                         }
                       }}
                     >
-                      <Button size="sm" variant="destructive" className="bg-red-500">
+                      <Button
+                        size="sm"
+                        variant="destructive"
+                        className="bg-red-500"
+                      >
                         <TrashIcon />
                       </Button>
                     </ModalConfirmAsync>
@@ -160,14 +195,26 @@ function TeacherProgramPage() {
         <div className="basis-4/12 bg-background rounded-lg p-4 order-1 lg:order-2 flex gap-3 lg:self-start">
           <Popover open={open} onOpenChange={setOpen}>
             <PopoverTrigger asChild>
-              <Button variant="form" role="combobox" aria-expanded={open} className="w-full justify-between">
-                {value ? teachers?.data?.find((teach) => teach.id.toString() === value)?.name : "Select Guru..."}
+              <Button
+                variant="form"
+                role="combobox"
+                aria-expanded={open}
+                className="w-full justify-between"
+              >
+                {value
+                  ? teachers?.data?.find(
+                      (teach) => teach.id.toString() === value
+                    )?.name
+                  : "Select Fasilitator..."}
                 <ChevronDownIcon className="ml-2 h-4 w-4 shrink-0 opacity-50" />
               </Button>
             </PopoverTrigger>
             <PopoverContent className="w-[320px] p-0">
               <Command>
-                <CommandInput placeholder="Search Guru..." className="h-9" />
+                <CommandInput
+                  placeholder="Search Fasilitator..."
+                  className="h-9"
+                />
                 <CommandList>
                   <CommandEmpty>Tidak ditemukan</CommandEmpty>
                   <CommandGroup>
@@ -181,12 +228,21 @@ function TeacherProgramPage() {
                           key={teach.id}
                           value={teach.id.toString()}
                           onSelect={(currentValue) => {
-                            setValue(currentValue === value ? "" : currentValue);
+                            setValue(
+                              currentValue === value ? "" : currentValue
+                            );
                             setOpen(false);
                           }}
                         >
                           {teach.name}
-                          <CheckIcon className={cn("ml-auto h-4 w-4", value === teach.id.toString() ? "opacity-100" : "opacity-0")} />
+                          <CheckIcon
+                            className={cn(
+                              "ml-auto h-4 w-4",
+                              value === teach.id.toString()
+                                ? "opacity-100"
+                                : "opacity-0"
+                            )}
+                          />
                         </CommandItem>
                       ))}
                   </CommandGroup>
@@ -194,8 +250,15 @@ function TeacherProgramPage() {
               </Command>
             </PopoverContent>
           </Popover>
-          <Button onClick={assignTeacher} disabled={isLoadingAssignment || !value}>
-            {isLoadingAssignment ? <Loader2Icon className="animate-spin" /> : <PlusIcon />}
+          <Button
+            onClick={assignTeacher}
+            disabled={isLoadingAssignment || !value}
+          >
+            {isLoadingAssignment ? (
+              <Loader2Icon className="animate-spin" />
+            ) : (
+              <PlusIcon />
+            )}
           </Button>
         </div>
       </div>

@@ -53,7 +53,7 @@ export const getMenus = (pathName: string): MenuType[] => {
       },
       {
         path: "/core/teachers",
-        name: "Guru",
+        name: "Fasilitator",
         icon: <FaUserCircle size={24} />,
       },
       {

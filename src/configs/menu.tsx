@@ -124,7 +124,7 @@ export const getMenus = (pathName: string): MenuType[] => {
     return [
       {
         path: "/cms",
-        name: "CMS Dashboarde",
+        name: "CMS Dashboard",
         icon: <FaHome size={24} />,
       },
       {

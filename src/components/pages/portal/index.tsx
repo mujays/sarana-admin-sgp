@@ -66,7 +66,7 @@ export default function Portal() {
               });
               if (response.success) {
                 toast.success("Login Berhasil");
-                await loginProgram(response.data);
+                await loginProgram(response.data.token);
                 window.location.href = "/program";
               }
             } catch (error: any) {
@@ -86,7 +86,7 @@ export default function Portal() {
               });
               if (response.success) {
                 toast.success("Login Berhasil");
-                await loginKeuangan(response.data);
+                await loginKeuangan(response.data.token);
                 window.location.href = "/keuangan";
               }
             } catch (error: any) {
@@ -106,7 +106,7 @@ export default function Portal() {
               });
               if (response.success) {
                 toast.success("Login Berhasil");
-                await loginCRM(response.data);
+                await loginCRM(response.data.token);
                 window.location.href = "/crm";
               }
             } catch (error: any) {
@@ -126,7 +126,7 @@ export default function Portal() {
               });
               if (response.success) {
                 toast.success("Login Berhasil");
-                await loginCMS(response.data);
+                await loginCMS(response.data.token);
                 window.location.href = "/cms";
               }
             } catch (error: any) {

@@ -87,7 +87,7 @@ function ArticlesPage() {
 
   return (
     <BodyContent
-      title="Publikasi Article"
+      title="Publikasi Artikel"
       headerRight={
         <Button asChild>
           <Link href={`${pathname}/tambah`}>Tambah Article</Link>

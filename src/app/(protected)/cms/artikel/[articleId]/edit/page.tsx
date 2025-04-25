@@ -4,7 +4,7 @@ import BodyContent from "@/components/shared/layout/body-content";
 function EditArticle() {
   return (
     <BodyContent title="Edit Artikel">
-      <FormCms title="Edit Artikel" type="ARTICLE" action="EDIT" />
+      <FormCms title="Edit Artikeldd" type="ARTICLE" action="EDIT" />
     </BodyContent>
   );
 }

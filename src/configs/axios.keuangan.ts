@@ -12,9 +12,9 @@ const axiosConfigFinance = axios.create({
 
 axiosConfigFinance.interceptors.request.use(
   async function (config) {
-    const session = await getSessionKeuangan();
-    if (session?.data?.token) {
-      config.headers.Authorization = "Bearer " + session?.data?.token;
+    const session = getSessionKeuangan();
+    if (session) {
+      config.headers.Authorization = "Bearer " + session;
     }
     return config;
   },

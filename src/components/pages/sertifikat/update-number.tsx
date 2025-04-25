@@ -5,7 +5,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { Button, Form, Input, Modal, Typography } from "antd";
 import { PencilIcon } from "lucide-react";
 import { useParams, useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { toast } from "sonner";
 
 type Props = {
@@ -67,7 +67,7 @@ export function UpdateNumber({ certificateId, nomor }: Props) {
           },
         }}
         confirmLoading={loading}
-        title={<Typography.Title level={4}>Nomor Sertifikat</Typography.Title>}
+        title={<Typography.Title level={4}>Kode Sertifikat</Typography.Title>}
       >
         <Form
           form={form}

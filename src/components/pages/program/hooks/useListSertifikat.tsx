@@ -1,10 +1,8 @@
 "use client";
 import { ColumnDef } from "@tanstack/react-table";
 import "moment/locale/id";
-import { DeleteTemplate } from "../components/template/delete-template";
 import { CertificateType } from "@/services/certificate/type";
 import { Tag } from "antd";
-import { ToggleTemplateStatus } from "../components/template/toggle-status";
 import { PublishCertificate } from "../../sertifikat/publish-certificate";
 import { UpdateNumber } from "../../sertifikat/update-number";
 
@@ -20,7 +18,7 @@ function useListSertifikat({ currentPage }: { currentPage: number }) {
     },
     {
       accessorKey: "nomor_sertifikat",
-      header: "Nomor Sertifikat",
+      header: "Kode Sertifikat",
       cell: ({ row }) => {
         return <p>{row.original.nomor_sertifikat || "-"}</p>;
       },

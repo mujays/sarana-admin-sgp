@@ -12,9 +12,9 @@ const axiosConfigProgram = axios.create({
 
 axiosConfigProgram.interceptors.request.use(
   async function (config) {
-    const session = await getSessionProgram();
-    if (session?.data?.token) {
-      config.headers.Authorization = "Bearer " + session?.data?.token;
+    const session = getSessionProgram();
+    if (session) {
+      config.headers.Authorization = "Bearer " + session;
     }
     return config;
   },

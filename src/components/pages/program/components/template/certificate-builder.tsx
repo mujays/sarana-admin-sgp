@@ -7,7 +7,6 @@ import { AxiosError } from "axios";
 import {
   BoldIcon,
   ItalicIcon,
-  Minimize,
   Minus,
   Plus,
   PlusIcon,
@@ -15,7 +14,7 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import { useParams, useRouter } from "next/navigation";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
 type TextElement = {
@@ -443,7 +442,7 @@ function CertificateBuilder({ imageUrl, template }: Props) {
                         setTextElements(newValue);
                       }}
                     >
-                      Nomor Sertifikat
+                      Kode Sertifikat
                     </Button>
                   </div>
                   <Input.TextArea

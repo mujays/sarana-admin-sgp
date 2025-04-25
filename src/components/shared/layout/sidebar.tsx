@@ -34,6 +34,9 @@ const renderTile = (path: string) => {
   if (path.startsWith("/crm")) {
     return <p className="text-info">CRM Apps</p>;
   }
+  if (path.startsWith("/cms")) {
+    return <p className="text-info">CMS Apps</p>;
+  }
 };
 
 function Sidebar() {

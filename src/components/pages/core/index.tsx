@@ -96,17 +96,21 @@ function Core() {
     },
   });
 
-  const { data: countStudentChart, isLoading: countStudentChartLoading } = useQuery({
-    queryKey: ["countStudentChart"],
-    queryFn: async () => {
-      return await UserService.getChartStudent({
-        chart: true,
-        year: new Date().getFullYear(),
-      });
-    },
-  });
+  const { data: countStudentChart, isLoading: countStudentChartLoading } =
+    useQuery({
+      queryKey: ["countStudentChart"],
+      queryFn: async () => {
+        return await UserService.getChartStudent({
+          chart: true,
+          year: new Date().getFullYear(),
+        });
+      },
+    });
 
-  const { data: countActiveTeacherChart, isLoading: countActiveTeacherChartLoading } = useQuery({
+  const {
+    data: countActiveTeacherChart,
+    isLoading: countActiveTeacherChartLoading,
+  } = useQuery({
     queryKey: ["countActiveTeacherChart"],
     queryFn: async () => {
       return await UserService.getChartTeacher({
@@ -117,7 +121,10 @@ function Core() {
     },
   });
 
-  const { data: countActiveStudentChart, isLoading: countActiveStudentChartLoading } = useQuery({
+  const {
+    data: countActiveStudentChart,
+    isLoading: countActiveStudentChartLoading,
+  } = useQuery({
     queryKey: ["countActiveStudentChart"],
     queryFn: async () => {
       return await UserService.getChartStudent({
@@ -128,7 +135,10 @@ function Core() {
     },
   });
 
-  const { data: countInactiveTeacherChart, isLoading: countInactiveTeacherChartLoading } = useQuery({
+  const {
+    data: countInactiveTeacherChart,
+    isLoading: countInactiveTeacherChartLoading,
+  } = useQuery({
     queryKey: ["countInactiveTeacherChart"],
     queryFn: async () => {
       return await UserService.getChartTeacher({
@@ -139,7 +149,10 @@ function Core() {
     },
   });
 
-  const { data: countInactiveStudentChart, isLoading: countInactiveStudentChartLoading } = useQuery({
+  const {
+    data: countInactiveStudentChart,
+    isLoading: countInactiveStudentChartLoading,
+  } = useQuery({
     queryKey: ["countInactiveStudentChart"],
     queryFn: async () => {
       return await UserService.getChartStudent({
@@ -153,7 +166,7 @@ function Core() {
   const chartTeacherStudent = {
     series: [
       {
-        name: "Guru",
+        name: "Fasilitator",
         data: countTeacherChart?.data ? countTeacherChart.data.value : [],
       },
       {
@@ -202,11 +215,15 @@ function Core() {
     series: [
       {
         name: "Aktif",
-        data: countActiveStudentChart?.data ? countActiveStudentChart.data.value : [],
+        data: countActiveStudentChart?.data
+          ? countActiveStudentChart.data.value
+          : [],
       },
       {
         name: "Tidak Aktif",
-        data: countInactiveStudentChart?.data ? countInactiveStudentChart.data.value : [],
+        data: countInactiveStudentChart?.data
+          ? countInactiveStudentChart.data.value
+          : [],
       },
     ],
     options: {
@@ -250,7 +267,9 @@ function Core() {
         size: 1,
       },
       xaxis: {
-        categories: countActiveStudentChart?.data ? countActiveStudentChart.data.month : [],
+        categories: countActiveStudentChart?.data
+          ? countActiveStudentChart.data.month
+          : [],
         title: {
           text: "Month",
         },
@@ -272,11 +291,15 @@ function Core() {
     series: [
       {
         name: "Aktif",
-        data: countActiveTeacherChart?.data ? countActiveTeacherChart.data.value : [],
+        data: countActiveTeacherChart?.data
+          ? countActiveTeacherChart.data.value
+          : [],
       },
       {
         name: "Tidak Aktif",
-        data: countInactiveTeacherChart?.data ? countInactiveTeacherChart.data.value : [],
+        data: countInactiveTeacherChart?.data
+          ? countInactiveTeacherChart.data.value
+          : [],
       },
     ],
     options: {
@@ -306,7 +329,7 @@ function Core() {
         curve: "smooth",
       },
       title: {
-        text: "Guru",
+        text: "Fasilitator",
         align: "left",
       },
       grid: {
@@ -320,7 +343,9 @@ function Core() {
         size: 1,
       },
       xaxis: {
-        categories: countActiveTeacherChart?.data ? countActiveTeacherChart.data.month : [],
+        categories: countActiveTeacherChart?.data
+          ? countActiveTeacherChart.data.month
+          : [],
         title: {
           text: "Month",
         },
@@ -339,7 +364,10 @@ function Core() {
   };
 
   const pieActiveInactiveStudent = {
-    series: [studentsActive?.data.total || 0, studentsInactive?.data.total || 0],
+    series: [
+      studentsActive?.data.total || 0,
+      studentsInactive?.data.total || 0,
+    ],
     options: {
       chart: {
         type: "donut",
@@ -363,7 +391,10 @@ function Core() {
   };
 
   const pieActiveInactiveTeacher = {
-    series: [teachersActive?.data.total || 0, teachersInactive?.data.total || 0],
+    series: [
+      teachersActive?.data.total || 0,
+      teachersInactive?.data.total || 0,
+    ],
     options: {
       chart: {
         type: "donut",
@@ -390,43 +421,97 @@ function Core() {
     <BodyContent title="Core Apps Dashboard">
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 xl:grid-cols-4 gap-5 mb-5">
         <div className="bg-background space-y-2 shadow flex flex-col justify-center items-center h-48">
-          <p className="font-medium text-[3rem]">{!usersLoading ? users?.data.total : <FaSpinner className="animate-spin" />}</p>
+          <p className="font-medium text-[3rem]">
+            {!usersLoading ? (
+              users?.data.total
+            ) : (
+              <FaSpinner className="animate-spin" />
+            )}
+          </p>
           <p className="font-medium text-lg">Total User</p>
         </div>
         <div className="bg-background space-y-2 shadow flex flex-col justify-center items-center h-48">
-          <p className="font-medium text-[3rem]">{!rolesLoading ? roles?.data.total : <FaSpinner className="animate-spin" />}</p>
+          <p className="font-medium text-[3rem]">
+            {!rolesLoading ? (
+              roles?.data.total
+            ) : (
+              <FaSpinner className="animate-spin" />
+            )}
+          </p>
           <p className="font-medium text-lg">Total Role</p>
         </div>
         <div className="bg-background space-y-2 shadow flex flex-col justify-center items-center h-48">
-          <p className="font-medium text-[3rem]">{!teachersLoading ? teachers?.data.total : <FaSpinner className="animate-spin" />}</p>
-          <p className="font-medium text-lg">Total Guru</p>
+          <p className="font-medium text-[3rem]">
+            {!teachersLoading ? (
+              teachers?.data.total
+            ) : (
+              <FaSpinner className="animate-spin" />
+            )}
+          </p>
+          <p className="font-medium text-lg">Total Fasilitator</p>
         </div>
         <div className="bg-background space-y-2 shadow flex flex-col justify-center items-center h-48">
-          <p className="font-medium text-[3rem]">{!studentsLoading ? students?.data.total : <FaSpinner className="animate-spin" />}</p>
+          <p className="font-medium text-[3rem]">
+            {!studentsLoading ? (
+              students?.data.total
+            ) : (
+              <FaSpinner className="animate-spin" />
+            )}
+          </p>
           <p className="font-medium text-lg">Total Murid</p>
         </div>
       </div>
       <div className="flex lg:flex-row gap-3 mb-4">
         <div className="bg-background p-2 rounded shadow flex-grow">
-          <Chart options={chartTeacherStudent.options as ApexOptions} series={chartTeacherStudent.series} type="bar" width={"100%"} height={350} />
+          <Chart
+            options={chartTeacherStudent.options as ApexOptions}
+            series={chartTeacherStudent.series}
+            type="bar"
+            width={"100%"}
+            height={350}
+          />
         </div>
       </div>
       <div className="flex flex-col lg:flex-row gap-3 mb-4">
         <div className="bg-background p-2 rounded shadow flex-1">
-          <Chart options={chartActiveInactiveStudent.options as ApexOptions} series={chartActiveInactiveStudent.series} width={"100%"} type="line" height={350} />
+          <Chart
+            options={chartActiveInactiveStudent.options as ApexOptions}
+            series={chartActiveInactiveStudent.series}
+            width={"100%"}
+            type="line"
+            height={350}
+          />
         </div>
         <div className="bg-background p-2 rounded shadow flex-1">
-          <Chart options={chartActiveInactiveTeacher.options as ApexOptions} series={chartActiveInactiveTeacher.series} width={"100%"} type="line" height={350} />
+          <Chart
+            options={chartActiveInactiveTeacher.options as ApexOptions}
+            series={chartActiveInactiveTeacher.series}
+            width={"100%"}
+            type="line"
+            height={350}
+          />
         </div>
       </div>
       <div className="flex flex-col lg:flex-row gap-3 mb-4">
         <div className="bg-background p-3 rounded shadow flex-1">
           <span className="font-medium">Murid</span>
-          <Chart options={pieActiveInactiveStudent.options as ApexOptions} series={pieActiveInactiveStudent.series} type="donut" width={"100%"} height={350} />
+          <Chart
+            options={pieActiveInactiveStudent.options as ApexOptions}
+            series={pieActiveInactiveStudent.series}
+            type="donut"
+            width={"100%"}
+            height={350}
+          />
         </div>
         <div className="bg-background p-3 rounded shadow flex-1">
-          <span className="font-medium">Guru</span>
-          <Chart options={pieActiveInactiveTeacher.options as ApexOptions} series={pieActiveInactiveTeacher.series} type="donut" width={"100%"} height={350} />
+          <span className="font-medium">Fasilitator</span>
+          <Chart
+            options={pieActiveInactiveTeacher.options as ApexOptions}
+            series={pieActiveInactiveTeacher.series}
+            type="donut"
+            width={"100%"}
+            height={350}
+          />
         </div>
       </div>
     </BodyContent>

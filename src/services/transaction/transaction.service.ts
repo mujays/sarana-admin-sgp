@@ -12,6 +12,7 @@ import {
   TransactionType,
   WithdrawType,
 } from "./types";
+import { AxiosRequestConfig } from "axios";
 
 const TransactionService = {
   getAll: async (params: RequestParamsGetTransactionDto) => {
@@ -115,10 +116,10 @@ const TransactionService = {
     >(`/withdraw`, payload);
     return response.data;
   },
-  getProfile: async () => {
+  getProfile: async (config?: AxiosRequestConfig) => {
     const response = await axiosConfigFinance.get<
       ResponseMockupDto<ClientType>
-    >(`/client`);
+    >(`/client`, config);
     return response.data;
   },
   updateProfile: async (payload: any) => {

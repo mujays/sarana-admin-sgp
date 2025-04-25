@@ -13,8 +13,8 @@ const axiosConfig = axios.create({
 axiosConfig.interceptors.request.use(
   async function (config) {
     const session = await getSession();
-    if (session?.data?.token) {
-      config.headers.Authorization = "Bearer " + session?.data?.token;
+    if (session) {
+      config.headers.Authorization = "Bearer " + session;
     }
     return config;
   },

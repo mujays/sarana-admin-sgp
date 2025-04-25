@@ -28,21 +28,25 @@ function ListCommentLMS({ assignment }: Props) {
   const fetchComment = async ({ pageParam = "" }) => {
     if (!pageParam) {
       const res = await axiosConfigCore.get(
-        process.env.NEXT_PUBLIC_API_BASE_URL_PROGRAM + `/api/v1/comment-lms?page=1&page_size=10&with=commentable&tugas_member=${assignment.id}`
+        process.env.NEXT_PUBLIC_API_BASE_URL_PROGRAM +
+          `/api/v1/comment-lms?page=1&page_size=10&with=commentable&tugas_member=${assignment.id}`
       );
       return res.data;
     } else {
-      const res = await axiosConfigCore.get(pageParam + `&with=commentable&tugas_member=${assignment.id}`);
+      const res = await axiosConfigCore.get(
+        pageParam + `&with=commentable&tugas_member=${assignment.id}`
+      );
       return res.data;
     }
   };
 
-  // @ts-ignore
-  const { data, fetchNextPage, isError, isFetching, refetch, isLoading } = useInfiniteQuery({
-    queryKey: ["commentsLMS", assignment.id],
-    queryFn: fetchComment,
-    getNextPageParam: (lastPage, pages) => lastPage.meta.next_page_url,
-  });
+  const { data, fetchNextPage, isError, isFetching, refetch, isLoading } =
+    // @ts-ignore
+    useInfiniteQuery({
+      queryKey: ["commentsLMS", assignment.id],
+      queryFn: fetchComment,
+      getNextPageParam: (lastPage, pages) => lastPage.meta.next_page_url,
+    });
 
   useEffect(() => {
     if (loadRef.current) {
@@ -88,18 +92,31 @@ function ListCommentLMS({ assignment }: Props) {
                 <div className="flex gap-3">
                   <div className="flex flex-col items-center">
                     <Avatar>
-                      <AvatarImage src={comment?.commentable?.avatar || "/images/avatar.png"} />
+                      <AvatarImage
+                        src={
+                          comment?.commentable?.avatar || "/images/avatar.png"
+                        }
+                      />
                     </Avatar>
                   </div>
 
                   <div className="flex flex-col">
                     <div className="flex items-center gap-2">
-                      <span className="font-medium text-sm">{comment.commentable?.name}</span>
+                      <span className="font-medium text-sm">
+                        {comment.commentable?.name}
+                      </span>
                       {comment.commentable.id === assignment.member_id ? (
-                        <span className="font-medium text-xs block px-2 border border-green-500 text-green-500 rounded-full">Penulis</span>
+                        <span className="font-medium text-xs block px-2 border border-green-500 text-green-500 rounded-full">
+                          Penulis
+                        </span>
                       ) : null}
-                      {comment.commentable_type.split("\\").pop()?.toUpperCase() === "GURU" ? (
-                        <span className="font-medium text-xs block px-2 border border-blue-500 text-blue-500 rounded-full">Guru</span>
+                      {comment.commentable_type
+                        .split("\\")
+                        .pop()
+                        ?.toUpperCase() === "GURU" ? (
+                        <span className="font-medium text-xs block px-2 border border-blue-500 text-blue-500 rounded-full">
+                          Fasilitator
+                        </span>
                       ) : null}
                     </div>
                     <span className="text-xs text-gray-400">
@@ -119,11 +136,15 @@ function ListCommentLMS({ assignment }: Props) {
                     title="Hapus Komentar"
                     onConfirm={async () => {
                       try {
-                        const res = await PostService.deleteCommentLMS(comment.id);
+                        const res = await PostService.deleteCommentLMS(
+                          comment.id
+                        );
                         if (res.success) {
                           toast.success("Komentar Berhasil Dihapus!");
                         }
-                        queryClient.invalidateQueries({ queryKey: ["commentsLMS", assignment.id] });
+                        queryClient.invalidateQueries({
+                          queryKey: ["commentsLMS", assignment.id],
+                        });
                       } catch (error: any) {
                         errorResponse(error);
                       }
@@ -146,7 +167,9 @@ function ListCommentLMS({ assignment }: Props) {
           "my-10": isFetching && data?.pages?.length,
         })}
       >
-        {isFetching && data?.pages?.length && <Loader2Icon className="w-10 h-10 animate-spin text-primary" />}
+        {isFetching && data?.pages?.length && (
+          <Loader2Icon className="w-10 h-10 animate-spin text-primary" />
+        )}
       </div>
     </div>
   );

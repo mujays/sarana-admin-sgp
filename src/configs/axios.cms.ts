@@ -12,9 +12,9 @@ const axiosConfigCms = axios.create({
 
 axiosConfigCms.interceptors.request.use(
   async function (config) {
-    const session = await getSessionCMS();
-    if (session?.data?.token) {
-      config.headers.Authorization = "Bearer " + session?.data?.token;
+    const session = getSessionCMS();
+    if (session) {
+      config.headers.Authorization = "Bearer " + session;
     }
     return config;
   },

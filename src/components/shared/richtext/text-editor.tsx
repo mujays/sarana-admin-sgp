@@ -15,11 +15,17 @@ import { cn } from "@/lib/utils";
 import TextStyle from "@tiptap/extension-text-style";
 import { useEffect, useState } from "react";
 import Toolbar from "./toolbar";
+import { Indent } from "./indent";
 
 const extensions = [
   Color,
   TextStyle,
   Underline,
+  Indent.configure({
+    types: ["listItem", "paragraph"],
+    minLevel: 0,
+    maxLevel: 8,
+  }),
   Table.configure({
     resizable: true,
   }),
@@ -54,7 +60,15 @@ const extensions = [
   }),
 ];
 
-function RichText({ onChange, error, value }: { onChange: (val: string) => void; error?: string; value: string }) {
+function RichText({
+  onChange,
+  error,
+  value,
+}: {
+  onChange: (val: string) => void;
+  error?: string;
+  value: string;
+}) {
   const [bodyValue, setBodyValue] = useState(value);
   const editor = useEditor({
     extensions,

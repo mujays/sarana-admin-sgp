@@ -6,7 +6,13 @@ import { FaChevronDown } from "react-icons/fa6";
 import { Popover, PopoverContent, PopoverTrigger } from "../popover";
 import Link from "next/link";
 import { FaUser } from "react-icons/fa";
-import { logout } from "@/lib/auth";
+import {
+  logout,
+  logoutCMS,
+  logoutCRM,
+  logoutKeuangan,
+  logoutProgram,
+} from "@/lib/auth";
 import { useRouter } from "next/navigation";
 import { LuLogOut } from "react-icons/lu";
 import { RoleType } from "@/services/role/types";
@@ -22,7 +28,9 @@ function Navbar() {
         </Avatar>
         <div className="flex flex-col">
           <span className="font-medium">{user?.name}</span>
-          <span className="text-sm">{user?.roles && (user?.roles[0] as RoleType)?.nama}</span>
+          <span className="text-sm">
+            {user?.roles && (user?.roles[0] as RoleType)?.nama}
+          </span>
         </div>
       </div>
       <Popover>
@@ -33,13 +41,20 @@ function Navbar() {
         </PopoverTrigger>
         <PopoverContent className="w-44">
           <div className="space-y-2 w-full">
-            <Link href="/core/profile" className="w-full hover:text-primary text-sm border-b flex items-center gap-2 pt-2 pb-4">
+            <Link
+              href="/core/profile"
+              className="w-full hover:text-primary text-sm border-b flex items-center gap-2 pt-2 pb-4"
+            >
               <FaUser />
               <span>Profile</span>
             </Link>
             <div
               onClick={() => {
                 logout();
+                logoutCMS();
+                logoutCRM();
+                logoutKeuangan();
+                logoutProgram();
                 router.replace("/login");
               }}
               className="w-full hover:text-primary text-sm cursor-pointer flex items-center gap-2 pt-2"

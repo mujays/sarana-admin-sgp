@@ -30,7 +30,7 @@ function DashboardKeuangan() {
     },
   });
 
-  const { data: totalTransaction } = useQuery({
+  const { data: totalTransaction, isLoading: loadingTransaction } = useQuery({
     queryKey: ["totalTransaction", type],
     queryFn: async () => {
       return await TransactionService.getCountNetPayment({
@@ -39,21 +39,21 @@ function DashboardKeuangan() {
     },
   });
 
-  const { data: totalTematik } = useQuery({
+  const { data: totalTematik, isLoading: loadingTematik } = useQuery({
     queryKey: ["totalTematik", type],
     queryFn: async () => {
-      return await TransactionService.getCountTransaction("Tematik");
+      return (await TransactionService.getCountTransaction("Tematik")) as any;
     },
   });
 
-  const { data: totalLengkap } = useQuery({
+  const { data: totalLengkap, isLoading: loadingLengkap } = useQuery({
     queryKey: ["totalLengkap", type],
     queryFn: async () => {
       return await TransactionService.getCountTransaction("Lengkap");
     },
   });
 
-  const { data: totalAddOns } = useQuery({
+  const { data: totalAddOns, isLoading: loadingAddOns } = useQuery({
     queryKey: ["totalAddOns", type],
     queryFn: async () => {
       return await TransactionService.getCountAddOns();
@@ -150,7 +150,9 @@ function DashboardKeuangan() {
     series: [
       {
         name: "Total Transaksi",
-        data: chartTransactionCount?.data ? chartTransactionCount.data.value : [],
+        data: chartTransactionCount?.data
+          ? chartTransactionCount.data.value
+          : [],
       },
     ],
     options: {
@@ -194,7 +196,9 @@ function DashboardKeuangan() {
         size: 1,
       },
       xaxis: {
-        categories: chartTransactionCount?.data ? chartTransactionCount.data.month : [],
+        categories: chartTransactionCount?.data
+          ? chartTransactionCount.data.month
+          : [],
         title: {
           text: "Month",
         },
@@ -235,36 +239,78 @@ function DashboardKeuangan() {
       />
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 xl:grid-cols-4 gap-5 mb-5">
         <div className="bg-background space-y-2 shadow flex flex-col p-3">
-          <p className="font-medium text-[2rem]">{totalTransaction?.data ? formatCurrency(totalTransaction.data.total) : <FaSpinner className="animate-spin" />}</p>
+          <p className="font-medium text-[2rem]">
+            {!loadingTransaction ? (
+              formatCurrency(totalTransaction?.data?.total || 0)
+            ) : (
+              <FaSpinner className="animate-spin" />
+            )}
+          </p>
           <p className="font-medium text-sm text-gray-400">Pemasukan Bersih</p>
         </div>
         {type === "program" && (
           <>
             <div className="bg-background space-y-2 shadow flex flex-col p-3">
-              <p className="font-medium text-[2rem]">{totalTematik?.data ? totalTematik.data.total : <FaSpinner className="animate-spin" />}</p>
-              <p className="font-medium text-gray-400 text-sm whitespace-nowrap">Pembelian Program Tematik</p>
+              <p className="font-medium text-[2rem]">
+                {!loadingTematik ? (
+                  totalTematik?.data?.total || 0
+                ) : (
+                  <FaSpinner className="animate-spin" />
+                )}
+              </p>
+              <p className="font-medium text-gray-400 text-sm whitespace-nowrap">
+                Pembelian Program Tematik
+              </p>
             </div>
             <div className="bg-background space-y-2 shadow flex flex-col p-3">
-              <p className="font-medium text-[2rem]">{totalLengkap?.data ? totalLengkap.data.total : <FaSpinner className="animate-spin" />}</p>
-              <p className="font-medium text-gray-400 text-sm whitespace-nowrap">Pembelian Program Lengkap</p>
+              <p className="font-medium text-[2rem]">
+                {!loadingLengkap ? (
+                  totalLengkap?.data?.total || 0
+                ) : (
+                  <FaSpinner className="animate-spin" />
+                )}
+              </p>
+              <p className="font-medium text-gray-400 text-sm whitespace-nowrap">
+                Pembelian Program Lengkap
+              </p>
             </div>
           </>
         )}
         {type === "addOns" && (
           <>
             <div className="bg-background space-y-2 shadow flex flex-col p-3">
-              <p className="font-medium text-[2rem]">{totalAddOns?.data ? totalAddOns.data.total : <FaSpinner className="animate-spin" />}</p>
-              <p className="font-medium text-gray-400 text-sm whitespace-nowrap">Total Pembelian Add Ons</p>
+              <p className="font-medium text-[2rem]">
+                {!loadingAddOns ? (
+                  totalAddOns?.data?.total || 0
+                ) : (
+                  <FaSpinner className="animate-spin" />
+                )}
+              </p>
+              <p className="font-medium text-gray-400 text-sm whitespace-nowrap">
+                Total Pembelian Add Ons
+              </p>
             </div>
           </>
         )}
       </div>
       <div className="flex flex-col gap-3 mb-4">
         <div className="bg-background p-2 rounded shadow flex-1">
-          <Chart options={chartTransaction.options as ApexOptions} series={chartTransaction.series} width={"100%"} type="line" height={350} />
+          <Chart
+            options={chartTransaction.options as ApexOptions}
+            series={chartTransaction.series}
+            width={"100%"}
+            type="line"
+            height={350}
+          />
         </div>
         <div className="bg-background p-2 rounded shadow flex-1">
-          <Chart options={chartTransactionCountChart.options as ApexOptions} series={chartTransactionCountChart.series} width={"100%"} type="line" height={350} />
+          <Chart
+            options={chartTransactionCountChart.options as ApexOptions}
+            series={chartTransactionCountChart.series}
+            width={"100%"}
+            type="line"
+            height={350}
+          />
         </div>
       </div>
     </BodyContent>

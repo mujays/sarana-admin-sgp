@@ -40,7 +40,7 @@ function useStudent({ currentPage }: { currentPage: number }) {
         return (
           <ModalConfirmAsync
             title="Publish"
-            description={`Guru akan di ${
+            description={`Fasilitator akan di ${
               row.original.status.toLowerCase() === "aktif"
                 ? "nonaktifkan"
                 : "aktifkan"

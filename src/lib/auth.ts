@@ -1,31 +1,12 @@
-import { SignJWT, jwtVerify } from "jose";
 import Cookies from "js-cookie";
 
 const secretKey = process.env.NEXT_PUBLIC_AUTH_SECRET;
 const key = new TextEncoder().encode(secretKey);
 
-export async function encrypt(payload: any) {
-  return await new SignJWT(payload)
-    .setProtectedHeader({ alg: "HS256" })
-    .setIssuedAt()
-    .sign(key);
-}
-
-export async function decrypt(input: string): Promise<any> {
-  const { payload } = await jwtVerify(input, key, {
-    algorithms: ["HS256"],
-  });
-  return payload;
-}
-
 // MAIN AUTH
 
 export async function login(data: any) {
-  const session = await encrypt({
-    data,
-  });
-
-  Cookies.set("session", session, {
+  Cookies.set("session", data, {
     expires: process.env.NODE_ENV === "development" ? 7 : 1,
   });
 }
@@ -36,130 +17,60 @@ export async function logout() {
 
 export async function getSession() {
   const session = Cookies.get("session");
-  if (!session) return null;
-  return await decrypt(session);
-}
-
-export async function updateSession() {
-  const session = Cookies.get("session");
-  if (!session) return;
-
-  const parsed = await decrypt(session);
-  login(parsed);
+  return session;
 }
 
 // PROGRAM AUTH
 export async function loginProgram(data: any) {
-  const session = await encrypt({
-    data,
-  });
-
-  Cookies.set("session_program", session, {
-    expires: process.env.NODE_ENV === "development" ? 7 : 1,
-  });
+  localStorage.setItem("session_program", data);
 }
 
 export async function logoutProgram() {
-  Cookies.remove("session_program");
+  localStorage.removeItem("session_program");
 }
 
-export async function getSessionProgram() {
-  const session = Cookies.get("session_program");
-  if (!session) return null;
-  return await decrypt(session);
-}
-
-export async function updateSessionProgram() {
-  const session = Cookies.get("session_program");
-  if (!session) return;
-
-  const parsed = await decrypt(session);
-  login(parsed);
+export function getSessionProgram() {
+  const session = localStorage.getItem("session_program");
+  return session;
 }
 
 // KEUANGAN AUTH
 export async function loginKeuangan(data: any) {
-  const session = await encrypt({
-    data,
-  });
-
-  Cookies.set("session_keuangan", session, {
-    expires: process.env.NODE_ENV === "development" ? 7 : 1,
-  });
+  localStorage.setItem("session_keuangan", data);
 }
 
 export async function logoutKeuangan() {
-  Cookies.remove("session_keuangan");
+  localStorage.removeItem("session_keuangan");
 }
 
-export async function getSessionKeuangan() {
-  const session = Cookies.get("session_keuangan");
-  if (!session) return null;
-  return await decrypt(session);
+export function getSessionKeuangan() {
+  const session = localStorage.getItem("session_keuangan");
+  return session;
 }
-
-export async function updateSessionKeuangan() {
-  const session = Cookies.get("session_keuangan");
-  if (!session) return;
-
-  const parsed = await decrypt(session);
-  login(parsed);
-}
-
 // CRM AUTH
 export async function loginCRM(data: any) {
-  const session = await encrypt({
-    data,
-  });
-
-  Cookies.set("session_crm", session, {
-    expires: process.env.NODE_ENV === "development" ? 7 : 1,
-  });
+  localStorage.setItem("session_crm", data);
 }
 
 export async function logoutCRM() {
-  Cookies.remove("session_crm");
+  localStorage.removeItem("session_crm");
 }
 
-export async function getSessionCRM() {
-  const session = Cookies.get("session_crm");
-  if (!session) return null;
-  return await decrypt(session);
-}
-
-export async function updateSessionCRM() {
-  const session = Cookies.get("session_crm");
-  if (!session) return;
-
-  const parsed = await decrypt(session);
-  login(parsed);
+export function getSessionCRM() {
+  const session = localStorage.getItem("session_crm");
+  return session;
 }
 
 // CRM AUTH
 export async function loginCMS(data: any) {
-  const session = await encrypt({
-    data,
-  });
-
-  Cookies.set("session_cms", session, {
-    expires: process.env.NODE_ENV === "development" ? 7 : 1,
-  });
+  localStorage.setItem("session_cms", data);
 }
 
 export async function logoutCMS() {
-  Cookies.remove("session_crm");
+  localStorage.removeItem("session_cms");
 }
 
-export async function getSessionCMS() {
-  const session = Cookies.get("session_cms");
-  if (!session) return null;
-  return await decrypt(session);
-}
-
-export async function updateSessionCMS() {
-  const session = Cookies.get("session_cms");
-  if (!session) return;
-
-  const parsed = await decrypt(session);
-  login(parsed);
+export function getSessionCMS() {
+  const session = localStorage.getItem("session_cms");
+  return session;
 }

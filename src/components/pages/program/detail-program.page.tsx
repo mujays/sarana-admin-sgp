@@ -15,7 +15,13 @@ import ModuleService from "@/services/module/module.service";
 import Link from "next/link";
 import { StatusProgram } from "@/configs/enums";
 import { useState } from "react";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/shared/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/shared/select";
 import errorResponse from "@/lib/error";
 import { DoorOpenIcon, LoaderIcon } from "lucide-react";
 
@@ -125,15 +131,22 @@ function DetailData({ program }: DetailProps) {
               }}
             />
           </div>
-          <Button asChild variant="outline" className="hover:bg-blue-500 border-blue-500 text-blue-500">
-            <Link href={`/program/list/${program.id}/classroom`} className="w-full flex gap-2">
+          <Button
+            asChild
+            variant="outline"
+            className="hover:bg-blue-500 border-blue-500 text-blue-500"
+          >
+            <Link
+              href={`/program/list/${program.id}/classroom`}
+              className="w-full flex gap-2"
+            >
               <DoorOpenIcon /> Tampilan LMS
             </Link>
           </Button>
           <div className="flex gap-2">
             <div className="bg-blue-500 text-background rounded-lg flex flex-col justify-center items-center w-20 h-16">
               <span className="text-xl font-bold">{program.guru_count}</span>
-              <p className="text-[10px]">Jumlah Guru</p>
+              <p className="text-[10px]">Jumlah Fasilitator</p>
             </div>
             <div className="bg-blue-500 text-background rounded-lg flex flex-col justify-center items-center w-20 h-16">
               <span className="text-xl font-bold">{program.member_count}</span>
@@ -155,7 +168,9 @@ function DetailData({ program }: DetailProps) {
                       await ProgramService.updateAny(program.id, {
                         status: val,
                       });
-                      queryClient.invalidateQueries({ queryKey: ["program", program.id] });
+                      queryClient.invalidateQueries({
+                        queryKey: ["program", program.id],
+                      });
                     } catch (error: any) {
                       errorResponse(error);
                     } finally {
@@ -168,31 +183,53 @@ function DetailData({ program }: DetailProps) {
                     <SelectValue placeholder="Pilih Status" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem disabled={program.status !== StatusProgram.DRAFT} value={StatusProgram.DRAFT}>
+                    <SelectItem
+                      disabled={program.status !== StatusProgram.DRAFT}
+                      value={StatusProgram.DRAFT}
+                    >
                       {StatusProgram.DRAFT}
                     </SelectItem>
                     <SelectItem
-                      disabled={[StatusProgram.COMPLETED, StatusProgram.ON_GOING, StatusProgram.CLOSED].includes(program.status as StatusProgram)}
+                      disabled={[
+                        StatusProgram.COMPLETED,
+                        StatusProgram.ON_GOING,
+                        StatusProgram.CLOSED,
+                      ].includes(program.status as StatusProgram)}
                       value={StatusProgram.OPEN_REGISTRATION}
                     >
                       {StatusProgram.OPEN_REGISTRATION}
                     </SelectItem>
                     {program.tipe === "Lengkap" && (
                       <>
-                        <SelectItem disabled={[StatusProgram.COMPLETED, StatusProgram.ON_GOING].includes(program.status as StatusProgram)} value={StatusProgram.CLOSE_REGISTRATION}>
+                        <SelectItem
+                          disabled={[
+                            StatusProgram.COMPLETED,
+                            StatusProgram.ON_GOING,
+                          ].includes(program.status as StatusProgram)}
+                          value={StatusProgram.CLOSE_REGISTRATION}
+                        >
                           {StatusProgram.CLOSE_REGISTRATION}
                         </SelectItem>
-                        <SelectItem disabled={program.status === StatusProgram.DRAFT} value={StatusProgram.ON_GOING}>
+                        <SelectItem
+                          disabled={program.status === StatusProgram.DRAFT}
+                          value={StatusProgram.ON_GOING}
+                        >
                           {StatusProgram.ON_GOING}
                         </SelectItem>
-                        <SelectItem disabled={program.status !== StatusProgram.ON_GOING} value={StatusProgram.COMPLETED}>
+                        <SelectItem
+                          disabled={program.status !== StatusProgram.ON_GOING}
+                          value={StatusProgram.COMPLETED}
+                        >
                           {StatusProgram.COMPLETED}
                         </SelectItem>
                       </>
                     )}
                     {program.tipe === "Tematik" && (
                       <>
-                        <SelectItem disabled={program.status === StatusProgram.DRAFT} value={StatusProgram.CLOSED}>
+                        <SelectItem
+                          disabled={program.status === StatusProgram.DRAFT}
+                          value={StatusProgram.CLOSED}
+                        >
                           {StatusProgram.CLOSED}
                         </SelectItem>
                       </>
@@ -203,7 +240,9 @@ function DetailData({ program }: DetailProps) {
             </div>
           ) : (
             <div className="flex justify-end">
-              <div className="flex gap-1 bg-green-100 text-green-500 rounded-full py-1 px-3">Program Selesai</div>
+              <div className="flex gap-1 bg-green-100 text-green-500 rounded-full py-1 px-3">
+                Program Selesai
+              </div>
             </div>
           )}
           <div className="flex flex-wrap gap-x-10 gap-y-4">
@@ -220,7 +259,8 @@ function DetailData({ program }: DetailProps) {
               <div className="font">
                 {program.start_pendaftaran && program.end_pendaftaran ? (
                   <div>
-                    {moment(program.start_pendaftaran).format("LL")} - {moment(program.end_pendaftaran).format("LL")}
+                    {moment(program.start_pendaftaran).format("LL")} -{" "}
+                    {moment(program.end_pendaftaran).format("LL")}
                   </div>
                 ) : (
                   "-"
@@ -232,7 +272,8 @@ function DetailData({ program }: DetailProps) {
               <div className="font">
                 {program.start_program && program.end_program ? (
                   <div>
-                    {moment(program.start_program).format("LL")} - {moment(program.end_program).format("LL")}
+                    {moment(program.start_program).format("LL")} -{" "}
+                    {moment(program.end_program).format("LL")}
                   </div>
                 ) : (
                   "-"
@@ -242,7 +283,9 @@ function DetailData({ program }: DetailProps) {
           </div>
           <div>
             <p className="font-bold">Deskripsi</p>
-            <div dangerouslySetInnerHTML={{ __html: program.deskripsi as string }} />
+            <div
+              dangerouslySetInnerHTML={{ __html: program.deskripsi as string }}
+            />
           </div>
           <div>
             <p className="font-bold">Goals</p>
@@ -287,7 +330,10 @@ function DetailData({ program }: DetailProps) {
           {module?.data.map((modul) => (
             <ModuleCard key={modul.id} module={modul} />
           ))}
-          <Link href={`/program/list/${programId}/module`} className="flex justify-end text-sm text-blue-500">
+          <Link
+            href={`/program/list/${programId}/module`}
+            className="flex justify-end text-sm text-blue-500"
+          >
             <Button variant="ghost">Lihat Semua Modul &gt;&gt;</Button>
           </Link>
         </div>

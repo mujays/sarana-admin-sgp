@@ -38,7 +38,10 @@ function TeachersPage() {
       });
     },
   });
-  const { userHeader } = useTeacher({ currentPage: (((users?.meta.current_page as number) - 1) * PAGE_SIZE) as number });
+  const { userHeader } = useTeacher({
+    currentPage: (((users?.meta.current_page as number) - 1) *
+      PAGE_SIZE) as number,
+  });
 
   const handlePageChange = (page: number) => {
     const params = new URLSearchParams(searchParams);
@@ -55,23 +58,39 @@ function TeachersPage() {
 
   return (
     <BodyContent
-      title="Guru"
+      title="Fasilitator"
       headerRight={
         <Button asChild>
-          <Link href={`${pathname}/add-teacher`}>Tambah Guru</Link>
+          <Link href={`${pathname}/add-teacher`}>Tambah Fasilitator</Link>
         </Button>
       }
     >
       <div className="flex w-full justify-end">
-        <InputSearch value={search} onChange={handleChange} placeholder="Search" className="w-full md:w-52" />
+        <InputSearch
+          value={search}
+          onChange={handleChange}
+          placeholder="Search"
+          className="w-full md:w-52"
+        />
       </div>
       <div className="pt-5">
-        <DataTable refetch={refetch} isLoading={isLoading} isFetching={isFetching} isError={isError} columns={userHeader} data={users?.data} />
+        <DataTable
+          refetch={refetch}
+          isLoading={isLoading}
+          isFetching={isFetching}
+          isError={isError}
+          columns={userHeader}
+          data={users?.data}
+        />
         <div className="mt-5">
           <Paginate
             currentPage={parseInt(page)}
             handlePageChange={handlePageChange}
-            totalPages={users?.data ? Math.ceil(users!.meta.total / users!.meta!.per_page || 0) : 0}
+            totalPages={
+              users?.data
+                ? Math.ceil(users!.meta.total / users!.meta!.per_page || 0)
+                : 0
+            }
             visiblePage={3}
           />
         </div>

@@ -1,11 +1,28 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 "use client";
 import { Button } from "@/components/shared/button";
-import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/shared/form";
+import {
+  Form,
+  FormControl,
+  FormDescription,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/shared/form";
 import { Input } from "@/components/shared/input";
-import MultipleInput from "@/components/shared/multiple-input";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/shared/popover";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/shared/select";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/shared/popover";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/shared/select";
 import { Skeleton } from "@/components/shared/skeleton";
 import { Calendar } from "@/components/shared/ui/calendar";
 import UploadPhoto from "@/components/shared/upload-photo";
@@ -26,6 +43,8 @@ import { toast } from "sonner";
 import { z } from "zod";
 import "moment/locale/id";
 import RichText from "@/components/shared/richtext/text-editor";
+import { TypeProgram } from "@/configs/enums";
+import MultipleInput from "@/components/shared/multiple-input";
 
 function FormProgram() {
   const queryClient = useQueryClient();
@@ -69,10 +88,16 @@ function FormProgram() {
       form.setValue("title", program.data.title);
       form.setValue("deskripsi", program.data.deskripsi);
       if (program.data.start_pendaftaran) {
-        form.setValue("start_pendaftaran", new Date(program.data.start_pendaftaran));
+        form.setValue(
+          "start_pendaftaran",
+          new Date(program.data.start_pendaftaran)
+        );
       }
       if (program.data.end_pendaftaran) {
-        form.setValue("end_pendaftaran", new Date(program.data.end_pendaftaran));
+        form.setValue(
+          "end_pendaftaran",
+          new Date(program.data.end_pendaftaran)
+        );
       }
       if (program.data.start_program) {
         form.setValue("start_program", new Date(program.data.start_program));
@@ -106,10 +131,18 @@ function FormProgram() {
           url: values.url,
           harga: values.price < 10000 ? 0 : values.price,
           harga_po: values.price_po,
-          start_program: values.start_program ? moment(values.start_program).format("YYYY-MM-DD") : null,
-          end_program: values.end_program ? moment(values.end_program).format("YYYY-MM-DD") : null,
-          start_pendaftaran: values.start_pendaftaran ? moment(values.start_pendaftaran).format("YYYY-MM-DD") : null,
-          end_pendaftaran: values.end_pendaftaran ? moment(values.end_pendaftaran).format("YYYY-MM-DD") : null,
+          start_program: values.start_program
+            ? moment(values.start_program).format("YYYY-MM-DD")
+            : null,
+          end_program: values.end_program
+            ? moment(values.end_program).format("YYYY-MM-DD")
+            : null,
+          start_pendaftaran: values.start_pendaftaran
+            ? moment(values.start_pendaftaran).format("YYYY-MM-DD")
+            : null,
+          end_pendaftaran: values.end_pendaftaran
+            ? moment(values.end_pendaftaran).format("YYYY-MM-DD")
+            : null,
           goal: values.goal.map((val) => ({ name: val })),
           meta: [
             {
@@ -135,10 +168,18 @@ function FormProgram() {
           url: values.url,
           harga: values.price < 10000 ? 0 : values.price,
           harga_po: values.price_po,
-          start_program: values.start_program ? moment(values.start_program).format("YYYY-MM-DD") : null,
-          end_program: values.end_program ? moment(values.end_program).format("YYYY-MM-DD") : null,
-          start_pendaftaran: values.start_pendaftaran ? moment(values.start_pendaftaran).format("YYYY-MM-DD") : null,
-          end_pendaftaran: values.end_pendaftaran ? moment(values.end_pendaftaran).format("YYYY-MM-DD") : null,
+          start_program: values.start_program
+            ? moment(values.start_program).format("YYYY-MM-DD")
+            : null,
+          end_program: values.end_program
+            ? moment(values.end_program).format("YYYY-MM-DD")
+            : null,
+          start_pendaftaran: values.start_pendaftaran
+            ? moment(values.start_pendaftaran).format("YYYY-MM-DD")
+            : null,
+          end_pendaftaran: values.end_pendaftaran
+            ? moment(values.end_pendaftaran).format("YYYY-MM-DD")
+            : null,
           goal: values.goal.map((val) => ({ name: val })),
           meta: [
             {
@@ -166,13 +207,30 @@ function FormProgram() {
 
   const renderForm = () => (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="bg-background p-4 rounded-lg flex flex-col gap-3">
+      <form
+        onSubmit={form.handleSubmit(onSubmit)}
+        className="bg-background p-4 rounded-lg flex flex-col gap-3"
+      >
+        <UploadPhoto
+          onChange={(val) => {
+            form.setValue("url", val);
+            form.clearErrors("url");
+          }}
+          onDelete={() => {
+            form.setValue("url", "");
+          }}
+          value={form.watch("url")}
+          title={"Gambar Thumbnail"}
+          description="Ukuran 1600 x 900"
+          label="Upload"
+          error={!form.watch("url") ? form.formState.errors.url?.message : ""}
+        />
         <FormField
           control={form.control}
           name="title"
           render={({ field }) => (
             <FormItem className="w-full">
-              <FormLabel>Nama Program</FormLabel>
+              <FormLabel>Nama Pelatihan</FormLabel>
               <FormControl>
                 <Input
                   autoComplete="off"
@@ -196,7 +254,11 @@ function FormProgram() {
                 form.setValue("deskripsi", val);
               }}
               value={form.getValues("deskripsi")}
-              error={!form.watch("deskripsi") ? form.formState.errors.deskripsi?.message : ""}
+              error={
+                !form.watch("deskripsi")
+                  ? form.formState.errors.deskripsi?.message
+                  : ""
+              }
             />
           </div>
         )}
@@ -208,107 +270,133 @@ function FormProgram() {
                 form.setValue("deskripsi", val);
               }}
               value={""}
-              error={!form.watch("deskripsi") ? form.formState.errors.deskripsi?.message : ""}
+              error={
+                !form.watch("deskripsi")
+                  ? form.formState.errors.deskripsi?.message
+                  : ""
+              }
             />
           </div>
         ) : null}
-
-        {/* <FormField
-          control={form.control}
-          name="deskripsi"
-          render={({ field }) => (
-            <FormItem className="w-full">
-              <FormLabel>Deskripsi</FormLabel>
-              <FormControl>
-                <Textarea
-                  rows={10}
-                  className="resize-none"
-                  placeholder="Tulis deskripsi..."
-                  {...field}
-                  onChange={(e) => {
-                    form.setValue("deskripsi", e.target.value);
-                    form.clearErrors("deskripsi");
-                  }}
-                />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
+        <div className="flex gap-3 flex-col md:flex-row">
+          {programId && form.watch("tipe") && (
+            <FormField
+              control={form.control}
+              name="tipe"
+              render={({ field }) => (
+                <FormItem className="w-full">
+                  <FormLabel>Tipe</FormLabel>
+                  <Select
+                    onValueChange={(val) => {
+                      form.setValue("tipe", val);
+                      form.clearErrors("tipe");
+                    }}
+                    value={field.value}
+                  >
+                    <FormControl>
+                      <SelectTrigger>
+                        <SelectValue placeholder="Pilih Tipe" />
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent>
+                      <SelectItem value={TypeProgram.ONLINE}>
+                        {TypeProgram.ONLINE}
+                      </SelectItem>
+                      <SelectItem value={TypeProgram.OFFLINE}>
+                        {TypeProgram.OFFLINE}
+                      </SelectItem>
+                      <SelectItem value={TypeProgram.WEBINAR}>
+                        {TypeProgram.WEBINAR}
+                      </SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
           )}
-        /> */}
-        {programId && form.watch("tipe") && (
-          <FormField
-            control={form.control}
-            name="tipe"
-            render={({ field }) => (
-              <FormItem className="w-full">
-                <FormLabel>Tipe</FormLabel>
-                <Select
-                  onValueChange={(val) => {
-                    form.setValue("tipe", val);
-                    form.clearErrors("tipe");
-                  }}
-                  value={field.value}
-                >
-                  <FormControl>
-                    <SelectTrigger>
-                      <SelectValue placeholder="Select Tipe" />
-                    </SelectTrigger>
-                  </FormControl>
-                  <SelectContent>
-                    <SelectItem value={"Lengkap"}>Lengkap</SelectItem>
-                    <SelectItem value={"Tematik"}>Tematik</SelectItem>
-                  </SelectContent>
-                </Select>
-                <FormMessage />
-              </FormItem>
-            )}
+          {!programId && (
+            <FormField
+              control={form.control}
+              name="tipe"
+              render={({ field }) => (
+                <FormItem className="w-full">
+                  <FormLabel>Tipe</FormLabel>
+                  <Select
+                    onValueChange={(val) => {
+                      form.setValue("tipe", val);
+                      form.clearErrors("tipe");
+                    }}
+                    value={field.value}
+                  >
+                    <FormControl>
+                      <SelectTrigger>
+                        <SelectValue placeholder="Pilih Tipe" />
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent>
+                      <SelectItem value={TypeProgram.ONLINE}>
+                        {TypeProgram.ONLINE}
+                      </SelectItem>
+                      <SelectItem value={TypeProgram.OFFLINE}>
+                        {TypeProgram.OFFLINE}
+                      </SelectItem>
+                      <SelectItem value={TypeProgram.WEBINAR}>
+                        {TypeProgram.WEBINAR}
+                      </SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          )}
+          <MultipleInput
+            onChange={(val) => {
+              form.setValue("goal", val);
+              form.clearErrors("goal");
+            }}
+            placeholder="Tujuan..."
+            label="Tujuan Program"
+            value={form.watch("goal")}
+            error={
+              form.watch("goal").length === 0
+                ? form.formState.errors.goal?.message
+                : ""
+            }
           />
-        )}
-        {!programId && (
-          <FormField
-            control={form.control}
-            name="tipe"
-            render={({ field }) => (
-              <FormItem className="w-full">
-                <FormLabel>Tipe</FormLabel>
-                <Select
-                  onValueChange={(val) => {
-                    form.setValue("tipe", val);
-                    form.clearErrors("tipe");
-                  }}
-                  value={field.value}
-                >
-                  <FormControl>
-                    <SelectTrigger>
-                      <SelectValue placeholder="Select Tipe" />
-                    </SelectTrigger>
-                  </FormControl>
-                  <SelectContent>
-                    <SelectItem value={"Tematik"}>Tematik</SelectItem>
-                    <SelectItem value={"Lengkap"}>Lengkap</SelectItem>
-                  </SelectContent>
-                </Select>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-        )}
+        </div>
         <div className="flex gap-3 flex-col md:flex-row">
           <div className="flex flex-col gap-3 md:flex-1">
-            {form.watch("tipe") === "Lengkap" ? (
+            {[TypeProgram.OFFLINE, TypeProgram.ONLINE].includes(
+              form.watch("tipe") as any
+            ) ? (
               <>
                 <FormField
                   control={form.control}
                   name="end_program"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="block md:inline">Tanggal Mulai - Tanggal Selesai</FormLabel>
+                      <FormLabel className="block md:inline">
+                        Tanggal Mulai - Tanggal Selesai
+                      </FormLabel>
                       <Popover>
                         <PopoverTrigger asChild>
                           <FormControl>
-                            <Button variant={"form"} className={cn("w-full pl-3 text-left font-normal", !form.watch("start_program") && "text-muted-foreground")}>
+                            <Button
+                              variant={"form"}
+                              className={cn(
+                                "w-full pl-3 text-left font-normal",
+                                !form.watch("start_program") &&
+                                  "text-muted-foreground"
+                              )}
+                            >
                               {form.watch("start_program") ? (
-                                `${moment(form.watch("start_program")).format("LL")} - ${moment(form.watch("end_program")).format("LL")}`
+                                `${moment(form.watch("start_program")).format(
+                                  "LL"
+                                )} - ${moment(form.watch("end_program")).format(
+                                  "LL"
+                                )}`
                               ) : (
                                 <span>Pilih tanggal</span>
                               )}
@@ -319,15 +407,25 @@ function FormProgram() {
                         <PopoverContent className="w-auto p-0" align="start">
                           <Calendar
                             mode="range"
-                            selected={{ from: form.watch("start_program"), to: form.watch("end_program") } as DateRange}
+                            selected={
+                              {
+                                from: form.watch("start_program"),
+                                to: form.watch("end_program"),
+                              } as DateRange
+                            }
                             onSelect={(date) => {
-                              form.setValue("start_program", date?.from as Date);
+                              form.setValue(
+                                "start_program",
+                                date?.from as Date
+                              );
                               if (date?.to) {
                                 form.setValue("end_program", date?.to as Date);
                                 form.clearErrors("end_program");
                               }
                             }}
-                            disabled={(date: Date) => date < new Date() || date < new Date("1900-01-01")}
+                            disabled={(date: Date) =>
+                              date < new Date() || date < new Date("1900-01-01")
+                            }
                           />
                         </PopoverContent>
                       </Popover>
@@ -340,13 +438,26 @@ function FormProgram() {
                   name="end_pendaftaran"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="block md:inline">Tanggal Pendaftaran</FormLabel>
+                      <FormLabel className="block md:inline">
+                        Tanggal Pendaftaran
+                      </FormLabel>
                       <Popover>
                         <PopoverTrigger asChild>
                           <FormControl>
-                            <Button variant={"form"} className={cn("w-full pl-3 text-left font-normal", !form.watch("start_pendaftaran") && "text-muted-foreground")}>
+                            <Button
+                              variant={"form"}
+                              className={cn(
+                                "w-full pl-3 text-left font-normal",
+                                !form.watch("start_pendaftaran") &&
+                                  "text-muted-foreground"
+                              )}
+                            >
                               {form.watch("start_pendaftaran") ? (
-                                `${moment(form.watch("start_pendaftaran")).format("LL")} - ${moment(form.watch("end_pendaftaran")).format("LL")}`
+                                `${moment(
+                                  form.watch("start_pendaftaran")
+                                ).format("LL")} - ${moment(
+                                  form.watch("end_pendaftaran")
+                                ).format("LL")}`
                               ) : (
                                 <span>Pilih tanggal</span>
                               )}
@@ -357,15 +468,29 @@ function FormProgram() {
                         <PopoverContent className="w-auto p-0" align="start">
                           <Calendar
                             mode="range"
-                            selected={{ from: form.watch("start_pendaftaran"), to: form.watch("end_pendaftaran") } as DateRange}
+                            selected={
+                              {
+                                from: form.watch("start_pendaftaran"),
+                                to: form.watch("end_pendaftaran"),
+                              } as DateRange
+                            }
                             onSelect={(date) => {
-                              form.setValue("start_pendaftaran", date?.from as Date);
+                              form.setValue(
+                                "start_pendaftaran",
+                                date?.from as Date
+                              );
                               if (date?.to) {
-                                form.setValue("end_pendaftaran", date?.to as Date);
+                                form.setValue(
+                                  "end_pendaftaran",
+                                  date?.to as Date
+                                );
                                 form.clearErrors("end_pendaftaran");
                               }
                             }}
-                            disabled={(date: Date) => date <= new Date() || date <= new Date("1900-01-01")}
+                            disabled={(date: Date) =>
+                              date <= new Date() ||
+                              date <= new Date("1900-01-01")
+                            }
                           />
                         </PopoverContent>
                       </Popover>
@@ -378,7 +503,7 @@ function FormProgram() {
                   name="capacity"
                   render={({ field }) => (
                     <FormItem className="w-full">
-                      <FormLabel>Jumlah Murid</FormLabel>
+                      <FormLabel>Kuota Pelatihan</FormLabel>
                       <FormControl>
                         <Input
                           autoComplete="off"
@@ -395,7 +520,10 @@ function FormProgram() {
                               form.setValue("capacity", +inputValue);
                               return;
                             }
-                            if (/^[0-9]*$/.test(inputValue) && !inputValue.startsWith("0")) {
+                            if (
+                              /^[0-9]*$/.test(inputValue) &&
+                              !inputValue.startsWith("0")
+                            ) {
                               form.setValue("capacity", +inputValue);
                               form.clearErrors("capacity");
                             }
@@ -409,18 +537,30 @@ function FormProgram() {
               </>
             ) : null}
 
-            {form.watch("tipe") === "Tematik" && (
+            {[TypeProgram.WEBINAR].includes(form.watch("tipe") as any) && (
               <FormField
                 control={form.control}
                 name="start_program"
                 render={({ field }) => (
                   <FormItem className="w-full ">
-                    <FormLabel className="block md:inline">Tanggal Mulai</FormLabel>
+                    <FormLabel className="block md:inline">
+                      Tanggal Mulai
+                    </FormLabel>
                     <Popover>
                       <PopoverTrigger asChild>
                         <FormControl>
-                          <Button variant={"form"} className={cn("w-full pl-3 text-left font-normal", !field.value && "text-muted-foreground")}>
-                            {field.value ? moment(form.watch("start_program")).format("LL") : <span>Pilih Tanggal</span>}
+                          <Button
+                            variant={"form"}
+                            className={cn(
+                              "w-full pl-3 text-left font-normal",
+                              !field.value && "text-muted-foreground"
+                            )}
+                          >
+                            {field.value ? (
+                              moment(form.watch("start_program")).format("LL")
+                            ) : (
+                              <span>Pilih Tanggal</span>
+                            )}
                             <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
                           </Button>
                         </FormControl>
@@ -432,7 +572,9 @@ function FormProgram() {
                           onSelect={(date) => {
                             form.setValue("start_program", date);
                           }}
-                          disabled={(date: Date) => date <= new Date() || date <= new Date("1900-01-01")}
+                          disabled={(date: Date) =>
+                            date <= new Date() || date <= new Date("1900-01-01")
+                          }
                           initialFocus
                         />
                       </PopoverContent>
@@ -465,7 +607,10 @@ function FormProgram() {
                           form.setValue("price", +inputValue);
                           return;
                         }
-                        if (/^[0-9]*$/.test(inputValue) && !inputValue.startsWith("0")) {
+                        if (
+                          /^[0-9]*$/.test(inputValue) &&
+                          !inputValue.startsWith("0")
+                        ) {
                           form.setValue("price", +inputValue);
                           form.clearErrors("price");
                         }
@@ -473,7 +618,9 @@ function FormProgram() {
                     />
                   </FormControl>
                   <FormMessage />
-                  <FormDescription>Jika kursus gratis masukkan angka dibawah Rp. 10.000</FormDescription>
+                  <FormDescription>
+                    Jika kursus gratis masukkan angka dibawah Rp. 10.000
+                  </FormDescription>
                 </FormItem>
               )}
             />
@@ -499,7 +646,10 @@ function FormProgram() {
                           form.setValue("price_po", +inputValue);
                           return;
                         }
-                        if (/^[0-9]*$/.test(inputValue) && !inputValue.startsWith("0")) {
+                        if (
+                          /^[0-9]*$/.test(inputValue) &&
+                          !inputValue.startsWith("0")
+                        ) {
                           form.setValue("price_po", +inputValue);
                           form.clearErrors("price_po");
                         }
@@ -511,36 +661,20 @@ function FormProgram() {
               )}
             />
           </div>
-          <div className="flex flex-col gap-3 md:flex-1">
-            <UploadPhoto
-              onChange={(val) => {
-                form.setValue("url", val);
-                form.clearErrors("url");
-              }}
-              onDelete={() => {
-                form.setValue("url", "");
-              }}
-              value={form.watch("url")}
-              title={"Gambar Thumbnail"}
-              description="Ukuran 1600 x 900"
-              label="Upload"
-              error={!form.watch("url") ? form.formState.errors.url?.message : ""}
-            />
-            <MultipleInput
-              onChange={(val) => {
-                form.setValue("goal", val);
-                form.clearErrors("goal");
-              }}
-              placeholder="Goals..."
-              label="Goals Program"
-              value={form.watch("goal")}
-              error={form.watch("goal").length === 0 ? form.formState.errors.goal?.message : ""}
-            />
-          </div>
         </div>
         <div className="flex justify-end items-center gap-3">
-          <Button disabled={form.formState.isSubmitting} variant="default" size="sm" className="w-20" type="submit">
-            {form.formState.isSubmitting ? <Loader2Icon className="animate-spin" /> : "Simpan"}
+          <Button
+            disabled={form.formState.isSubmitting}
+            variant="default"
+            size="sm"
+            className="w-20"
+            type="submit"
+          >
+            {form.formState.isSubmitting ? (
+              <Loader2Icon className="animate-spin" />
+            ) : (
+              "Simpan"
+            )}
           </Button>
         </div>
       </form>

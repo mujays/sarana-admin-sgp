@@ -15,7 +15,7 @@ const TabFilter = ({
 }) => (
   <div
     className={cn("w-full cursor-pointer bg-secondary py-2 text-center", {
-      "bg-indigo-400 text-background": isActive,
+      "bg-primary text-background": isActive,
       "rounded-l-lg": leftRound,
       "rounded-r-lg": rightRound,
     })}

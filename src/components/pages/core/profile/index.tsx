@@ -84,10 +84,15 @@ function Profile() {
             >
               <div className="flex flex-col items-center gap-3">
                 <Avatar className="w-20 h-20 relative">
-                  <AvatarImage src={user.avatar || "/images/avatar.png"} alt="avatar" />
+                  <AvatarImage
+                    src={user.avatar || "/images/avatar.png"}
+                    alt="avatar"
+                  />
                   <label className="absolute z-10 inset-0 cursor-pointer"></label>
                 </Avatar>
-                <label className="text-sm text-primary font-medium cursor-pointer">Ganti Photo</label>
+                <label className="text-sm text-primary font-medium cursor-pointer">
+                  Ganti Photo
+                </label>
               </div>
             </AvatarChange>
             <div className="flex gap-3 flex-wrap lg:flex-nowrap w-full">
@@ -102,7 +107,7 @@ function Profile() {
             </div>
             <div className="w-full">
               <ModalAsync
-                trigger={<Button variant="violet">Ganti Password</Button>}
+                trigger={<Button variant="default">Ganti Password</Button>}
                 title="Ganti Password"
                 onConfirm={async () => {
                   try {
@@ -124,14 +129,25 @@ function Profile() {
                   }
                 }}
               >
-                <InputPassword value={valuePassword} onChange={(e) => setValuePassword(e.target.value)} placeholder="Password" />
-                {!valuePassword && isSubmitPassword && <span className="text-sm text-destructive">password masih kosong</span>}
+                <InputPassword
+                  value={valuePassword}
+                  onChange={(e) => setValuePassword(e.target.value)}
+                  placeholder="Password"
+                />
+                {!valuePassword && isSubmitPassword && (
+                  <span className="text-sm text-destructive">
+                    password masih kosong
+                  </span>
+                )}
               </ModalAsync>
             </div>
             <p className="font-bold text-lg pt-4">Role</p>
             <div className="flex gap-3">
               {(user.roles as RoleType[])?.map((role) => (
-                <div key={role.id} className="bg-green-200 text-green-600 px-2 py-1 rounded-lg text-sm">
+                <div
+                  key={role.id}
+                  className="bg-green-200 text-green-600 px-2 py-1 rounded-lg text-sm"
+                >
                   {role.nama}
                 </div>
               ))}

@@ -34,7 +34,10 @@ function ListProgram() {
     },
   });
 
-  const { programHeader } = useProgram({ currentPage: (((programs?.meta.current_page as number) - 1) * PAGE_SIZE) as number });
+  const { programHeader } = useProgram({
+    currentPage: (((programs?.meta.current_page as number) - 1) *
+      PAGE_SIZE) as number,
+  });
 
   const handlePageChange = (page: number) => {
     const params = new URLSearchParams(searchParams);
@@ -44,10 +47,10 @@ function ListProgram() {
 
   return (
     <BodyContent
-      title="Program"
+      title="Pelatihan"
       headerRight={
         <Button asChild>
-          <Link href="/program/add">Tambah Program</Link>
+          <Link href="/program/add">Tambah Pelatihan</Link>
         </Button>
       }
     >
@@ -76,13 +79,22 @@ function ListProgram() {
           </div>
         ) : (
           <>
-            <DataTable refetch={refetch} isError={isError} isFetching={isFetching} isLoading={isLoading} columns={programHeader} data={programs?.data} />
+            <DataTable
+              refetch={refetch}
+              isError={isError}
+              isFetching={isFetching}
+              isLoading={isLoading}
+              columns={programHeader}
+              data={programs?.data}
+            />
             {programs?.data && (
               <div className="mt-5">
                 <Paginate
                   currentPage={parseInt(page)}
                   handlePageChange={handlePageChange}
-                  totalPages={Math.ceil(programs!.meta.total / programs!.meta!.per_page || 0)}
+                  totalPages={Math.ceil(
+                    programs!.meta.total / programs!.meta!.per_page || 0
+                  )}
                   visiblePage={3}
                 />
               </div>

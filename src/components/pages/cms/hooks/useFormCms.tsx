@@ -7,9 +7,10 @@ import { useQuery } from "@tanstack/react-query";
 import { useParams } from "next/navigation";
 import ArticleService from "@/services/article/article.service";
 import { FormCmsProps } from "../artikel/form-cms";
+import BannerService from "@/services/banner/banner.service";
 
 function useFormCms(props: FormCmsProps) {
-  const { articleId } = useParams();
+  const { articleId, bannerId } = useParams();
   const validateActive = (type: string[]) => type.includes(props.type);
 
   const formCmsSchema = z.object({
@@ -70,6 +71,16 @@ function useFormCms(props: FormCmsProps) {
       },
       { message: "body masih kosong" }
     ),
+    pages: z.string().refine(
+      (val) => {
+        if (validateActive(["BANNER"])) {
+          return val;
+        } else {
+          return true;
+        }
+      },
+      { message: "halaman harus diisi" }
+    ),
   });
 
   const form = useForm<z.infer<typeof formCmsSchema>>({
@@ -99,6 +110,20 @@ function useFormCms(props: FormCmsProps) {
     },
   });
 
+  const {
+    data: banner,
+    isLoading: isLoadingBanner,
+    isError: isErrorBanner,
+    isFetching: isFetchingBanner,
+    refetch: refetchBanner,
+  } = useQuery({
+    queryKey: ["banner", bannerId],
+    enabled: !!bannerId,
+    queryFn: async () => {
+      return await BannerService.getOne(parseInt(bannerId as string));
+    },
+  });
+
   useEffect(() => {
     if (!!articleId && article) {
       const metaDesc = article.data.meta?.find(
@@ -118,7 +143,12 @@ function useFormCms(props: FormCmsProps) {
         form.setValue("description", metaDesc.value);
       }
     }
-  }, [article]);
+
+    if (!!bannerId && banner) {
+      form.setValue("url", banner.data.url);
+      form.setValue("pages", banner.data.pages);
+    }
+  }, [article, banner]);
 
   return {
     formCmsSchema,
@@ -129,6 +159,13 @@ function useFormCms(props: FormCmsProps) {
       isError: isErrorArticle,
       isFetching: isFetchingArticle,
       refetch: refetchArticle,
+    },
+    banner: {
+      data: banner,
+      isLoading: isLoadingBanner,
+      isError: isErrorBanner,
+      isFetching: isFetchingBanner,
+      refetch: refetchBanner,
     },
   };
 }

@@ -1,3 +1,4 @@
+import { TypeProgram } from "@/configs/enums";
 import * as z from "zod";
 
 export const programSchema = z
@@ -17,7 +18,7 @@ export const programSchema = z
     goal: z.string().array().min(1, "isi goal setidaknya 1"),
   })
   .superRefine((value, ctx) => {
-    if (value.tipe === "Tematik") {
+    if ([TypeProgram.WEBINAR].includes(value.tipe as any)) {
       if (!value.start_program) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
@@ -27,7 +28,7 @@ export const programSchema = z
       }
     }
 
-    if (value.tipe === "Lengkap") {
+    if ([TypeProgram.OFFLINE, TypeProgram.ONLINE].includes(value.tipe as any)) {
       if (!value.end_pendaftaran && !value.start_pendaftaran) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,

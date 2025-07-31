@@ -1,6 +1,6 @@
 services:
-  fe-sgp-member:
-    container_name: fe-sgp-member
+  fe-sgp-admin:
+    container_name: fe-sgp-admin
     build: .
     ports:
       - "3000:3000"

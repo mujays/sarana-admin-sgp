@@ -1,0 +1,12 @@
+services:
+  fe-sgp-member:
+    container_name: fe-sgp-member
+    build: .
+    ports:
+      - "3000:3000"
+    networks:
+      - shared_net
+
+networks:
+  shared_net:
+    external: true

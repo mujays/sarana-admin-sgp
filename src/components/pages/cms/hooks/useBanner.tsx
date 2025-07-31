@@ -6,13 +6,12 @@ import errorResponse from "@/lib/error";
 import moment from "moment";
 import ActionTable from "@/components/shared/action-table";
 import "moment/locale/id";
-import { BannerType } from "@/services/banner/types";
 import BannerService from "@/services/banner/banner.service";
 import CheckPublish from "@/components/shared/check-publish";
 
 function useBanner({ currentPage }: { currentPage: number }) {
   const queryClient = useQueryClient();
-  const tableHeader: ColumnDef<BannerType>[] = [
+  const tableHeader: ColumnDef<any>[] = [
     {
       accessorKey: "no",
       header: "No",

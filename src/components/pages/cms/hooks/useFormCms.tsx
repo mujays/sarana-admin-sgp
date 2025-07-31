@@ -71,16 +71,16 @@ function useFormCms(props: FormCmsProps) {
       },
       { message: "body masih kosong" }
     ),
-    pages: z.string().refine(
-      (val) => {
-        if (validateActive(["BANNER"])) {
-          return val;
-        } else {
-          return true;
-        }
-      },
-      { message: "halaman harus diisi" }
-    ),
+    // pages: z.string().refine(
+    //   (val) => {
+    //     if (validateActive(["BANNER"])) {
+    //       return val;
+    //     } else {
+    //       return true;
+    //     }
+    //   },
+    //   { message: "halaman harus diisi" }
+    // ),
   });
 
   const form = useForm<z.infer<typeof formCmsSchema>>({
@@ -145,8 +145,8 @@ function useFormCms(props: FormCmsProps) {
     }
 
     if (!!bannerId && banner) {
+      console.log({ banner });
       form.setValue("url", banner.data.url);
-      form.setValue("pages", banner.data.pages);
     }
   }, [article, banner]);
 

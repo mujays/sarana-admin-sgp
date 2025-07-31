@@ -99,7 +99,7 @@ function Sidebar() {
         >
           <RxHamburgerMenu className="w-7 h-7" />
         </div>
-        <div className="text-2xl font-bold h-24 flex flex-col justify-center items-center">
+        <div className="text-2xl font-medium h-24 flex flex-col justify-center items-center">
           <Image
             width={500}
             height={300}
@@ -192,7 +192,7 @@ const NavLink = ({
       >
         <div className="flex items-center gap-4">
           {menu.icon}
-          <p className="font-bold">{menu.name}</p>
+          <p className="font-medium">{menu.name}</p>
         </div>
         {menu.children && (
           <FaChevronDown

@@ -39,6 +39,8 @@ function FormCms(props: FormCmsProps) {
   const router = useRouter();
   const queryClient = useQueryClient();
 
+  console.log({ form: form.formState.errors });
+
   async function onSubmit(values: z.infer<typeof formCmsSchema>) {
     try {
       const keyword = values.metaTag.map((meta) => ({
@@ -87,9 +89,9 @@ function FormCms(props: FormCmsProps) {
           }
           break;
         case "BANNER":
+          console.log("first");
           const payloadBanner = {
             url: values.url,
-            pages: values.pages,
           };
           if (!bannerId) {
             const response = await BannerService.create(payloadBanner);

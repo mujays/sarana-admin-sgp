@@ -17,5 +17,4 @@ export type RequestParamsBannerDto = {
 
 export type RequestBodyBannerDto = {
   url: string;
-  pages: string;
 };

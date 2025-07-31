@@ -10,13 +10,15 @@ type Props = {
 function ActionTable({ pathEdit, handleDelete }: Props) {
   return (
     <div className="flex gap-3">
-      <Link href={pathEdit} className="bg-success text-foreground p-2 rounded-lg">
-        <FaEdit />
+      <Link href={pathEdit}>
+        <FaEdit className="w-5 h-5 text-yellow-800" />
       </Link>
-      <ModalConfirmAsync title="Hapus" description="Data yang dihapus akan hilang permanen, apakah yakin?" onConfirm={handleDelete}>
-        <div className="bg-error cursor-pointer text-foreground p-2 rounded-lg">
-          <FaTrash />
-        </div>
+      <ModalConfirmAsync
+        title="Hapus"
+        description="Data yang dihapus akan hilang permanen, apakah yakin?"
+        onConfirm={handleDelete}
+      >
+        <FaTrash className="w-5 h-5 text-red-500 cursor-pointer" />
       </ModalConfirmAsync>
     </div>
   );

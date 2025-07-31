@@ -151,6 +151,7 @@ function BannerPage() {
           </div>
         ) : (
           <>
+            {/* @ts-ignore */}
             <DataTable columns={tableHeader} data={banner?.data} />
             <div className="mt-5">
               <Paginate

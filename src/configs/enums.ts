@@ -38,3 +38,9 @@ export enum TypeCoupon {
   ADDONS = "addons",
   TOPUP = "topup",
 }
+
+export enum TypeProgram {
+  ONLINE = "Kelas Online",
+  OFFLINE = "Kelas Offline",
+  WEBINAR = "Webinar",
+}

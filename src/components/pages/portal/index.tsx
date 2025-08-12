@@ -75,7 +75,7 @@ export default function Portal() {
           }}
           title="Anda akan masuk ke Program App"
           icon={<NotebookPenIcon className="w-10 h-10" />}
-          text="Program"
+          text="Pelatihan"
         />
         <CardLink
           isConfirm

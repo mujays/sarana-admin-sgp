@@ -1,18 +1,23 @@
-import { FaTicket, FaUserGear, FaUsersGear } from "react-icons/fa6";
+import { FaTicket } from "react-icons/fa6";
 import { MdStickyNote2 } from "react-icons/md";
-import {
-  FaHome,
-  FaRegNewspaper,
-  FaUserCircle,
-  FaUserFriends,
-} from "react-icons/fa";
+import { FaHome, FaRegNewspaper } from "react-icons/fa";
 import { PATHNAME_APP } from "./route";
 import {
   BanknoteIcon,
   HandCoinsIcon,
+  Image,
   MedalIcon,
   SettingsIcon,
 } from "lucide-react";
+
+import {
+  GaugeIcon,
+  UserCircleCheckIcon,
+  UserCircleIcon,
+  UserGearIcon,
+  UsersFourIcon,
+} from "@phosphor-icons/react";
+import { UserCircleGearIcon } from "@phosphor-icons/react/dist/ssr";
 
 export type MenuType = {
   path: string;
@@ -27,39 +32,32 @@ export const getMenus = (pathName: string): MenuType[] => {
       {
         path: "/core",
         name: "Dashboard",
-        icon: <FaHome size={24} />,
+        icon: <GaugeIcon size={24} />,
       },
       {
-        path: "parent-core",
-        name: "Core",
-        icon: <FaUsersGear size={24} />,
-        children: [
-          {
-            path: "/core/users",
-            name: "User",
-            icon: <FaUsersGear size={24} />,
-          },
-          {
-            path: "/core/roles",
-            name: "Role",
-            icon: <FaUserGear size={24} />,
-          },
-          {
-            path: "/core/profile",
-            name: "Profile",
-            icon: <FaUserCircle size={24} />,
-          },
-        ],
+        path: "/core/users",
+        name: "User Manajemen",
+        icon: <UserCircleGearIcon size={24} />,
+      },
+      {
+        path: "/core/roles",
+        name: "Role",
+        icon: <UserGearIcon size={24} />,
       },
       {
         path: "/core/teachers",
         name: "Fasilitator",
-        icon: <FaUserCircle size={24} />,
+        icon: <UserCircleIcon size={24} />,
       },
       {
         path: "/core/students",
-        name: "Murid",
-        icon: <FaUserFriends size={24} />,
+        name: "Member",
+        icon: <UsersFourIcon size={24} />,
+      },
+      {
+        path: "/core/profile",
+        name: "Profile",
+        icon: <UserCircleCheckIcon size={24} />,
       },
     ];
   }
@@ -72,7 +70,7 @@ export const getMenus = (pathName: string): MenuType[] => {
       },
       {
         path: "/program/list",
-        name: "Program",
+        name: "Pelatihan",
         icon: <MdStickyNote2 size={24} />,
       },
       {
@@ -131,6 +129,11 @@ export const getMenus = (pathName: string): MenuType[] => {
         path: "/cms/artikel",
         name: "Artikel",
         icon: <FaRegNewspaper size={24} />,
+      },
+      {
+        path: "/cms/banner",
+        name: "Banner",
+        icon: <Image size={24} />,
       },
       // {
       //   path: "/cms/project",

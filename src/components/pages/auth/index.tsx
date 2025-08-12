@@ -48,8 +48,26 @@ function AuthPage() {
   }
 
   return (
-    <div className="min-h-screen flex justify-center items-center lg:justify-between lg:gap-10 px-4">
-      <div className="w-full md:max-w-[50vw] xl:max-w-[30vw] max-xl:max-w-[500px] lg:flex-1 border lg:border-none rounded-md p-3">
+    <div className="min-h-screen flex justify-center items-center lg:justify-between lg:gap-10">
+      <div className="lg:flex-1 lg:flex-col lg:gap-y-3 bg-[#B4D33499] hidden lg:flex items-center justify-center self-stretch">
+        <Image
+          width={500}
+          height={300}
+          priority
+          alt={"Banner Login"}
+          src={"/images/sgp-logo.png"}
+          sizes="100vw"
+          style={{
+            width: "200px",
+            height: "auto",
+            filter: "brightness(0) invert(0)",
+          }}
+        />
+        <p className="font-semibold">
+          Selemat datang di Sekolah Guru Pemimpin. Admin!
+        </p>
+      </div>
+      <div className="w-full md:max-w-[50vw] max-xl:max-w-[500px] lg:flex-1 border lg:border-none rounded-md p-3">
         <div className="flex lg:hidden justify-center mb-5 border-b lg:border-none pb-3">
           <span className="text-accent-foreground font-bold text-xl">
             Login
@@ -57,7 +75,7 @@ function AuthPage() {
         </div>
         <div className="hidden lg:flex justify-center mb-5 border-b lg:border-none pb-3">
           <span className="text-accent-foreground font-bold text-xl">
-            Halo, Silahkan login untuk masuk
+            Silakan masuk untuk mengakses Admin!
           </span>
         </div>
         <Form {...form}>
@@ -109,7 +127,7 @@ function AuthPage() {
               type="submit"
               className="!mt-4"
             >
-              Login
+              Masuk
             </Button>
           </form>
         </Form>
@@ -118,20 +136,6 @@ function AuthPage() {
           <p className="text-info">Pendidikan</p>
           <p className="text-accent">Cerdas App</p>
         </div>
-      </div>
-      <div className="lg:flex-1 bg-indigo-300/50 hidden lg:flex items-center justify-center self-stretch">
-        <Image
-          width={500}
-          height={300}
-          priority
-          alt={"Banner Login"}
-          src={"/images/login-banner.svg"}
-          sizes="100vw"
-          style={{
-            width: "500px",
-            height: "auto",
-          }}
-        />
       </div>
     </div>
   );

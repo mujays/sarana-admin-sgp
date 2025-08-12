@@ -2,9 +2,9 @@ import ModalConfirmAsync from "@/components/shared/modal-confirm-async";
 import errorResponse from "@/lib/error";
 import RoleService from "@/services/role/role.service";
 import { RoleType } from "@/services/role/types";
+import { NotePencilIcon, TrashIcon } from "@phosphor-icons/react";
 import { useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
-import { FaEdit, FaTrash } from "react-icons/fa";
 import { toast } from "sonner";
 
 type Props = {
@@ -29,12 +29,22 @@ function ActionRole({ data }: Props) {
 
   return (
     <div className="flex gap-3">
-      <Link href={`/core/roles/edit-role/${data.id}`} className="bg-success text-foreground p-2 rounded-lg">
-        <FaEdit />
+      <Link
+        href={`/core/roles/edit-role/${data.id}`}
+        className="text-yellow-900 flex items-center gap-1"
+      >
+        <NotePencilIcon />
+        <span>Edit</span>
       </Link>
-      <ModalConfirmAsync title="Hapus" description="Data yang dihapus akan hilang permanen, apakah yakin?" onConfirm={handleDelete}>
-        <div className="bg-error cursor-pointer text-foreground p-2 rounded-lg">
-          <FaTrash />
+
+      <ModalConfirmAsync
+        title="Hapus"
+        description="Data yang dihapus akan hilang permanen, apakah yakin?"
+        onConfirm={handleDelete}
+      >
+        <div className="text-red-500 flex items-center gap-1 cursor-pointer">
+          <TrashIcon />
+          <span>Hapus</span>
         </div>
       </ModalConfirmAsync>
     </div>

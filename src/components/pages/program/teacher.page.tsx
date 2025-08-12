@@ -21,13 +21,13 @@ import errorResponse from "@/lib/error";
 import { cn } from "@/lib/utils";
 import ProgramService from "@/services/program/program.service";
 import UserService from "@/services/user/user.service";
+import { TrashIcon } from "@phosphor-icons/react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   CheckIcon,
   ChevronDownIcon,
   Loader2Icon,
   PlusIcon,
-  TrashIcon,
 } from "lucide-react";
 import { useParams } from "next/navigation";
 import * as React from "react";
@@ -178,13 +178,10 @@ function TeacherProgramPage() {
                         }
                       }}
                     >
-                      <Button
-                        size="sm"
-                        variant="destructive"
-                        className="bg-red-500"
-                      >
+                      <div className="text-red-500 flex items-center gap-1 cursor-pointer">
                         <TrashIcon />
-                      </Button>
+                        <span className="text-xs">Delete</span>
+                      </div>
                     </ModalConfirmAsync>
                   </div>
                 ))}

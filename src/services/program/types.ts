@@ -23,6 +23,7 @@ export type ProgramType = {
   updated_at: null | Date;
   guru_count?: number;
   member_count?: number;
+  module_count?: number;
   guru?: TeacherType[];
   template_active?: TemplateCertificateType;
   meta: {

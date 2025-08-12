@@ -6,7 +6,6 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useSearchParams } from "next/navigation";
 import { FaEdit, FaEye, FaTrash } from "react-icons/fa";
 import { toast } from "sonner";
-import { useState } from "react";
 import Link from "next/link";
 
 type Props = {
@@ -17,11 +16,6 @@ function ActionProgram({ data }: Props) {
   const queryClient = useQueryClient();
   const searchParams = useSearchParams();
   const page = searchParams.get("page") ?? "1";
-  const [isEdit, setIsEdit] = useState(false);
-
-  const toggleEdit = () => {
-    setIsEdit(!isEdit);
-  };
 
   const handleDelete = async () => {
     try {
@@ -38,16 +32,18 @@ function ActionProgram({ data }: Props) {
 
   return (
     <div className="flex gap-3">
-      <Link href={`/program/list/${data.id}/detail`} className="bg-violet-500 cursor-pointer text-white p-2 rounded-lg">
-        <FaEye />
+      <Link href={`/program/list/${data.id}/detail`}>
+        <FaEye className="w-5 h-5 text-blue-500" />
       </Link>
-      <Link href={`/program/edit/${data.id}`} className="bg-success cursor-pointer text-foreground p-2 rounded-lg">
-        <FaEdit />
+      <Link href={`/program/edit/${data.id}`}>
+        <FaEdit className="w-5 h-5 text-yellow-800" />
       </Link>
-      <ModalConfirmAsync title="Hapus" description="Data yang dihapus akan hilang permanen, apakah yakin?" onConfirm={handleDelete}>
-        <div className="bg-error cursor-pointer text-foreground p-2 rounded-lg">
-          <FaTrash />
-        </div>
+      <ModalConfirmAsync
+        title="Hapus"
+        description="Data yang dihapus akan hilang permanen, apakah yakin?"
+        onConfirm={handleDelete}
+      >
+        <FaTrash className="w-5 h-5 text-red-500 cursor-pointer" />
       </ModalConfirmAsync>
     </div>
   );

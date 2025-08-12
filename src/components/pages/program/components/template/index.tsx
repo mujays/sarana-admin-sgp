@@ -2,7 +2,6 @@
 import { Button } from "@/components/shared/button";
 import BodyContent from "@/components/shared/layout/body-content";
 import { PAGE_SIZE } from "@/configs/app.config";
-import CouponService from "@/services/coupon/coupon.service";
 import { useQuery } from "@tanstack/react-query";
 import {
   useParams,
@@ -54,7 +53,7 @@ function TemplatePage() {
 
   return (
     <BodyContent
-      title="Kupon"
+      title="Template Sertifikat"
       headerRight={
         <Button onClick={() => push(pathname + "/add-template")}>
           Tambah Template

@@ -34,7 +34,5 @@ export default function SessionGuard({
       </div>
     );
 
-  console.log({ isVerified });
-
   return <>{children}</>;
 }

@@ -2,7 +2,14 @@
 "use client";
 import TabFilter from "@/components/shared/TabFilter";
 import { Button } from "@/components/shared/button";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/shared/form";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/shared/form";
 import { Input } from "@/components/shared/input";
 import BodyContent from "@/components/shared/layout/body-content";
 import Paginate from "@/components/shared/paginate";
@@ -91,7 +98,10 @@ function FormRole() {
           router.push("/core/roles");
         }
       } else {
-        const response = await RoleService.update(parseInt(roleId as string), values);
+        const response = await RoleService.update(
+          parseInt(roleId as string),
+          values
+        );
         if (response.success) {
           toast.success("Role Berhasil Diupdate");
           form.reset();
@@ -105,7 +115,10 @@ function FormRole() {
 
   const renderForm = () => (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="bg-background p-5 rounded-lg border flex flex-col gap-3">
+      <form
+        onSubmit={form.handleSubmit(onSubmit)}
+        className="bg-background p-5 rounded-lg border flex flex-col gap-3"
+      >
         <FormField
           control={form.control}
           name="nama"
@@ -113,7 +126,12 @@ function FormRole() {
             <FormItem>
               <FormLabel>Nama</FormLabel>
               <FormControl>
-                <Input autoComplete="off" placeholder="Nama" className="lg:w-[20rem]" {...field} />
+                <Input
+                  autoComplete="off"
+                  placeholder="Nama"
+                  className="lg:w-[20rem]"
+                  {...field}
+                />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -137,10 +155,14 @@ function FormRole() {
             }}
             isActive={apps === "program"}
           >
-            Program
+            Pelatihan
           </TabFilter>
         </div>
-        {form.formState.errors.permissions && <p className="text-destructive font-bold">{form.formState.errors.permissions.message}</p>}
+        {form.formState.errors.permissions && (
+          <p className="text-destructive font-bold">
+            {form.formState.errors.permissions.message}
+          </p>
+        )}
 
         {isLoading ? (
           <>
@@ -183,17 +205,27 @@ function FormRole() {
                       <FormItem className="flex items-center gap-2">
                         <FormControl>
                           <Switch
-                            checked={form.watch("permissions").includes(perm.id)}
+                            checked={form
+                              .watch("permissions")
+                              .includes(perm.id)}
                             onCheckedChange={() => {
-                              const currentPermissions = form.watch("permissions");
-                              const updatedPermissions = currentPermissions.includes(perm.id) ? currentPermissions.filter((r) => r !== perm.id) : [...currentPermissions, perm.id];
+                              const currentPermissions =
+                                form.watch("permissions");
+                              const updatedPermissions =
+                                currentPermissions.includes(perm.id)
+                                  ? currentPermissions.filter(
+                                      (r) => r !== perm.id
+                                    )
+                                  : [...currentPermissions, perm.id];
                               form.setValue("permissions", updatedPermissions);
                               form.clearErrors("permissions");
                             }}
                           />
                         </FormControl>
                         <div className="space-y-0.5">
-                          <FormLabel className="text-base capitalize">{perm.function.split("-").join(" ")}</FormLabel>
+                          <FormLabel className="text-base capitalize">
+                            {perm.function.split("-").join(" ")}
+                          </FormLabel>
                         </div>
                       </FormItem>
                     )}
@@ -203,13 +235,24 @@ function FormRole() {
             </div>
 
             <div className="mt-5">
-              <Paginate currentPage={page} handlePageChange={handlePageChange} totalPages={Math.ceil(permissions!.meta.total / permissions!.meta!.per_page || 0)} visiblePage={3} />
+              <Paginate
+                currentPage={page}
+                handlePageChange={handlePageChange}
+                totalPages={Math.ceil(
+                  permissions!.meta.total / permissions!.meta!.per_page || 0
+                )}
+                visiblePage={3}
+              />
             </div>
           </>
         )}
         <div className="py-4 flex justify-center">
           <Button disabled={form.formState.isSubmitting} type="submit">
-            {form.formState.isSubmitting ? "Loading" : roleId ? "Simpan Role" : "Tambah Role"}
+            {form.formState.isSubmitting
+              ? "Loading"
+              : roleId
+              ? "Simpan Role"
+              : "Tambah Role"}
           </Button>
         </div>
       </form>

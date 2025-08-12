@@ -34,7 +34,10 @@ function UsersPage() {
       });
     },
   });
-  const { userHeader } = useUsers({ currentPage: (((users?.meta.current_page as number) - 1) * PAGE_SIZE) as number });
+  const { userHeader } = useUsers({
+    currentPage: (((users?.meta.current_page as number) - 1) *
+      PAGE_SIZE) as number,
+  });
 
   const handlePageChange = (page: number) => {
     const params = new URLSearchParams(searchParams);
@@ -44,7 +47,7 @@ function UsersPage() {
 
   return (
     <BodyContent
-      title="Users"
+      title="User Manajemen"
       headerRight={
         <Button asChild>
           <Link href={`${pathname}/add-user`}>Tambah User</Link>
@@ -58,13 +61,21 @@ function UsersPage() {
           isFetching={isFetching}
           isError={isError}
           columns={userHeader}
-          data={!auth.user ? users?.data : users?.data.filter((user) => user.id !== auth.user?.id)}
+          data={
+            !auth.user
+              ? users?.data
+              : users?.data.filter((user) => user.id !== auth.user?.id)
+          }
         />
         <div className="mt-5">
           <Paginate
             currentPage={parseInt(page)}
             handlePageChange={handlePageChange}
-            totalPages={users?.data ? Math.ceil(users!.meta.total / users!.meta!.per_page || 0) : 0}
+            totalPages={
+              users?.data
+                ? Math.ceil(users!.meta.total / users!.meta!.per_page || 0)
+                : 0
+            }
             visiblePage={3}
           />
         </div>

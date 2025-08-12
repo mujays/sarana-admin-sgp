@@ -12,32 +12,7 @@ import { FaChevronDown } from "react-icons/fa";
 import { RxHamburgerMenu } from "react-icons/rx";
 import { logout, logoutProgram } from "@/lib/auth";
 import useMediaQuery from "@/hooks/useMediaQuery";
-
-const renderTile = (path: string) => {
-  if (path === "/") {
-    return (
-      <>
-        <p className="text-info">Sekolah</p>
-        <p className="text-accent">Guru Pemimpin</p>
-      </>
-    );
-  }
-  if (path.startsWith("/core")) {
-    return <p className="text-info">Core Apps</p>;
-  }
-  if (path.startsWith("/program")) {
-    return <p className="text-info">Program Apps</p>;
-  }
-  if (path.startsWith("/keuangan")) {
-    return <p className="text-info">Keuangan Apps</p>;
-  }
-  if (path.startsWith("/crm")) {
-    return <p className="text-info">CRM Apps</p>;
-  }
-  if (path.startsWith("/cms")) {
-    return <p className="text-info">CMS Apps</p>;
-  }
-};
+import Image from "next/image";
 
 function Sidebar() {
   let isTabletMid = useMediaQuery("(max-width: 770px)");
@@ -124,8 +99,18 @@ function Sidebar() {
         >
           <RxHamburgerMenu className="w-7 h-7" />
         </div>
-        <div className="text-2xl font-bold h-24 flex flex-col justify-center items-center">
-          {renderTile(pathname)}
+        <div className="text-2xl font-medium h-24 flex flex-col justify-center items-center">
+          <Image
+            width={500}
+            height={300}
+            priority
+            alt={"Banner Login"}
+            src={"/images/sgp-logo.png"}
+            style={{
+              width: "130px",
+              height: "auto",
+            }}
+          />
         </div>
 
         <div className="grow flex flex-col scrollbar-thumb-rounded-full scrollbar-thin scrollbar-track-rounded-full scrollbar-thumb-slate-700 scrollbar-track-slate-300 h-32 overflow-y-auto">
@@ -162,7 +147,7 @@ function Sidebar() {
                 logoutProgram();
                 router.replace("/login");
               }}
-              className="flex px-4 gap-2 py-4 items-center cursor-pointer hover:bg-primary hover:text-primary-foreground transition-colors"
+              className="flex px-4 gap-2 py-4 items-center text-red-500 cursor-pointer hover:bg-primary hover:text-primary-foreground transition-colors"
             >
               <LuLogOut />
               <p className="font-medium">Logout</p>
@@ -207,7 +192,7 @@ const NavLink = ({
       >
         <div className="flex items-center gap-4">
           {menu.icon}
-          <p className="font-bold">{menu.name}</p>
+          <p className="font-medium">{menu.name}</p>
         </div>
         {menu.children && (
           <FaChevronDown

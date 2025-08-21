@@ -368,9 +368,11 @@ function FormProgram() {
         </div>
         <div className="flex gap-3 flex-col md:flex-row">
           <div className="flex flex-col gap-3 md:flex-1">
-            {[TypeProgram.OFFLINE, TypeProgram.ONLINE].includes(
-              form.watch("tipe") as any
-            ) ? (
+            {[
+              TypeProgram.OFFLINE,
+              TypeProgram.ONLINE,
+              TypeProgram.WEBINAR,
+            ].includes(form.watch("tipe") as any) ? (
               <>
                 <FormField
                   control={form.control}

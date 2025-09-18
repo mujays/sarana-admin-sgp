@@ -17,10 +17,12 @@ import { useState } from "react";
 import { LoaderIcon } from "lucide-react";
 import {
   BookOpenTextIcon,
+  CalendarCheckIcon,
   ChalkboardIcon,
   CheckSquareOffsetIcon,
   EyeIcon,
   ListChecksIcon,
+  NutIcon,
   StackPlusIcon,
   UsersFourIcon,
 } from "@phosphor-icons/react";
@@ -197,6 +199,28 @@ function DetailData({ program }: DetailProps) {
           >
             <p className="text-blue-400">Tugas</p>
             <CheckSquareOffsetIcon className="text-blue-400 w-6 h-6" />
+            <div className="border-t pt-2 mt-2 w-full flex justify-center items-center cursor-pointer gap-1">
+              <EyeIcon className="text-blue-400 w-4 h-4" />
+              <p className="text-xs text-blue-400">Lihat</p>
+            </div>
+          </Link>
+          <Link
+            href={`/program/list/${programId}/fasilitas`}
+            className="bg-white flex flex-col p-3 rounded-lg justify-center items-center"
+          >
+            <p className="text-blue-400">Fasilitas</p>
+            <NutIcon className="text-blue-400 w-6 h-6" />
+            <div className="border-t pt-2 mt-2 w-full flex justify-center items-center cursor-pointer gap-1">
+              <EyeIcon className="text-blue-400 w-4 h-4" />
+              <p className="text-xs text-blue-400">Lihat</p>
+            </div>
+          </Link>
+          <Link
+            href={`/program/list/${programId}/jadwal`}
+            className="bg-white flex flex-col p-3 rounded-lg justify-center items-center"
+          >
+            <p className="text-blue-400">Jadwal</p>
+            <CalendarCheckIcon className="text-blue-400 w-6 h-6" />
             <div className="border-t pt-2 mt-2 w-full flex justify-center items-center cursor-pointer gap-1">
               <EyeIcon className="text-blue-400 w-4 h-4" />
               <p className="text-xs text-blue-400">Lihat</p>

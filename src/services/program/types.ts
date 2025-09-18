@@ -38,6 +38,26 @@ export type ProgramType = {
   }[];
 };
 
+export type FacilitiesType = {
+  id: number;
+  program_id: number;
+  name: string;
+  icon: string;
+  description: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
+export type ForumType = {
+  id: number;
+  program_id: number;
+  title: string;
+  is_active: boolean;
+  description: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
 export type AbsenceType = {
   id: number;
   module_id: number;

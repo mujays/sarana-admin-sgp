@@ -8,12 +8,12 @@ import {
   Image,
   MedalIcon,
   SettingsIcon,
+  UserCircleIcon,
 } from "lucide-react";
 
 import {
   GaugeIcon,
   UserCircleCheckIcon,
-  UserCircleIcon,
   UserGearIcon,
   UsersFourIcon,
 } from "@phosphor-icons/react";
@@ -43,16 +43,6 @@ export const getMenus = (pathName: string): MenuType[] => {
         path: "/core/roles",
         name: "Role",
         icon: <UserGearIcon size={24} />,
-      },
-      {
-        path: "/core/teachers",
-        name: "Fasilitator",
-        icon: <UserCircleIcon size={24} />,
-      },
-      {
-        path: "/core/students",
-        name: "Member",
-        icon: <UsersFourIcon size={24} />,
       },
       {
         path: "/core/profile",
@@ -115,6 +105,16 @@ export const getMenus = (pathName: string): MenuType[] => {
         path: "/crm/kupon",
         name: "Kupon",
         icon: <FaTicket size={24} />,
+      },
+      {
+        path: "/crm/teachers",
+        name: "Fasilitator",
+        icon: <UserCircleIcon size={24} />,
+      },
+      {
+        path: "/crm/students",
+        name: "Member",
+        icon: <UsersFourIcon size={24} />,
       },
     ];
   }

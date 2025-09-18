@@ -72,6 +72,12 @@ const ProgramService = {
     >(`/program/${id}`, payload);
     return response.data;
   },
+  addSchedule: async (programId: number, payload: any) => {
+    const response = await axiosConfigProgram.post<
+      ResponseMockupDto<ProgramType>
+    >(`/program/${programId}/schedules`, payload);
+    return response.data;
+  },
   updateAny: async (id: number, payload: any) => {
     const response = await axiosConfigProgram.patch<
       ResponseMockupDto<ProgramType>

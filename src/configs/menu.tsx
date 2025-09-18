@@ -68,6 +68,11 @@ export const getMenus = (pathName: string): MenuType[] => {
         name: "Sertifikat",
         icon: <MedalIcon size={24} />,
       },
+      {
+        path: "/program/teachers",
+        name: "Fasilitator",
+        icon: <UserCircleIcon size={24} />,
+      },
     ];
   }
   if (pathName.startsWith(PATHNAME_APP.FINANCE)) {
@@ -105,11 +110,6 @@ export const getMenus = (pathName: string): MenuType[] => {
         path: "/crm/kupon",
         name: "Kupon",
         icon: <FaTicket size={24} />,
-      },
-      {
-        path: "/crm/teachers",
-        name: "Fasilitator",
-        icon: <UserCircleIcon size={24} />,
       },
       {
         path: "/crm/students",

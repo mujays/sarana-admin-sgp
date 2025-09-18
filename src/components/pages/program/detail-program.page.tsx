@@ -35,6 +35,7 @@ import {
 } from "@/components/shared/select";
 import { StatusProgram, TypeProgram } from "@/configs/enums";
 import errorResponse from "@/lib/error";
+import JadwalProgram from "./jadwal-program";
 
 function DetailProgram() {
   const { programId } = useParams();
@@ -406,6 +407,7 @@ function DetailData({ program }: DetailProps) {
               </Button>
             </div>
           </div>
+          <JadwalProgram program={program} />
           <div>
             <p className="font-bold">Deskripsi</p>
             <div

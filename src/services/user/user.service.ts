@@ -14,6 +14,7 @@ import {
   UserType,
 } from "./types";
 import axiosConfigCrm from "@/configs/axios.crm";
+import axiosConfigProgram from "@/configs/axios.program";
 
 const UserService = {
   getAll: async (params: RequestParamsGetUserDto) => {
@@ -24,18 +25,18 @@ const UserService = {
     });
     return response.data;
   },
-  getAllTeacher: async (params: RequestParamsGetUserDto) => {
-    const response = await axiosConfigCrm.get<
+  getAllTeacher: async (params: any) => {
+    const response = await axiosConfigProgram.get<
       ResponseMockupPaginateDto<TeacherType[]>
-    >("/guru", {
+    >("/fasilitator", {
       params,
     });
     return response.data;
   },
   getChartTeacher: async (params: any) => {
-    const response = await axiosConfigCrm.get<
+    const response = await axiosConfigProgram.get<
       ResponseMockupDto<{ month: string[]; value: number[] }>
-    >("/guru", {
+    >("/fasilitator", {
       params,
     });
     return response.data;
@@ -66,12 +67,11 @@ const UserService = {
     return response.data;
   },
   getOneTeacher: async (id: number, params?: RequestParamsGetUserDetailDto) => {
-    const response = await axiosConfigCrm.get<ResponseMockupDto<TeacherType>>(
-      `/guru/${id}`,
-      {
-        params,
-      }
-    );
+    const response = await axiosConfigProgram.get<
+      ResponseMockupDto<TeacherType>
+    >(`/fasilitator/${id}`, {
+      params,
+    });
     return response.data;
   },
   getTotalUser: async (params: any) => {
@@ -83,9 +83,9 @@ const UserService = {
     return response.data;
   },
   getTotalTeacher: async (params: any) => {
-    const response = await axiosConfigCrm.get<
+    const response = await axiosConfigProgram.get<
       ResponseMockupPaginateDto<TotalOnly>
-    >("/guru", {
+    >("/fasilitator", {
       params,
     });
     return response.data;
@@ -107,7 +107,7 @@ const UserService = {
   },
   createTeacher: async (payload: RequestBodyTeacherDto) => {
     const response = await axiosConfigCrm.post<ResponseMockupDto<TeacherType>>(
-      `/guru`,
+      `/fasilitator`,
       payload
     );
     return response.data;
@@ -121,14 +121,14 @@ const UserService = {
   },
   updateTeacher: async (id: number, payload: RequestBodyTeacherDto) => {
     const response = await axiosConfigCrm.put<ResponseMockupDto<TeacherType>>(
-      `/guru/${id}`,
+      `/fasilitator/${id}`,
       payload
     );
     return response.data;
   },
   updateStatusTeacher: async (id: number, status: string) => {
     const response = await axiosConfigCrm.patch<ResponseMockupDto<TeacherType>>(
-      `/guru/${id}`,
+      `/fasilitator/${id}`,
       {
         status,
       }
@@ -164,9 +164,9 @@ const UserService = {
     return response.data;
   },
   deleteTeacher: async (id: number) => {
-    const response = await axiosConfigCrm.delete<
+    const response = await axiosConfigProgram.delete<
       ResponseMockupDto<TeacherType>
-    >(`/guru/${id}`);
+    >(`/fasilitator/${id}`);
     return response.data;
   },
   deleteStudent: async (id: number) => {

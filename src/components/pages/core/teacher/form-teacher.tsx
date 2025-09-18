@@ -76,7 +76,7 @@ function FormTeacher() {
         if (response.success) {
           toast.success("Fasilitator Berhasil Ditambahkan");
           form.reset();
-          router.push("/core/teachers");
+          router.push("/program/teachers");
         }
         await queryClient.invalidateQueries({
           queryKey: ["teacher", teacherId],
@@ -90,7 +90,7 @@ function FormTeacher() {
         if (response.success) {
           toast.success("Fasilitator Berhasil Diupdate");
           form.reset();
-          router.push("/core/teachers");
+          router.push("/program/teachers");
         }
         await queryClient.invalidateQueries({
           queryKey: ["teacher", teacherId],

@@ -217,10 +217,10 @@ function DetailData({ program }: DetailProps) {
             </div>
           </Link>
           <Link
-            href={`/program/list/${programId}/jadwal`}
+            href={`/program/list/${programId}/forum`}
             className="bg-white flex flex-col p-3 rounded-lg justify-center items-center"
           >
-            <p className="text-blue-400">Jadwal</p>
+            <p className="text-blue-400">Forum</p>
             <CalendarCheckIcon className="text-blue-400 w-6 h-6" />
             <div className="border-t pt-2 mt-2 w-full flex justify-center items-center cursor-pointer gap-1">
               <EyeIcon className="text-blue-400 w-4 h-4" />

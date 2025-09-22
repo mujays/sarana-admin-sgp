@@ -1,4 +1,4 @@
-import FormFacility from "../../tambah/page";
+import FormFacility from "@/components/pages/program/form-facility";
 
 export const metadata = {
   description: "Edit Fasilitas",

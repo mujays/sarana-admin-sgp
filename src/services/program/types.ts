@@ -26,6 +26,9 @@ export type ProgramType = {
   module_count?: number;
   guru?: TeacherType[];
   template_active?: TemplateCertificateType;
+  schedules: ScheduleType[];
+  facilities: FacilitiesType[];
+  forum: ForumType | null;
   meta: {
     id: number;
     name: string;
@@ -54,6 +57,28 @@ export type ForumType = {
   title: string;
   is_active: boolean;
   description: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
+export type ScheduleType = {
+  id: number;
+  program_id: number;
+  type: string;
+  day_of_week: number;
+  start_time: string;
+  end_time: string;
+  timezone: string;
+  fasilitator_id: number;
+  is_active: boolean;
+  zoom_meeting_id: string;
+  zoom_join_url: string;
+  zoom_passcode: string;
+  location_name: string | null;
+  location_address: string | null;
+  location_lat: string | null;
+  location_lng: string | null;
+  fasilitator: TeacherType;
   created_at: string;
   updated_at: string;
 };

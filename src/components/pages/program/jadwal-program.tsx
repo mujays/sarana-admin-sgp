@@ -1,12 +1,14 @@
 import { TypeProgram } from "@/configs/enums";
 import { useDisclosure } from "@/hooks/useDisclosure";
 import errorResponse from "@/lib/error";
+import { getDayOfWeek } from "@/lib/utils";
 import ProgramService from "@/services/program/program.service";
 import { ProgramType } from "@/services/program/types";
 import UserService from "@/services/user/user.service";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Button,
+  Collapse,
   Form,
   Input,
   Modal,
@@ -69,10 +71,56 @@ function JadwalProgram({ program }: { program: ProgramType }) {
   };
 
   return (
-    <div className="border rounded-xl p-3">
+    <div className="border rounded-xl p-3 space-y-3">
       <p className="font-bold">Jadwal</p>
       <div className="flex flex-col items-center justify-center gap-1">
-        <p className="text-sm">Belum ada jadwal program</p>
+        {program.schedules.length === 0 && (
+          <Typography.Text className="text-sm">
+            Belum ada jadwal untuk program ini
+          </Typography.Text>
+        )}
+        <Collapse accordion className="w-full">
+          {program.schedules.map((schedule) => {
+            const title = `${getDayOfWeek(schedule.day_of_week)} | ${
+              schedule.start_time
+            } - ${schedule.end_time}`;
+            return (
+              <Collapse.Panel header={title} key={schedule.id}>
+                <p>
+                  <strong>Tipe:</strong> {schedule.type}
+                </p>
+                <p>
+                  <strong>Aktif:</strong> {schedule.is_active ? "Ya" : "Tidak"}
+                </p>
+
+                {schedule.type === "online" ? (
+                  <>
+                    <p>
+                      <strong>Zoom URL:</strong> {schedule.zoom_join_url ?? "-"}
+                    </p>
+                    <p>
+                      <strong>Passcode:</strong> {schedule.zoom_passcode ?? "-"}
+                    </p>
+                    <p>
+                      <strong>Fasilitator:</strong>{" "}
+                      {schedule.fasilitator?.name ?? "-"}
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <p>
+                      <strong>Lokasi:</strong> {schedule.location_name ?? "-"}
+                    </p>
+                    <p>
+                      <strong>Alamat:</strong>{" "}
+                      {schedule.location_address ?? "-"}
+                    </p>
+                  </>
+                )}
+              </Collapse.Panel>
+            );
+          })}
+        </Collapse>
         <Button type="dashed" onClick={() => modal.onOpen()}>
           Tambah Jadwal
         </Button>

@@ -33,7 +33,7 @@ export const facilitySchema = z.object({
     .max(200, "deskripsi terlalu panjang, maksimal 200 karakter"),
 });
 
-function FormFacility({ existingId }: { existingId: number }) {
+function FormFacility({ existingId }: { existingId?: number }) {
   const form = useForm<z.infer<typeof facilitySchema>>({
     resolver: zodResolver(facilitySchema),
     defaultValues: {
@@ -58,7 +58,7 @@ function FormFacility({ existingId }: { existingId: number }) {
     queryFn: async () => {
       return await ProgramService.getOneFacility(
         parseInt(programId as string),
-        existingId
+        existingId!
       );
     },
   });

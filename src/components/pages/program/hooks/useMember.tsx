@@ -2,10 +2,7 @@
 import { ColumnDef } from "@tanstack/react-table";
 import "moment/locale/id";
 import { StudentType } from "@/services/user/types";
-import Link from "next/link";
 import { useParams } from "next/navigation";
-import { FaEye } from "react-icons/fa";
-import { Button } from "@/components/shared/button";
 import CheckComponents from "@/components/shared/check-component";
 
 function useMember({ currentPage }: { currentPage: number }) {
@@ -41,7 +38,11 @@ function useMember({ currentPage }: { currentPage: number }) {
       accessorKey: "noHp",
       header: "Nomor HP",
       cell: ({ row }) => {
-        return <span className="whitespace-nowrap">{row.original.phone}</span>;
+        return (
+          <span className="whitespace-nowrap">
+            {row.original?.phone || "-"}
+          </span>
+        );
       },
     },
     {
@@ -52,22 +53,6 @@ function useMember({ currentPage }: { currentPage: number }) {
           <CheckComponents
             value={row.original.status.toLocaleLowerCase() === "aktif"}
           />
-        );
-      },
-    },
-    {
-      header: "Action",
-      enableHiding: false,
-      cell: ({ row }) => {
-        return (
-          <Button asChild size="sm" variant="violet">
-            <Link
-              href={`/program/list/${programId}/members/${row.original.id}`}
-              className="cursor-pointer text-white p-2 rounded-lg"
-            >
-              <FaEye className="w-5 h-5" />
-            </Link>
-          </Button>
         );
       },
     },

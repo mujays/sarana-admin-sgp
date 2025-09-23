@@ -57,6 +57,21 @@ const UserService = {
     });
     return response.data;
   },
+  getAllStudentProgram: async (programId: number, params: any) => {
+    const response = await axiosConfigProgram.get<
+      ResponseMockupPaginateDto<StudentType[]>
+    >(`/program/${programId}/members`, {
+      params,
+    });
+    return response.data;
+  },
+  assignMember: async (programId: number, payload: any) => {
+    const response = await axiosConfigCrm.post<ResponseMockupDto<StudentType>>(
+      `/program/${programId}/members`,
+      payload
+    );
+    return response.data;
+  },
   getOne: async (id: number, params: RequestParamsGetUserDetailDto) => {
     const response = await axiosConfig.get<ResponseMockupDto<UserType>>(
       `/user/${id}`,

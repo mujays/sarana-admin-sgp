@@ -29,10 +29,9 @@ function ListMember() {
   } = useQuery({
     queryKey: ["members", +programId, page],
     queryFn: async () => {
-      return await UserService.getAllStudent({
+      return await UserService.getAllStudentProgram(+programId, {
         page: +page,
         page_size: 10,
-        program: +programId,
       });
     },
   });

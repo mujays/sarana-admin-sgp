@@ -1,15 +1,24 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import { Button } from "@/components/shared/button";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/shared/form";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/shared/form";
 import { Input } from "@/components/shared/input";
 import { Skeleton } from "@/components/shared/skeleton";
 import { Textarea } from "@/components/shared/textarea";
+import { useDebounce } from "@/hooks/useDebounce";
 import errorResponse from "@/lib/error";
 import { cn } from "@/lib/utils";
 import { clientSchema } from "@/schema/keuangan.schema";
 import TransactionService from "@/services/transaction/transaction.service";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import axios from "axios";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { LuRefreshCw } from "react-icons/lu";
@@ -20,6 +29,21 @@ type Props = {};
 
 function ClientForm({}: Props) {
   const queryClient = useQueryClient();
+
+  const form = useForm<z.infer<typeof clientSchema>>({
+    resolver: zodResolver(clientSchema),
+    defaultValues: {
+      pic: "",
+      alamat: "",
+      bank: "",
+      norek: "",
+      no_telp_pic: "+62",
+    },
+  });
+
+  const bankValue = form.watch("bank");
+  const debounceBank = useDebounce(bankValue, 500);
+
   const {
     data: client,
     isLoading: isLoadingClient,
@@ -33,14 +57,18 @@ function ClientForm({}: Props) {
     },
   });
 
-  const form = useForm<z.infer<typeof clientSchema>>({
-    resolver: zodResolver(clientSchema),
-    defaultValues: {
-      pic: "",
-      alamat: "",
-      bank: "",
-      norek: "",
-      no_telp_pic: "+62",
+  const { data: bank } = useQuery({
+    queryKey: ["BANK", debounceBank],
+    queryFn: async () => {
+      const response = await axios.get(
+        "https://dev.internal.apps.saranatechnology.com/api/v1/bank",
+        {
+          params: {
+            search: debounceBank,
+          },
+        }
+      );
+      return response.data.data;
     },
   });
 
@@ -56,7 +84,14 @@ function ClientForm({}: Props) {
 
   async function onSubmit(values: z.infer<typeof clientSchema>) {
     try {
-      const response = await TransactionService.updateProfile({ pic: values.pic, alamat: values.alamat, bank: values.bank, no_telp_pic: values.no_telp_pic, norek: values.norek });
+      const response = await TransactionService.updateProfile({
+        pic: values.pic,
+        alamat: values.alamat,
+        bank: values.bank,
+        no_telp_pic: values.no_telp_pic,
+        norek: values.norek,
+        xendit_bank_code: bank[0]?.channel || null,
+      });
       if (response.success) {
         toast.success("Berhasil Diupdate");
       }
@@ -77,7 +112,12 @@ function ClientForm({}: Props) {
               <FormItem className="w-full">
                 <FormLabel>Nama Penanggung Jawab</FormLabel>
                 <FormControl>
-                  <Input autoComplete="off" className="w-full" placeholder="Nama" {...field} />
+                  <Input
+                    autoComplete="off"
+                    className="w-full"
+                    placeholder="Nama"
+                    {...field}
+                  />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -119,7 +159,12 @@ function ClientForm({}: Props) {
             <FormItem className="w-full my-3">
               <FormLabel>Alamat</FormLabel>
               <FormControl>
-                <Textarea autoComplete="off" className="resize-none" placeholder="Tulis alamat..." {...field} />
+                <Textarea
+                  autoComplete="off"
+                  className="resize-none"
+                  placeholder="Tulis alamat..."
+                  {...field}
+                />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -134,7 +179,12 @@ function ClientForm({}: Props) {
               <FormItem className="w-full">
                 <FormLabel>Nomor Rekening</FormLabel>
                 <FormControl>
-                  <Input autoComplete="off" className="w-full" placeholder="Nomor Rekening" {...field} />
+                  <Input
+                    autoComplete="off"
+                    className="w-full"
+                    placeholder="Nomor Rekening"
+                    {...field}
+                  />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -147,7 +197,11 @@ function ClientForm({}: Props) {
               <FormItem className="w-full">
                 <FormLabel>Nama Bank</FormLabel>
                 <FormControl>
-                  <Input placeholder="BNI, BCA, dll." className="w-full" {...field} />
+                  <Input
+                    placeholder="BNI, BCA, dll."
+                    className="w-full"
+                    {...field}
+                  />
                 </FormControl>
                 <FormMessage />
               </FormItem>

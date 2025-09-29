@@ -4,6 +4,7 @@ import { FaHome, FaRegNewspaper } from "react-icons/fa";
 import { PATHNAME_APP } from "./route";
 import {
   BanknoteIcon,
+  DockIcon,
   HandCoinsIcon,
   Image,
   MedalIcon,
@@ -115,6 +116,11 @@ export const getMenus = (pathName: string): MenuType[] => {
         path: "/crm/students",
         name: "Member",
         icon: <UsersFourIcon size={24} />,
+      },
+      {
+        path: "/crm/review",
+        name: "Review Program",
+        icon: <DockIcon size={24} />,
       },
     ];
   }

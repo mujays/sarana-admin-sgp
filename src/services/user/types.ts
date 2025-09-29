@@ -25,6 +25,16 @@ export type TeacherType = {
   created_at: Date | null;
   updated_at: Date | null;
 };
+
+export type ReviewType = {
+  id: number;
+  title: string;
+  content: string;
+  deleted_at: Date | null;
+  created_at: Date | null;
+  updated_at: Date | null;
+};
+
 export type StudentType = {
   id: number;
   email: string;

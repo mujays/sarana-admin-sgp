@@ -12,6 +12,7 @@ import {
   StudentType,
   TeacherType,
   UserType,
+  ReviewType,
 } from "./types";
 import axiosConfigCrm from "@/configs/axios.crm";
 import axiosConfigProgram from "@/configs/axios.program";
@@ -188,6 +189,18 @@ const UserService = {
     const response = await axiosConfigCrm.delete<
       ResponseMockupDto<TeacherType>
     >(`/member/${id}`);
+    return response.data;
+  },
+  getReview: async () => {
+    const response = await axiosConfigCrm.get<
+      ResponseMockupPaginateDto<ReviewType[]>
+    >(`/review`);
+    return response.data;
+  },
+  deleteReview: async (id: number) => {
+    const response = await axiosConfigCrm.delete<ResponseMockupDto<ReviewType>>(
+      `/review/${id}`
+    );
     return response.data;
   },
 };

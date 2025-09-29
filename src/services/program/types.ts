@@ -26,7 +26,7 @@ export type ProgramType = {
   module_count?: number;
   guru?: TeacherType[];
   template_active?: TemplateCertificateType;
-  schedules: ScheduleType[];
+  schedule: ScheduleType[];
   facilities: FacilitiesType[];
   forum: ForumType | null;
   meta: {

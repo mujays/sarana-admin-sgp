@@ -51,7 +51,7 @@ function DetailProgram() {
     enabled: !!programId,
     queryFn: async () => {
       return await ProgramService.getOne(parseInt(programId as string), {
-        with: "goal,guru,member,schedule",
+        with: "goal,guru,member,schedules",
         count: "guru,member,module",
       });
     },

@@ -74,13 +74,13 @@ function JadwalProgram({ program }: { program: ProgramType }) {
     <div className="border rounded-xl p-3 space-y-3">
       <p className="font-bold">Jadwal</p>
       <div className="flex flex-col items-center justify-center gap-1">
-        {program?.schedule?.length === 0 && (
+        {program?.schedules?.length === 0 && (
           <Typography.Text className="text-sm">
             Belum ada jadwal untuk program ini
           </Typography.Text>
         )}
         <Collapse accordion className="w-full">
-          {program?.schedule?.map((schedule) => {
+          {program?.schedules?.map((schedule) => {
             const title = `${getDayOfWeek(schedule.day_of_week)} | ${
               schedule.start_time
             } - ${schedule.end_time}`;

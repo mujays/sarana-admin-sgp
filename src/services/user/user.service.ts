@@ -122,10 +122,9 @@ const UserService = {
     return response.data;
   },
   createTeacher: async (payload: RequestBodyTeacherDto) => {
-    const response = await axiosConfigCrm.post<ResponseMockupDto<TeacherType>>(
-      `/fasilitator`,
-      payload
-    );
+    const response = await axiosConfigProgram.post<
+      ResponseMockupDto<TeacherType>
+    >(`/fasilitator`, payload);
     return response.data;
   },
   update: async (id: number, payload: RequestBodyUserDto) => {
@@ -136,10 +135,9 @@ const UserService = {
     return response.data;
   },
   updateTeacher: async (id: number, payload: RequestBodyTeacherDto) => {
-    const response = await axiosConfigCrm.put<ResponseMockupDto<TeacherType>>(
-      `/fasilitator/${id}`,
-      payload
-    );
+    const response = await axiosConfigProgram.put<
+      ResponseMockupDto<TeacherType>
+    >(`/fasilitator/${id}`, payload);
     return response.data;
   },
   updateStatusTeacher: async (id: number, status: string) => {

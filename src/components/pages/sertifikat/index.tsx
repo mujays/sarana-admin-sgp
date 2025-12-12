@@ -29,7 +29,7 @@ function Sertifikat() {
   const { push } = useRouter();
   const { programId } = useParams();
   const [programValue, setProgramValue] = useState<null | number>(null);
-  const [memberValue, setMemberValue] = useState<null | number>(null);
+  // const [memberValue, setMemberValue] = useState<null | number>(null);
   const [search, setSearch] = useState<string>("");
   const debouncedSearch = useDebounce<string>(search, 300);
 
@@ -43,15 +43,15 @@ function Sertifikat() {
     },
   });
 
-  const { data: members } = useQuery({
-    queryKey: ["members"],
-    queryFn: async () => {
-      return await UserService.getAllStudent({
-        page: +page,
-        page_size: 10000000,
-      });
-    },
-  });
+  // const { data: members } = useQuery({
+  //   queryKey: ["members"],
+  //   queryFn: async () => {
+  //     return await UserService.getAllStudent({
+  //       page: +page,
+  //       page_size: 10000000,
+  //     });
+  //   },
+  // });
 
   const {
     data: certificates,
@@ -65,7 +65,7 @@ function Sertifikat() {
       page,
       programId,
       programValue,
-      memberValue,
+      // memberValue,
       debouncedSearch,
     ],
     queryFn: async () => {
@@ -74,7 +74,7 @@ function Sertifikat() {
         page_size: PAGE_SIZE,
         with: "program.template_active,member",
         program: programValue,
-        member: memberValue,
+        // member: memberValue,
         search: debouncedSearch,
       });
     },
@@ -116,7 +116,7 @@ function Sertifikat() {
                 }
               }}
             />
-            <Select
+            {/* <Select
               placeholder="Pilih Member"
               options={members?.data.map((p) => ({
                 value: `${p.id}-${p.name}`,
@@ -135,7 +135,7 @@ function Sertifikat() {
                   setMemberValue(null);
                 }
               }}
-            />
+            /> */}
           </div>
 
           <div className="w-[230px]">

@@ -200,8 +200,8 @@ function DashboardCRM() {
 
   const pieActiveInactiveStudent = {
     series: [
-      studentsActive?.data.total || 0,
-      studentsInactive?.data.total || 0,
+      studentsActive?.data?.total || 0,
+      studentsInactive?.data?.total || 0,
     ],
     options: {
       chart: {
@@ -231,7 +231,7 @@ function DashboardCRM() {
         <div className="bg-background space-y-2 shadow flex flex-col justify-center items-center h-48">
           <p className="font-medium text-[3rem]">
             {!studentsLoading ? (
-              students?.data.total
+              students?.data?.total
             ) : (
               <FaSpinner className="animate-spin" />
             )}

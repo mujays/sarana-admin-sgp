@@ -11,6 +11,10 @@ const nextConfig = {
         protocol: "https",
         hostname: "sekolahgurupemimpin.s3.ap-southeast-1.amazonaws.com",
       },
+      {
+        protocol: "https",
+        hostname: "sgp-new-s3.s3.ap-southeast-1.amazonaws.com",
+      },
     ],
   },
   async rewrites() {

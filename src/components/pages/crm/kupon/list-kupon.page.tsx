@@ -3,7 +3,12 @@ import BodyContent from "@/components/shared/layout/body-content";
 import { PAGE_SIZE } from "@/configs/app.config";
 import CouponService from "@/services/coupon/coupon.service";
 import { useQuery } from "@tanstack/react-query";
-import { useParams, usePathname, useRouter, useSearchParams } from "next/navigation";
+import {
+  useParams,
+  usePathname,
+  useRouter,
+  useSearchParams,
+} from "next/navigation";
 import LoadingTable from "@/components/shared/loading-table";
 import { LuRefreshCw } from "react-icons/lu";
 import { DataTable } from "@/components/shared/datatable";
@@ -44,7 +49,9 @@ function ListCouponPage() {
   });
 
   const handleChangeSelected = (id: number) => {
-    setSelectedIds((prev) => (prev.includes(id) ? prev.filter((i) => i !== id) : [...prev, id]));
+    setSelectedIds((prev) =>
+      prev.includes(id) ? prev.filter((i) => i !== id) : [...prev, id]
+    );
   };
 
   const handleChangeSelectedAll = (val: boolean) => {
@@ -64,7 +71,8 @@ function ListCouponPage() {
   };
 
   const { tableHeader } = useListCouponList({
-    currentPage: (((coupons?.meta.current_page as number) - 1) * PAGE_SIZE) as number,
+    currentPage: (((coupons?.meta.current_page as number) - 1) *
+      PAGE_SIZE) as number,
     selectedIds,
     handleChangeSelected,
     handleChangeSelectedAll,
@@ -88,7 +96,8 @@ function ListCouponPage() {
             onChange={(val) => {
               setLimit(val);
               const params = new URLSearchParams(searchParams);
-              params.delete("page");
+              params.set("page", "1");
+              push(`${pathname}?${params.toString()}`);
             }}
           />
         </div>
@@ -118,14 +127,25 @@ function ListCouponPage() {
           </div>
         ) : (
           <>
-            <DataTable refetch={refetch} isError={isError} isFetching={isFetching} isLoading={isLoading} columns={tableHeader} data={coupons?.data} />
+            <DataTable
+              refetch={refetch}
+              isError={isError}
+              isFetching={isFetching}
+              isLoading={isLoading}
+              columns={tableHeader}
+              data={coupons?.data}
+            />
             {coupons?.data && (
               <div className="mt-5 flex justify-between">
-                {selectedIds.length ? <DeleteListCoupon limit={limit} couponId={selectedIds} /> : null}
+                {selectedIds.length ? (
+                  <DeleteListCoupon limit={limit} couponId={selectedIds} />
+                ) : null}
                 <Paginate
                   currentPage={parseInt(page)}
                   handlePageChange={handlePageChange}
-                  totalPages={Math.ceil(coupons!.meta.total / coupons!.meta!.per_page || 0)}
+                  totalPages={Math.ceil(
+                    coupons!.meta.total / coupons!.meta!.per_page || 0
+                  )}
                   visiblePage={3}
                 />
               </div>

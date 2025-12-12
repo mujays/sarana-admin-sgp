@@ -1,4 +1,5 @@
 import { Avatar, AvatarImage } from "@/components/shared/avatar";
+import axiosConfig from "@/configs/axios";
 import axiosConfigProgram from "@/configs/axios.program";
 import errorResponse from "@/lib/error";
 import { cn } from "@/lib/utils";
@@ -19,7 +20,15 @@ type Props = {
   description?: string | null;
 };
 
-export const validateImage = ({ img, extPermissions, maxSize }: { img: File; extPermissions: string[]; maxSize: number }) => {
+export const validateImage = ({
+  img,
+  extPermissions,
+  maxSize,
+}: {
+  img: File;
+  extPermissions: string[];
+  maxSize: number;
+}) => {
   if (img) {
     if (!extPermissions.includes(img.type)) {
       throw new Error("Gambar tidak valid");
@@ -31,7 +40,15 @@ export const validateImage = ({ img, extPermissions, maxSize }: { img: File; ext
   }
 };
 
-function UploadPhoto({ label, title, onChange, value, error, onDelete, description }: Props) {
+function UploadPhoto({
+  label,
+  title,
+  onChange,
+  value,
+  error,
+  onDelete,
+  description,
+}: Props) {
   const [processUpload, setProcessUpload] = useState(value ? 100 : 0);
   const [cancelToken, setCancelToken] = useState<CancelTokenSource>();
   const [blobImage, setBlobImage] = useState(value);
@@ -51,7 +68,11 @@ function UploadPhoto({ label, title, onChange, value, error, onDelete, descripti
       setErrorMsg("");
       if (e.target.files) {
         const fileImg = e.target.files[0];
-        validateImage({ img: fileImg, extPermissions: ["image/jpg", "image/jpeg", "image/png", "image/PNG"], maxSize: 5000000 });
+        validateImage({
+          img: fileImg,
+          extPermissions: ["image/jpg", "image/jpeg", "image/png", "image/PNG"],
+          maxSize: 5000000,
+        });
         const blob = URL.createObjectURL(fileImg);
         setBlobImage(blob);
         setValueImage("");
@@ -60,10 +81,13 @@ function UploadPhoto({ label, title, onChange, value, error, onDelete, descripti
         setCancelToken(source);
         const formData = new FormData();
         formData.append("upload", fileImg);
-        const response = await axiosConfigProgram.post<ResponseMockupDto<string>>("/upload", formData, {
+        const response = await axiosConfig.post<
+          ResponseMockupDto<{ url: string }>
+        >("/upload", formData, {
           onUploadProgress: (progressEvent) => {
             if (progressEvent) {
-              const percentCompleted = (progressEvent.loaded / (progressEvent.total || 0)) * 100;
+              const percentCompleted =
+                (progressEvent.loaded / (progressEvent.total || 0)) * 100;
 
               if (percentCompleted <= 100) {
                 setProcessUpload(percentCompleted);
@@ -72,8 +96,9 @@ function UploadPhoto({ label, title, onChange, value, error, onDelete, descripti
           },
           cancelToken: source.token,
         });
-        onChange(response.data.data);
-        setValueImage(response.data.data);
+        console.log({ response });
+        onChange(response.data.data.url);
+        setValueImage(response.data.data.url);
       }
     } catch (error: any) {
       setProcessUpload(100);
@@ -92,9 +117,12 @@ function UploadPhoto({ label, title, onChange, value, error, onDelete, descripti
       {description && <p className="text-xs text-gray-400">{description}</p>}
       <p className="text-destructive text-sm py-1">{error || errorMsg}</p>
       <div
-        className={cn("relative flex rounded-lg bg-background flex-col items-center justify-center border border-dashed w-full lg:w-[20rem] aspect-video overflow-hidden", {
-          "border-destructive": error || errorMsg,
-        })}
+        className={cn(
+          "relative flex rounded-lg bg-background flex-col items-center justify-center border border-dashed w-full lg:w-[20rem] aspect-video overflow-hidden",
+          {
+            "border-destructive": error || errorMsg,
+          }
+        )}
       >
         {blobImage && (
           <Image
@@ -118,20 +146,36 @@ function UploadPhoto({ label, title, onChange, value, error, onDelete, descripti
               <div className="absolute text-gray-600 inset-0 bg-secondary flex justify-center items-center">
                 <FaCamera size={24} />
               </div>
-              <label htmlFor="avatar" className="absolute z-10 inset-0 cursor-pointer"></label>
-              <input onChange={handleUpload} id="avatar" type="file" className="hidden" accept="image/*" />
+              <label
+                htmlFor="avatar"
+                className="absolute z-10 inset-0 cursor-pointer"
+              ></label>
+              <input
+                onChange={handleUpload}
+                id="avatar"
+                type="file"
+                className="hidden"
+                accept="image/*"
+              />
             </Avatar>
-            <label htmlFor="avatar" className="text-sm text-center block text-blue-500 font-medium cursor-pointer">
+            <label
+              htmlFor="avatar"
+              className="text-sm text-center block text-blue-500 font-medium cursor-pointer"
+            >
               {label}
             </label>
           </div>
         )}
         {blobImage && (
           <div
-            className={cn("absolute inset-0 flex justify-center items-center bg-black/70 opacity-0", {
-              "hover:opacity-100 transition-opacity opacity-0": processUpload === 100 || valueImage,
-              "opacity-100": processUpload < 100 && !valueImage,
-            })}
+            className={cn(
+              "absolute inset-0 flex justify-center items-center bg-black/70 opacity-0",
+              {
+                "hover:opacity-100 transition-opacity opacity-0":
+                  processUpload === 100 || valueImage,
+                "opacity-100": processUpload < 100 && !valueImage,
+              }
+            )}
           >
             {processUpload === 100 || valueImage ? (
               <div
